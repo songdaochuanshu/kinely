@@ -1,0 +1,49 @@
+{
+  "slug": "feature-card",
+  "name": "Feature Card",
+  "category": "cards",
+  "tags": ["card", "feature", "icon", "border", "glow"],
+  "description": {
+    "en": "Capability card with a geometric SVG icon tile and a pointer-tracking glowing border rim. Illuminates on keyboard focus too.",
+    "zh": "内置几何 SVG 图标砖块的特性卡片，悬停时边框沿光标近处动态发光，键盘聚焦同样点亮。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Zero Runtime Lock-In",
+      "description": "Feature heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "Copy self-contained React + TypeScript straight into your codebase with no wrapper package.",
+      "description": "Supporting feature copy.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "icon",
+      "type": "\"bolt\" | \"shield\" | \"layers\" | \"cpu\"",
+      "default": "bolt",
+      "description": "Built-in geometric icon.",
+      "control": { "kind": "select", "options": ["bolt", "shield", "layers", "cpu"] }
+    },
+    {
+      "name": "glowRadius",
+      "type": "number",
+      "default": 220,
+      "description": "Border glow radius in px.",
+      "control": { "kind": "range", "min": 100, "max": 380, "step": 20 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

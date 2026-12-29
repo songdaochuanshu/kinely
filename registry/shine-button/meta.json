@@ -1,0 +1,49 @@
+{
+  "slug": "shine-button",
+  "name": "Shine Button",
+  "category": "buttons",
+  "tags": ["button", "shine", "sheen", "cta", "hover"],
+  "description": {
+    "en": "High-contrast pill CTA swept by an angled specular light ribbon on hover/focus and optional periodic idle cadence. Pauses offscreen.",
+    "zh": "带斜切高光扫掠的行动按钮，支持悬停聚焦触发与定时微光扫过；离屏暂停，减弱动效时静默。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Copy component",
+      "description": "Button label text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "autoShine",
+      "type": "boolean",
+      "default": true,
+      "description": "Sweep periodic shine automatically while visible.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 3400,
+      "description": "Idle shine cycle duration in ms.",
+      "control": { "kind": "range", "min": 1500, "max": 7000, "step": 200 }
+    },
+    {
+      "name": "variant",
+      "type": "\"accent\" | \"dark\"",
+      "default": "accent",
+      "description": "Button fill palette.",
+      "control": { "kind": "select", "options": ["accent", "dark"] }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

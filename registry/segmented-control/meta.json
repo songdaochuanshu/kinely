@@ -1,0 +1,49 @@
+{
+  "slug": "segmented-control",
+  "name": "Segmented Control",
+  "category": "buttons",
+  "tags": ["segmented", "radio", "switcher", "control", "nav"],
+  "description": {
+    "en": "Recessed architectural radio switcher with a sliding elevated indicator plate and roving arrow-key navigation.",
+    "zh": "凹槽式分段单选控制器，内置浮起滑块指示板与方向键漫游焦点，支持全宽拉伸与紧凑尺寸。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "options",
+      "type": "string",
+      "default": "Canvas|SVG|CSS",
+      "description": "Pipe-separated (|) segment labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "default": 0,
+      "description": "Initially active segment index.",
+      "control": { "kind": "range", "min": 0, "max": 2, "step": 1 }
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Stretch segments evenly across container.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "dense",
+      "type": "boolean",
+      "default": false,
+      "description": "Compact vertical padding.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

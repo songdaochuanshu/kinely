@@ -1,0 +1,49 @@
+{
+  "slug": "stat-delta",
+  "name": "Stat Delta",
+  "category": "data",
+  "tags": ["stats", "kpi", "delta", "metric", "data"],
+  "description": {
+    "en": "KPI metric card pairing a tabular count-up with an animated directional trend arrow badge and magnitude bar.",
+    "zh": "带涨跌箭头徽章与幅度条的指标卡片，主数值入屏平滑缓动计数且等宽零抖动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "MAIN BUNDLE",
+      "description": "Metric heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": 434,
+      "description": "Target metric figure.",
+      "control": { "kind": "range", "min": 0, "max": 9999, "step": 10 }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "kB",
+      "description": "Unit suffix beside the figure.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "delta",
+      "type": "number",
+      "default": 24.8,
+      "description": "Percentage change (positive = up, negative = down).",
+      "control": { "kind": "range", "min": -99, "max": 200, "step": 0.5 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

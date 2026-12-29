@@ -1,0 +1,49 @@
+{
+  "slug": "fade-words",
+  "name": "Fade Words",
+  "category": "text",
+  "tags": ["text", "words", "fade", "rise", "headline"],
+  "description": {
+    "en": "Baseline-masked word-by-word rise and fade entrance with zero blur filter overhead. Instant under prefers-reduced-motion.",
+    "zh": "基线裁切式逐词淡入上浮动效，无滤镜开销、折行自然；减弱动效时直接静态展示。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Every frame earns its place on screen",
+      "description": "Sentence or headline copy.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 65,
+      "description": "Delay per word in ms.",
+      "control": { "kind": "range", "min": 15, "max": 180, "step": 5 }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 580,
+      "description": "Rise duration per word in ms.",
+      "control": { "kind": "range", "min": 200, "max": 1400, "step": 40 }
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": false,
+      "description": "Replay whenever it re-enters view.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

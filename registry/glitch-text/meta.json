@@ -1,0 +1,49 @@
+{
+  "slug": "glitch-text",
+  "name": "Glitch Text",
+  "category": "text",
+  "tags": ["text", "glitch", "cyber", "mono", "headline"],
+  "description": {
+    "en": "Precision dual-channel chromatic slice glitch text (lime + teal bands) supporting periodic pulse, hover, or continuous modes. Pauses offscreen.",
+    "zh": "青柠与青绿双通道切片位移故障风文字，支持脉冲、悬停或持续模式；离屏自动暂停，减弱动效时零闪烁。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "SIGNAL // LOCKED",
+      "description": "Display text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 4,
+      "description": "Horizontal slice shift in px.",
+      "control": { "kind": "range", "min": 1, "max": 10, "step": 1 }
+    },
+    {
+      "name": "mode",
+      "type": "\"pulse\" | \"hover\" | \"continuous\"",
+      "default": "pulse",
+      "description": "When glitch slices fire.",
+      "control": { "kind": "select", "options": ["pulse", "hover", "continuous"] }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 2.8,
+      "description": "Pulse cycle duration in seconds.",
+      "control": { "kind": "range", "min": 0.8, "max": 6, "step": 0.2 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

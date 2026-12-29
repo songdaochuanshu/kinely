@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-draw-button",
+  "type": "registry:ui",
+  "title": "Border Draw Button",
+  "description": "Outline button whose SVG perimeter stroke draws cleanly around the corners on hover or keyboard focus.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/border-draw-button.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface BorderDrawButtonProps {\n  /** Button label text. */\n  label?: string;\n  /** Stroke draw duration in ms. */\n  duration?: number;\n  /** Use full pill rounding instead of architectural 12px corners. */\n  rounded?: boolean;\n  /** Draw simultaneously from two opposite corners. */\n  dual?: boolean;\n  onClick?: () => void;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * BorderDrawButton — outline button whose SVG accent perimeter draws\n * cleanly around the frame on hover or keyboard focus. Uses ResizeObserver\n * for exact pixel geometry and switches instantly under reduced motion.\n */\nexport function BorderDrawButton({\n  label = \"Inspect source\",\n  duration = 460,\n  rounded = false,\n  dual = true,\n  onClick,\n  className,\n  style,\n}: BorderDrawButtonProps) {\n  const btnRef = useRef<HTMLButtonElement>(null);\n  const [box, setBox] = useState({ w: 168, h: 48 });\n  const [active, setActive] = useState(false);\n  const [reduced, setReduced] = useState(false);\n\n  useEffect(() => {\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setReduced(mq.matches);\n    const onMotion = (e: MediaQueryListEvent) => setReduced(e.matches);\n    mq.addEventListener(\"change\", onMotion);\n\n    const el = btnRef.current;\n    let ro: ResizeObserver | null = null;\n    if (el) {\n      const measure = () => {\n        const r = el.getBoundingClientRect();\n        if (r.width > 0 && r.height > 0) {\n          setBox({ w: Math.round(r.width), h: Math.round(r.height) });\n        }\n      };\n      measure();\n      ro = new ResizeObserver(measure);\n      ro.observe(el);\n    }\n\n    return () => {\n      mq.removeEventListener(\"change\", onMotion);\n      ro?.disconnect();\n    };\n  }, [label, rounded]);\n\n  const safeDur = Math.max(150, Math.min(1600, Number.isFinite(duration) ? duration : 460));\n  const rx = rounded ? Math.floor(box.h / 2) : 12;\n\n  return (\n    <button\n      ref={btnRef}\n      type=\"button\"\n      onClick={onClick}\n      className={className}\n      onPointerEnter={(e) => {\n        if (e.pointerType !== \"touch\") setActive(true);\n      }}\n      onPointerLeave={() => setActive(false)}\n      onFocus={() => setActive(true)}\n      onBlur={() => setActive(false)}\n      style={{\n        position: \"relative\",\n        display: \"inline-flex\",\n        alignItems: \"center\",\n        justifyContent: \"center\",\n        gap: 8,\n        padding: \"13px 26px\",\n        borderRadius: rx,\n        border: \"1px solid color-mix(in srgb, currentColor 20%, transparent)\",\n        background: active\n          ? \"var(--chip, color-mix(in srgb, currentColor 8%, transparent))\"\n          : \"color-mix(in srgb, currentColor 3%, transparent)\",\n        color: active ? \"var(--accent-ink, var(--kinely-accent, #bef264))\" : \"inherit\",\n        font: \"inherit\",\n        fontWeight: 680,\n        fontSize: 15,\n        cursor: \"pointer\",\n        outlineOffset: 4,\n        transition: reduced ? \"none\" : \"background 220ms ease, color 220ms ease\",\n        ...style,\n      }}\n    >\n      <svg\n        aria-hidden=\"true\"\n        width={box.w}\n        height={box.h}\n        viewBox={`0 0 ${box.w} ${box.h}`}\n        style={{\n          position: \"absolute\",\n          inset: -1,\n          width: \"calc(100% + 2px)\",\n          height: \"calc(100% + 2px)\",\n          pointerEvents: \"none\",\n          overflow: \"visible\",\n        }}\n      >\n        <rect\n          x={1}\n          y={1}\n          width={Math.max(1, box.w - 2)}\n          height={Math.max(1, box.h - 2)}\n          rx={rx}\n          ry={rx}\n          fill=\"none\"\n          stroke=\"var(--accent-ink, var(--kinely-accent, #bef264))\"\n          strokeWidth={1.8}\n          strokeLinecap=\"round\"\n          pathLength={100}\n          strokeDasharray={dual ? `${active ? 50 : 0} ${active ? 0 : 50}` : \"100\"}\n          strokeDashoffset={dual ? 0 : active ? 0 : 100}\n          style={{\n            opacity: active ? 1 : 0,\n            transition: reduced\n              ? \"none\"\n              : dual\n                ? `stroke-dasharray ${safeDur}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease`\n                : `stroke-dashoffset ${safeDur}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease`,\n          }}\n        />\n      </svg>\n      <span>{label || \"Button\"}</span>\n    </button>\n  );\n}\n\nexport default BorderDrawButton;\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "border",
+      "stroke",
+      "svg",
+      "hover"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

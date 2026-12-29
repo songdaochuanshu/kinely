@@ -1,0 +1,49 @@
+{
+  "slug": "grid-fade",
+  "name": "Grid Fade",
+  "category": "hero",
+  "tags": ["background", "grid", "spotlight", "canvas", "hero"],
+  "description": {
+    "en": "Edge-faded drafting grid lit by a pointer-following lantern with glowing intersection nodes. Pauses offscreen, centered under reduced motion.",
+    "zh": "边缘渐隐建筑网格背景，随光标或慢速轨迹点亮局部网格线与交点；离屏自动暂停。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "cellSize",
+      "type": "number",
+      "default": 36,
+      "description": "Grid cell spacing in px.",
+      "control": { "kind": "range", "min": 20, "max": 64, "step": 2 }
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": 220,
+      "description": "Lantern illumination radius in px.",
+      "control": { "kind": "range", "min": 100, "max": 380, "step": 10 }
+    },
+    {
+      "name": "autoDrift",
+      "type": "boolean",
+      "default": true,
+      "description": "Gently drift illumination when pointer is outside.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 88,
+      "description": "Accent hue (0–360) for illuminated tracks.",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

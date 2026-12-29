@@ -1,0 +1,49 @@
+{
+  "slug": "horizontal-scroll",
+  "name": "Horizontal Scroll",
+  "category": "scroll",
+  "tags": ["scroll", "horizontal", "drag", "carousel", "wheel"],
+  "description": {
+    "en": "Horizontal showcase rail supporting pointer drag, mouse-wheel translation, optional scroll snap, and keyboard/button controls.",
+    "zh": "支持拖拽滑动、滚轮转横向、可选吸附对齐与按钮/键盘控制的横向滚动条带，附实时进度轨。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "cardCount",
+      "type": "number",
+      "default": 6,
+      "description": "Number of showcase cards.",
+      "control": { "kind": "range", "min": 3, "max": 10, "step": 1 }
+    },
+    {
+      "name": "wheelTranslate",
+      "type": "boolean",
+      "default": true,
+      "description": "Convert vertical mouse wheel into horizontal scroll.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "snap",
+      "type": "boolean",
+      "default": false,
+      "description": "Snap cards to the leading edge.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": 12,
+      "description": "Gap between cards in px.",
+      "control": { "kind": "range", "min": 8, "max": 24, "step": 2 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

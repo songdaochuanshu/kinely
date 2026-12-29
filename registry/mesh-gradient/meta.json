@@ -1,0 +1,49 @@
+{
+  "slug": "mesh-gradient",
+  "name": "Mesh Gradient",
+  "category": "hero",
+  "tags": ["background", "canvas", "mesh", "gradient", "hero"],
+  "description": {
+    "en": "Fluid control-point color mesh undulating across canvas with optional spline wireframe isolines. Pauses offscreen, static under reduced motion.",
+    "zh": "基于控制点网格形变的流动多色渐变背景，可选开启网格等值线；离屏暂停，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1,
+      "description": "Mesh undulation speed multiplier; 0 is still.",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 0.1 }
+    },
+    {
+      "name": "warp",
+      "type": "number",
+      "default": 0.55,
+      "description": "Vertex displacement amount (0–1).",
+      "control": { "kind": "range", "min": 0, "max": 1, "step": 0.05 }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 96,
+      "description": "Primary botanical palette hue (0–360).",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    },
+    {
+      "name": "wireframe",
+      "type": "boolean",
+      "default": false,
+      "description": "Overlay subtle deformed mesh isolines.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

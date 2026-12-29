@@ -1,0 +1,49 @@
+{
+  "slug": "image-zoom-card",
+  "name": "Image Zoom Card",
+  "category": "cards",
+  "tags": ["card", "zoom", "media", "gallery", "hover"],
+  "description": {
+    "en": "Media card with procedural CSS + SVG cover art that scales smoothly inside a masked frame on hover or focus. Zero external image requests.",
+    "zh": "内置程序化渐变几何封面的缩放卡片，悬停或聚焦时在裁切框内平滑放大，无任何外部图片请求。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Botanical Topography",
+      "description": "Card heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "default": "Procedural cover art scales inside a masked frame with zero layout shift.",
+      "description": "Supporting caption below the cover.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": 1.08,
+      "description": "Cover zoom multiplier on hover/focus.",
+      "control": { "kind": "range", "min": 1, "max": 1.25, "step": 0.02 }
+    },
+    {
+      "name": "artwork",
+      "type": "\"topo\" | \"prism\" | \"meadow\"",
+      "default": "topo",
+      "description": "Built-in procedural cover preset.",
+      "control": { "kind": "select", "options": ["topo", "prism", "meadow"] }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

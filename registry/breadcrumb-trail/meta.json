@@ -1,0 +1,42 @@
+{
+  "slug": "breadcrumb-trail",
+  "name": "Breadcrumb Trail",
+  "category": "buttons",
+  "tags": ["breadcrumb", "navigation", "trail", "pills", "accessible"],
+  "description": {
+    "en": "Semantic breadcrumb bar with active lime pill highlight, selectable path nodes, and expandable middle-level ellipsis collapse.",
+    "zh": "语义化胶囊面包屑导航，带当前层级青柠高亮、可点路径回跳与中间层级省略号折叠展开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": "Registry|Buttons|Navigation|Breadcrumb",
+      "description": "Pipe-separated (|) breadcrumb labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "separator",
+      "type": "\"slash\" | \"chevron\" | \"dot\"",
+      "default": "slash",
+      "description": "Divider character between levels.",
+      "control": { "kind": "select", "options": ["slash", "chevron", "dot"] }
+    },
+    {
+      "name": "collapse",
+      "type": "boolean",
+      "default": false,
+      "description": "Collapse middle levels into an expandable ellipsis.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

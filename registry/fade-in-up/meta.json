@@ -1,0 +1,49 @@
+{
+  "slug": "fade-in-up",
+  "name": "Fade In Up",
+  "category": "scroll",
+  "tags": ["scroll", "fade", "stagger", "entrance", "container"],
+  "description": {
+    "en": "Staggered scroll-entrance container that eases child items upward sequentially on viewport entry. Instant under reduced motion.",
+    "zh": "交错淡入上浮容器，滚动入屏时按序将子项平滑推入位；支持重复触发，减弱动效时直接到位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "distance",
+      "type": "number",
+      "default": 22,
+      "description": "Starting downward offset in px.",
+      "control": { "kind": "range", "min": 0, "max": 60, "step": 2 }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 90,
+      "description": "Delay between child items in ms.",
+      "control": { "kind": "range", "min": 0, "max": 250, "step": 10 }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 650,
+      "description": "Entrance duration per item in ms.",
+      "control": { "kind": "range", "min": 200, "max": 1500, "step": 50 }
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": false,
+      "description": "Re-trigger each time it enters the viewport.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "counter-text",
+  "name": "Counter Text",
+  "category": "text",
+  "tags": ["text", "counter", "inline", "numbers", "tabular"],
+  "description": {
+    "en": "Inline prose sentence that automatically detects and rolls up embedded numbers in place without shifting surrounding words.",
+    "zh": "行内数字滚动文字，自动识别句中所有数字并在预留宽度内平滑计数，周围文案零抖动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "72 components tuned at 60 fps with 0 runtime deps",
+      "description": "Sentence containing inline numbers to animate.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 1300,
+      "description": "Count duration in ms.",
+      "control": { "kind": "range", "min": 300, "max": 3000, "step": 100 }
+    },
+    {
+      "name": "pill",
+      "type": "boolean",
+      "default": true,
+      "description": "Frame inline numbers inside mono badges.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": false,
+      "description": "Replay count when scrolling back into view.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "back-to-top",
+  "name": "Back To Top",
+  "category": "scroll",
+  "tags": ["scroll", "top", "button", "progress", "ring"],
+  "description": {
+    "en": "Circular back-to-top button encircled by a live SVG radial scroll-progress ring. Smoothly scrolls window or container back to top.",
+    "zh": "环绕实时 SVG 滚动进度环的回到顶部按钮，支持整页或局部滚动容器，减弱动效时瞬时回顶。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "size",
+      "type": "number",
+      "default": 52,
+      "description": "Button diameter in px.",
+      "control": { "kind": "range", "min": 40, "max": 72, "step": 4 }
+    },
+    {
+      "name": "showPercent",
+      "type": "boolean",
+      "default": true,
+      "description": "Show mono scroll percentage beside button.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": 0.05,
+      "description": "Scroll fraction before full opacity.",
+      "control": { "kind": "range", "min": 0, "max": 0.5, "step": 0.05 }
+    },
+    {
+      "name": "smooth",
+      "type": "boolean",
+      "default": true,
+      "description": "Smooth scroll back to top.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

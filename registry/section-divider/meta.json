@@ -1,0 +1,49 @@
+{
+  "slug": "section-divider",
+  "name": "Section Divider",
+  "category": "scroll",
+  "tags": ["divider", "wave", "diagonal", "section", "transition"],
+  "description": {
+    "en": "Animated architectural section divider supporting dual-wave horizon, diagonal drafting cut, and scanning pulse rule. Pauses offscreen.",
+    "zh": "版块过渡分隔线动画，支持双层波浪、斜切刻度流与脉冲扫描细线三种样式，离屏自动暂停。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"wave\" | \"tilt\" | \"pulse\"",
+      "default": "wave",
+      "description": "Divider geometry preset.",
+      "control": { "kind": "select", "options": ["wave", "tilt", "pulse"] }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 68,
+      "description": "Divider strip height in px.",
+      "control": { "kind": "range", "min": 36, "max": 120, "step": 4 }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 7,
+      "description": "Cycle duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 18, "step": 1 }
+    },
+    {
+      "name": "flip",
+      "type": "boolean",
+      "default": false,
+      "description": "Flip divider vertically.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

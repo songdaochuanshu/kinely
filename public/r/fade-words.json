@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fade-words",
+  "type": "registry:ui",
+  "title": "Fade Words",
+  "description": "Baseline-masked word-by-word rise and fade entrance with zero blur filter overhead. Instant under prefers-reduced-motion.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/fade-words.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface FadeWordsProps {\n  /** Headline or sentence to reveal word-by-word. */\n  text?: string;\n  /** Delay between consecutive words in ms. */\n  stagger?: number;\n  /** Rise duration per word in ms. */\n  duration?: number;\n  /** Re-animate each time the element enters the viewport. */\n  repeat?: boolean;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * FadeWords — Swiss-style baseline-masked word entrance where each word\n * glides upward out of its own line mask with zero blur cost. Exposes\n * clean screen-reader text and renders immediately under reduced motion.\n */\nexport function FadeWords({\n  text = \"Every frame earns its place on screen\",\n  stagger = 65,\n  duration = 580,\n  repeat = false,\n  className,\n  style,\n}: FadeWordsProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const [shown, setShown] = useState(false);\n  const [reduced, setReduced] = useState(false);\n\n  useEffect(() => {\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setReduced(mq.matches);\n    if (mq.matches) {\n      setShown(true);\n      return;\n    }\n    const onMotion = (e: MediaQueryListEvent) => {\n      setReduced(e.matches);\n      if (e.matches) setShown(true);\n    };\n    mq.addEventListener(\"change\", onMotion);\n\n    const el = ref.current;\n    let io: IntersectionObserver | null = null;\n    if (el) {\n      io = new IntersectionObserver(\n        ([entry]) => {\n          if (entry.isIntersecting) {\n            setShown(true);\n            if (!repeat) io?.disconnect();\n          } else if (repeat) {\n            setShown(false);\n          }\n        },\n        { threshold: 0.25 },\n      );\n      io.observe(el);\n    }\n\n    return () => {\n      mq.removeEventListener(\"change\", onMotion);\n      io?.disconnect();\n    };\n  }, [repeat]);\n\n  const safeText = String(text ?? \"\");\n  const words = safeText.split(/\\s+/).filter(Boolean);\n  const safeStagger = Math.max(0, Math.min(260, Number.isFinite(stagger) ? stagger : 65));\n  const safeDur = Math.max(150, Math.min(1800, Number.isFinite(duration) ? duration : 580));\n  const active = shown || reduced;\n\n  return (\n    <span ref={ref} className={className} aria-label={safeText} style={style}>\n      {words.map((word, i) => (\n        <span\n          key={`${word}-${i}`}\n          aria-hidden=\"true\"\n          style={{\n            display: \"inline-block\",\n            overflow: \"hidden\",\n            verticalAlign: \"bottom\",\n            paddingBottom: \"0.08em\",\n            marginBottom: \"-0.08em\",\n          }}\n        >\n          <span\n            style={{\n              display: \"inline-block\",\n              opacity: active ? 1 : 0,\n              transform: active ? \"translate3d(0, 0, 0)\" : \"translate3d(0, 105%, 0)\",\n              transition: reduced\n                ? \"none\"\n                : `transform ${safeDur}ms cubic-bezier(0.22, 1, 0.36, 1) ${i * safeStagger}ms, opacity ${Math.round(safeDur * 0.7)}ms ease ${i * safeStagger}ms`,\n              willChange: active ? \"auto\" : \"transform, opacity\",\n            }}\n          >\n            {word}\n            {i < words.length - 1 ? \"\\u00A0\" : \"\"}\n          </span>\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport default FadeWords;\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "words",
+      "fade",
+      "rise",
+      "headline"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

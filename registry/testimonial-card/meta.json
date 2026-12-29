@@ -1,0 +1,49 @@
+{
+  "slug": "testimonial-card",
+  "name": "Testimonial Card",
+  "category": "cards",
+  "tags": ["card", "testimonial", "quote", "avatar", "social-proof"],
+  "description": {
+    "en": "Editorial testimonial quote card with a monogram initials avatar circle (zero external images) and interactive quote switcher dots.",
+    "zh": "首字母圆环头像评价卡片（无外部头像请求），支持多条评价圆点切换与可选自动轮播。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "quote",
+      "type": "string",
+      "default": "Dropped straight into our repo with zero motion-library baggage and clean keyboard focus.",
+      "description": "Primary quote copy.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "default": "Miku Sato",
+      "description": "Author name (initials derived automatically).",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "default": "Staff Design Engineer",
+      "description": "Author title or company.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "autoRotate",
+      "type": "boolean",
+      "default": false,
+      "description": "Cycle through companion quotes automatically.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

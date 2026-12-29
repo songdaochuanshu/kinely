@@ -1,0 +1,49 @@
+{
+  "slug": "radar-chart",
+  "name": "Radar Chart",
+  "category": "data",
+  "tags": ["radar", "spider", "chart", "polygon", "data"],
+  "description": {
+    "en": "Polygonal multi-axis radar chart expanding radially on scroll into view with interactive vertex hover and arrow-key scores.",
+    "zh": "多维多边形雷达图组件，入屏由中心径向展开，支持悬停与方向键检视各维得分。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "values",
+      "type": "string",
+      "default": "96,92,95,90,94,88",
+      "description": "Comma-separated axis scores (0–100).",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "Mobile,Theme,Motion,Focus,Perf,DX",
+      "description": "Comma-separated axis labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "rings",
+      "type": "number",
+      "default": 4,
+      "description": "Concentric grid rings (2–5).",
+      "control": { "kind": "range", "min": 2, "max": 5, "step": 1 }
+    },
+    {
+      "name": "fillOpacity",
+      "type": "number",
+      "default": 0.24,
+      "description": "Polygon interior fill opacity.",
+      "control": { "kind": "range", "min": 0.05, "max": 0.55, "step": 0.05 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "line-chart-draw",
+  "name": "Line Chart Draw",
+  "category": "data",
+  "tags": ["chart", "line", "axes", "svg", "data"],
+  "description": {
+    "en": "Multi-axis SVG line chart with Y-scale gridlines, sequential vertex dots, and hover or arrow-key point readouts.",
+    "zh": "带纵轴刻度网格、横轴标签与顶点依次浮现的折线图绘制动画，支持悬停与方向键逐点检视。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "values",
+      "type": "string",
+      "default": "24,42,38,65,58,84,92",
+      "description": "Comma-separated Y-axis values.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "description": "Comma-separated X-axis labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 1200,
+      "description": "Line draw animation duration in ms.",
+      "control": { "kind": "range", "min": 300, "max": 2600, "step": 100 }
+    },
+    {
+      "name": "showDots",
+      "type": "boolean",
+      "default": true,
+      "description": "Display vertex markers along the series.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight-sweep",
+  "type": "registry:ui",
+  "title": "Highlight Sweep",
+  "description": "Editorial phrase whose emphasized span is swept left-to-right by a slanted lime marker ribbon on scroll into view.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/highlight-sweep.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface HighlightSweepProps {\n  /** Text preceding the highlighted span. */\n  before?: string;\n  /** Key phrase swept by the highlighter band. */\n  highlight?: string;\n  /** Text following the highlighted span. */\n  after?: string;\n  /** Marker sweep duration in ms. */\n  duration?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * HighlightSweep — editorial phrase whose emphasized span is swept left\n * to right by a slanted Kinely acid-lime highlighter band on viewport\n * entry. Zero layout shift and instant highlight under reduced motion.\n */\nexport function HighlightSweep({\n  before = \"Ship motion that feels \",\n  highlight = \"hand-tuned\",\n  after = \", never canned.\",\n  duration = 680,\n  className,\n  style,\n}: HighlightSweepProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const [swept, setSwept] = useState(false);\n  const [reduced, setReduced] = useState(false);\n\n  useEffect(() => {\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setReduced(mq.matches);\n    if (mq.matches) {\n      setSwept(true);\n      return;\n    }\n    const onMotion = (e: MediaQueryListEvent) => {\n      setReduced(e.matches);\n      if (e.matches) setSwept(true);\n    };\n    mq.addEventListener(\"change\", onMotion);\n\n    const el = ref.current;\n    let io: IntersectionObserver | null = null;\n    if (el) {\n      io = new IntersectionObserver(\n        ([entry]) => {\n          if (entry.isIntersecting) {\n            setSwept(true);\n            io?.disconnect();\n          }\n        },\n        { threshold: 0.3 },\n      );\n      io.observe(el);\n    }\n\n    return () => {\n      mq.removeEventListener(\"change\", onMotion);\n      io?.disconnect();\n    };\n  }, []);\n\n  const safeDur = Math.max(150, Math.min(2200, Number.isFinite(duration) ? duration : 680));\n  const active = swept || reduced;\n\n  return (\n    <span ref={ref} className={className} style={{ lineHeight: 1.35, ...style }}>\n      {before}\n      <mark\n        style={{\n          position: \"relative\",\n          display: \"inline-block\",\n          background: \"transparent\",\n          color: active ? \"var(--kinely-on-accent, #16200a)\" : \"inherit\",\n          padding: \"0.02em 0.24em\",\n          margin: \"0 0.04em\",\n          isolation: \"isolate\",\n          transition: reduced ? \"none\" : `color ${Math.round(safeDur * 0.55)}ms ease ${Math.round(safeDur * 0.2)}ms`,\n        }}\n      >\n        <span\n          aria-hidden=\"true\"\n          style={{\n            position: \"absolute\",\n            inset: \"0.06em -0.04em 0.04em\",\n            zIndex: -1,\n            borderRadius: \"0.2em\",\n            background: \"var(--kinely-accent, #bef264)\",\n            transformOrigin: \"0% 50%\",\n            transform: active ? \"skewX(-6deg) scaleX(1)\" : \"skewX(-6deg) scaleX(0)\",\n            transition: reduced\n              ? \"none\"\n              : `transform ${safeDur}ms cubic-bezier(0.22, 1, 0.36, 1)`,\n            willChange: active ? \"auto\" : \"transform\",\n          }}\n        />\n        {highlight || \"\\u00A0\"}\n      </mark>\n      {after}\n    </span>\n  );\n}\n\nexport default HighlightSweep;\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "highlight",
+      "marker",
+      "sweep",
+      "headline"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "funnel-bars",
+  "name": "Funnel Bars",
+  "category": "data",
+  "tags": ["funnel", "conversion", "bars", "chart", "data"],
+  "description": {
+    "en": "Tapered conversion funnel bars expanding with staggered scaleX motion, tabular counts, and percentage readouts.",
+    "zh": "交错横向展开的转化漏斗条组件，支持居中对称或左对齐，展示等宽数值与阶段转化率。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "values",
+      "type": "string",
+      "default": "1200,840,520,310",
+      "description": "Comma-separated stage values.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "Visited,Previewed,Copied,Shipped",
+      "description": "Comma-separated stage names.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "centered",
+      "type": "boolean",
+      "default": true,
+      "description": "Center bars symmetrically.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 95,
+      "description": "Delay between funnel stages in ms.",
+      "control": { "kind": "range", "min": 0, "max": 240, "step": 15 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

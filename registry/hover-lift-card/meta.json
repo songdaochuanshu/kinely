@@ -1,0 +1,49 @@
+{
+  "slug": "hover-lift-card",
+  "name": "Hover Lift Card",
+  "category": "cards",
+  "tags": ["card", "hover", "elevation", "shadow", "surface"],
+  "description": {
+    "en": "Tactile surface card rising smoothly on hover or focus with layered ambient shadow and a sweeping top accent rule.",
+    "zh": "悬停或键盘聚焦时平滑上浮并展开分层阴影的卡片，带顶部流光指示条，减弱动效时不位移。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Weighted Elevation",
+      "description": "Card heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "Pure transform lift paired with layered ambient shadow and an animated top accent bar.",
+      "description": "Card body copy.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": 8,
+      "description": "Upward hover lift distance in px.",
+      "control": { "kind": "range", "min": 0, "max": 18, "step": 1 }
+    },
+    {
+      "name": "tag",
+      "type": "string",
+      "default": "SURFACE // 01",
+      "description": "Mono kicker badge.",
+      "control": { "kind": "text" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

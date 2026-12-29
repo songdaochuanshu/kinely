@@ -1,0 +1,49 @@
+{
+  "slug": "gauge-meter",
+  "name": "Gauge Meter",
+  "category": "data",
+  "tags": ["gauge", "meter", "dial", "svg", "data"],
+  "description": {
+    "en": "220-degree radial instrument dial with graduated scale ticks, eased needle sweep, and tabular digital readout.",
+    "zh": "220° 刻度盘仪表组件，带内外刻度线、缓动指针扫掠与等宽数字读数，离屏自动停帧。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": 74,
+      "description": "Current meter reading (0–100).",
+      "control": { "kind": "range", "min": 0, "max": 100, "step": 1 }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "FRAME BUDGET",
+      "description": "Mono caption below the dial.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "fps",
+      "description": "Unit suffix beside the reading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 1100,
+      "description": "Needle sweep duration in ms.",
+      "control": { "kind": "range", "min": 200, "max": 2400, "step": 100 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

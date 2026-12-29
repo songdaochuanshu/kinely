@@ -1,0 +1,49 @@
+{
+  "slug": "scale-on-scroll",
+  "name": "Scale On Scroll",
+  "category": "scroll",
+  "tags": ["scroll", "scale", "zoom", "viewport", "card"],
+  "description": {
+    "en": "Continuously scales a card or media block up to full size as it approaches viewport center. Detaches scroll listeners offscreen.",
+    "zh": "随滚动靠近视口中心平滑放大至满尺寸的展示容器，离屏自动解绑滚动监听，减弱动效时固定 100%。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "minScale",
+      "type": "number",
+      "default": 0.86,
+      "description": "Minimum scale near viewport edges (0.7–0.98).",
+      "control": { "kind": "range", "min": 0.7, "max": 0.98, "step": 0.02 }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Viewport Scale Frame",
+      "description": "Default card heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "Expands smoothly toward full scale as it approaches the center of the viewport.",
+      "description": "Default card description.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "elevate",
+      "type": "boolean",
+      "default": true,
+      "description": "Deepen border and shadow near full scale.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "wave-text",
+  "name": "Wave Text",
+  "category": "text",
+  "tags": ["text", "wave", "kinetic", "characters", "headline"],
+  "description": {
+    "en": "Characters undulate smoothly along a harmonic sine wave with staggered phase offsets. Pauses offscreen, flat under reduced motion.",
+    "zh": "逐字正弦波浪起伏动效，保持自然词间换行；离屏自动暂停，减弱动效时静止平排。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Fluid harmonic rhythm",
+      "description": "Display phrase.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "amplitude",
+      "type": "number",
+      "default": 7,
+      "description": "Vertical wave lift in px.",
+      "control": { "kind": "range", "min": 0, "max": 18, "step": 1 }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1.8,
+      "description": "Wave cycle duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 4, "step": 0.2 }
+    },
+    {
+      "name": "hoverOnly",
+      "type": "boolean",
+      "default": false,
+      "description": "Animate only while hovered or focused.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

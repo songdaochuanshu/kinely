@@ -1,0 +1,49 @@
+{
+  "slug": "skeleton-loader",
+  "name": "Skeleton Loader",
+  "category": "scroll",
+  "tags": ["skeleton", "loading", "shimmer", "placeholder", "transition"],
+  "description": {
+    "en": "GPU-composited loading skeleton (card, list, or profile) with botanical shimmer sweep and loaded-state transition. Pauses offscreen.",
+    "zh": "支持卡片、列表与头像三种骨架布局的流光加载占位组件，可切换加载完成态；离屏暂停，减弱动效时静态占位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "layout",
+      "type": "\"card\" | \"list\" | \"profile\"",
+      "default": "card",
+      "description": "Placeholder wireframe layout.",
+      "control": { "kind": "select", "options": ["card", "list", "profile"] }
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": 3,
+      "description": "Number of text placeholder rows.",
+      "control": { "kind": "range", "min": 1, "max": 5, "step": 1 }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1.6,
+      "description": "Shimmer sweep duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 4, "step": 0.2 }
+    },
+    {
+      "name": "loaded",
+      "type": "boolean",
+      "default": false,
+      "description": "Preview transition into hydrated content.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "border-draw-button",
+  "name": "Border Draw Button",
+  "category": "buttons",
+  "tags": ["button", "border", "stroke", "svg", "hover"],
+  "description": {
+    "en": "Outline button whose SVG perimeter stroke draws cleanly around the corners on hover or keyboard focus.",
+    "zh": "悬停或聚焦时沿边框精确绘制青柠色描边的按钮，支持双角对称闭合与圆角切换。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Inspect source",
+      "description": "Button label text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 460,
+      "description": "Stroke draw duration in ms.",
+      "control": { "kind": "range", "min": 180, "max": 1200, "step": 40 }
+    },
+    {
+      "name": "rounded",
+      "type": "boolean",
+      "default": false,
+      "description": "Use full capsule pill corners.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "dual",
+      "type": "boolean",
+      "default": true,
+      "description": "Draw symmetrically from opposite corners.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

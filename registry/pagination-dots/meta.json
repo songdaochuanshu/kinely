@@ -1,0 +1,49 @@
+{
+  "slug": "pagination-dots",
+  "name": "Pagination Dots",
+  "category": "buttons",
+  "tags": ["pagination", "dots", "carousel", "progress", "nav"],
+  "description": {
+    "en": "Carousel pagination bar with a morphing progress-filled active capsule, prev/next buttons, and offscreen/hover auto-pause.",
+    "zh": "胶囊伸展式分页圆点指示器，激活项内置自动轮播进度填充，支持悬停、聚焦与离屏自动暂停。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": 5,
+      "description": "Number of pagination steps (3–9).",
+      "control": { "kind": "range", "min": 3, "max": 9, "step": 1 }
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "default": true,
+      "description": "Auto-advance with active capsule fill.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 2600,
+      "description": "Slide hold duration in ms.",
+      "control": { "kind": "range", "min": 1000, "max": 6000, "step": 200 }
+    },
+    {
+      "name": "showArrows",
+      "type": "boolean",
+      "default": true,
+      "description": "Display prev/next step buttons.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

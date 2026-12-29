@@ -76,6 +76,75 @@ function ScrollProgressStage({
   );
 }
 
+function BackToTopStage({
+  Component,
+  values,
+  stage,
+}: {
+  Component: ComponentType<Record<string, unknown>>;
+  values: Record<string, string | number | boolean>;
+  stage: "card" | "detail" | "hero";
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    if (max > 0) el.scrollTop = Math.round(max * 0.68);
+  }, []);
+
+  return (
+    <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
+      <div
+        style={{
+          position: "relative",
+          borderRadius: 14,
+          border: "1px solid color-mix(in srgb, currentColor 18%, transparent)",
+          background: "color-mix(in srgb, currentColor 3%, transparent)",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          ref={boxRef}
+          tabIndex={0}
+          aria-label="Scrollable progress preview"
+          style={{
+            height: stage === "detail" ? 230 : 172,
+            overflowY: "auto",
+            padding: "16px 18px 86px",
+            display: "grid",
+            gap: 16,
+            textAlign: "left",
+          }}
+        >
+          <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--accent-ink)" }}>
+            01 // TOP OF DOCUMENT
+          </p>
+          <p style={{ margin: 0, fontSize: 13.5, opacity: 0.78 }}>
+            BackToTop watches scroll progress via passive listeners and rAF, drawing a radial gauge around the trigger.
+          </p>
+          <p style={{ margin: 0, fontSize: 13.5, opacity: 0.72 }}>
+            Scroll this pane up or down, then click the circular arrow button in the corner to glide back to 00%.
+          </p>
+          <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--accent-ink)" }}>
+            02 // MID SECTION
+          </p>
+          <p style={{ margin: 0, fontSize: 13.5, opacity: 0.68 }}>
+            Pass a containerRef for nested panes, or omit it to track the full window document automatically.
+          </p>
+          <p style={{ margin: 0, fontSize: 13.5, opacity: 0.62 }}>
+            Under prefers-reduced-motion, clicking jumps back to top immediately without smooth-scroll motion.
+          </p>
+        </div>
+        <div style={{ position: "absolute", right: 14, bottom: 12 }}>
+          <Component {...values} containerRef={boxRef} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Renders a registry component with sensible demo content.
  * Prop values come from meta defaults, overridden by detail-page controls.
@@ -152,6 +221,12 @@ export function Demo({
     case "noise-gradient":
     case "orbit-rings":
     case "starfield-drift":
+    case "mesh-gradient":
+    case "grid-fade":
+    case "wave-lines":
+    case "particle-network":
+    case "aurora-ribbons":
+    case "spotlight-hero":
       return (
         <div className="demo-stage demo-stage--fill" aria-hidden="true">
           <Component {...values} />
@@ -160,6 +235,8 @@ export function Demo({
       );
     case "typewriter":
     case "scramble-text":
+    case "counter-text":
+    case "glitch-text":
       return (
         <div className="demo-stage demo-stage--center">
           <Component
@@ -177,6 +254,10 @@ export function Demo({
     case "gradient-text-flow":
     case "word-rotate":
     case "underline-draw":
+    case "split-flip-text":
+    case "highlight-sweep":
+    case "wave-text":
+    case "fade-words":
       return (
         <div className="demo-stage demo-stage--center">
           <Component
@@ -196,6 +277,12 @@ export function Demo({
     case "expand-gallery":
     case "flip-card":
     case "stacked-cards":
+    case "hover-lift-card":
+    case "image-zoom-card":
+    case "pricing-card":
+    case "testimonial-card":
+    case "feature-card":
+    case "accordion-card":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
@@ -206,6 +293,12 @@ export function Demo({
     case "dock-nav":
     case "tabs-pill":
     case "menu-morph":
+    case "shine-button":
+    case "border-draw-button":
+    case "toggle-switch":
+    case "segmented-control":
+    case "breadcrumb-trail":
+    case "pagination-dots":
       return (
         <div className="demo-stage demo-stage--center demo-stage--dots" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
@@ -216,12 +309,22 @@ export function Demo({
     case "parallax-layers":
     case "sticky-stack":
     case "reveal-mask":
+    case "line-chart-draw":
+    case "fade-in-up":
+    case "scale-on-scroll":
+    case "heatmap-grid":
+    case "stat-delta":
+    case "horizontal-scroll":
+    case "funnel-bars":
+    case "radar-chart":
+    case "skeleton-loader":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
         </div>
       );
     case "marquee-row":
+    case "section-divider":
       return (
         <div className="demo-stage demo-stage--center" style={{ paddingInline: 0, minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
@@ -229,6 +332,8 @@ export function Demo({
       );
     case "scroll-progress-bar":
       return <ScrollProgressStage Component={Component} values={values} stage={stage} />;
+    case "back-to-top":
+      return <BackToTopStage Component={Component} values={values} stage={stage} />;
     default:
       return (
         <div className="demo-stage demo-stage--center">

@@ -1,0 +1,49 @@
+{
+  "slug": "split-flip-text",
+  "name": "Split Flip Text",
+  "category": "text",
+  "tags": ["text", "flip", "split", "3d", "headline"],
+  "description": {
+    "en": "Characters flip forward into place around a 3D horizontal hinge with crisp stagger on scroll into view. Flat under reduced motion.",
+    "zh": "逐字绕水平轴 3D 翻转入场动效，保持自然词间折行；入屏触发，减弱动效时直接显示。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "ENGINEERED FOR FEEL",
+      "description": "Display headline text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 35,
+      "description": "Delay per character in ms.",
+      "control": { "kind": "range", "min": 10, "max": 120, "step": 5 }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 520,
+      "description": "Flip duration per character in ms.",
+      "control": { "kind": "range", "min": 200, "max": 1200, "step": 40 }
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": false,
+      "description": "Replay flip whenever it scrolls back into view.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

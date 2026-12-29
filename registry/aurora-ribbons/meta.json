@@ -1,0 +1,49 @@
+{
+  "slug": "aurora-ribbons",
+  "name": "Aurora Ribbons",
+  "category": "hero",
+  "tags": ["background", "aurora", "ribbons", "canvas", "hero"],
+  "description": {
+    "en": "Crisp silk-like aurora curtains with luminous bottom spines and vertical veil gradients swaying across canvas. Pauses offscreen.",
+    "zh": "带高亮脊线与垂直渐隐帷幕的极光丝带背景（区别于雾面极光），离屏暂停，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "ribbons",
+      "type": "number",
+      "default": 4,
+      "description": "Number of distinct aurora curtains.",
+      "control": { "kind": "range", "min": 2, "max": 7, "step": 1 }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1,
+      "description": "Curtain sway speed multiplier; 0 is still.",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 0.1 }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 118,
+      "description": "Primary aurora hue (0–360).",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    },
+    {
+      "name": "curtainHeight",
+      "type": "number",
+      "default": 74,
+      "description": "Vertical veil height in px.",
+      "control": { "kind": "range", "min": 30, "max": 130, "step": 4 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

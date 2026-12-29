@@ -1,0 +1,49 @@
+{
+  "slug": "highlight-sweep",
+  "name": "Highlight Sweep",
+  "category": "text",
+  "tags": ["text", "highlight", "marker", "sweep", "headline"],
+  "description": {
+    "en": "Editorial phrase whose emphasized span is swept left-to-right by a slanted lime marker ribbon on scroll into view.",
+    "zh": "入屏时青柠色荧光笔色带由左向右扫过高亮关键词，纯 scaleX 零布局抖动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "before",
+      "type": "string",
+      "default": "Ship motion that feels ",
+      "description": "Leading text before the marker span.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "highlight",
+      "type": "string",
+      "default": "hand-tuned",
+      "description": "Phrase swept by the highlighter.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "after",
+      "type": "string",
+      "default": ", never canned.",
+      "description": "Trailing text after the marker span.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 680,
+      "description": "Marker sweep duration in ms.",
+      "control": { "kind": "range", "min": 200, "max": 1600, "step": 40 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

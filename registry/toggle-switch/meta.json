@@ -1,0 +1,49 @@
+{
+  "slug": "toggle-switch",
+  "name": "Toggle Switch",
+  "category": "buttons",
+  "tags": ["switch", "toggle", "control", "form", "accessible"],
+  "description": {
+    "en": "WAI-ARIA switch control with spring-overshoot thumb travel, press stretch feedback, and live mono state indicator.",
+    "zh": "符合 WAI-ARIA 规范的弹性开关组件，带按压微形变反馈与等宽状态指示；减弱动效时瞬时切换。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Offscreen auto-pause",
+      "description": "Text label beside the switch.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": true,
+      "description": "Initial switch state.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "description": "Switch track size.",
+      "control": { "kind": "select", "options": ["sm", "md", "lg"] }
+    },
+    {
+      "name": "showState",
+      "type": "boolean",
+      "default": true,
+      "description": "Show ON / OFF mono readout.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

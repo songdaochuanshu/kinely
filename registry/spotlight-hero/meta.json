@@ -1,0 +1,49 @@
+{
+  "slug": "spotlight-hero",
+  "name": "Spotlight Hero",
+  "category": "hero",
+  "tags": ["background", "spotlight", "beams", "canvas", "hero"],
+  "description": {
+    "en": "Overhead volumetric stage spotlight cones tracking the pointer across the hero floor with illuminated dust motes. Pauses offscreen.",
+    "zh": "顶部体积聚光灯束跟随光标扫掠舞台地面并照亮悬浮微尘，离屏自动暂停，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "beams",
+      "type": "number",
+      "default": 2,
+      "description": "Number of overhead spotlight cones (1–3).",
+      "control": { "kind": "range", "min": 1, "max": 3, "step": 1 }
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": 0.36,
+      "description": "Cone width spread ratio.",
+      "control": { "kind": "range", "min": 0.15, "max": 0.65, "step": 0.03 }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 0.8,
+      "description": "Beam brightness intensity (0.2–1).",
+      "control": { "kind": "range", "min": 0.2, "max": 1, "step": 0.05 }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 88,
+      "description": "Spotlight hue (0–360).",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

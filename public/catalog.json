@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T04:21:29.384Z",
+  "generatedAt": "2026-12-29T05:36:58.516Z",
   "categories": [
     "hero",
     "text",
@@ -10,8 +10,66 @@
     "data",
     "scroll"
   ],
-  "count": 36,
+  "count": 72,
   "components": [
+    {
+      "slug": "accordion-card",
+      "name": "Accordion Card",
+      "category": "cards",
+      "tags": [
+        "accordion",
+        "faq",
+        "disclosure",
+        "card",
+        "accessible"
+      ],
+      "description": {
+        "en": "Collapsible disclosure card animated smoothly via CSS Grid 0fr-to-1fr rows with rotating indicator and single or multi-open mode.",
+        "zh": "基于 CSS Grid 0fr→1fr 平滑展开的手风琴卡片，支持单开/多开切换与完整 aria-expanded 键盘语义。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "defaultOpen",
+          "type": "number",
+          "default": 0,
+          "description": "Initially expanded row index (0–2).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        },
+        {
+          "name": "allowMultiple",
+          "type": "boolean",
+          "default": false,
+          "description": "Allow multiple rows open at once.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "default": false,
+          "description": "Use compact row padding.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5696
+    },
     {
       "category": "hero",
       "dependencies": [],
@@ -75,6 +133,152 @@
         "hero"
       ],
       "sourceBytes": 3882
+    },
+    {
+      "slug": "aurora-ribbons",
+      "name": "Aurora Ribbons",
+      "category": "hero",
+      "tags": [
+        "background",
+        "aurora",
+        "ribbons",
+        "canvas",
+        "hero"
+      ],
+      "description": {
+        "en": "Crisp silk-like aurora curtains with luminous bottom spines and vertical veil gradients swaying across canvas. Pauses offscreen.",
+        "zh": "带高亮脊线与垂直渐隐帷幕的极光丝带背景（区别于雾面极光），离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "ribbons",
+          "type": "number",
+          "default": 4,
+          "description": "Number of distinct aurora curtains.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 7,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Curtain sway speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 118,
+          "description": "Primary aurora hue (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "curtainHeight",
+          "type": "number",
+          "default": 74,
+          "description": "Vertical veil height in px.",
+          "control": {
+            "kind": "range",
+            "min": 30,
+            "max": 130,
+            "step": 4
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6607
+    },
+    {
+      "slug": "back-to-top",
+      "name": "Back To Top",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "top",
+        "button",
+        "progress",
+        "ring"
+      ],
+      "description": {
+        "en": "Circular back-to-top button encircled by a live SVG radial scroll-progress ring. Smoothly scrolls window or container back to top.",
+        "zh": "环绕实时 SVG 滚动进度环的回到顶部按钮，支持整页或局部滚动容器，减弱动效时瞬时回顶。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "default": 52,
+          "description": "Button diameter in px.",
+          "control": {
+            "kind": "range",
+            "min": 40,
+            "max": 72,
+            "step": 4
+          }
+        },
+        {
+          "name": "showPercent",
+          "type": "boolean",
+          "default": true,
+          "description": "Show mono scroll percentage beside button.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": 0.05,
+          "description": "Scroll fraction before full opacity.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "smooth",
+          "type": "boolean",
+          "default": true,
+          "description": "Smooth scroll back to top.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6265
     },
     {
       "slug": "bar-chart-grow",
@@ -351,6 +555,133 @@
       "sourceBytes": 7253
     },
     {
+      "slug": "border-draw-button",
+      "name": "Border Draw Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "border",
+        "stroke",
+        "svg",
+        "hover"
+      ],
+      "description": {
+        "en": "Outline button whose SVG perimeter stroke draws cleanly around the corners on hover or keyboard focus.",
+        "zh": "悬停或聚焦时沿边框精确绘制青柠色描边的按钮，支持双角对称闭合与圆角切换。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Inspect source",
+          "description": "Button label text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 460,
+          "description": "Stroke draw duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 180,
+            "max": 1200,
+            "step": 40
+          }
+        },
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "default": false,
+          "description": "Use full capsule pill corners.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "dual",
+          "type": "boolean",
+          "default": true,
+          "description": "Draw symmetrically from opposite corners.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4359
+    },
+    {
+      "slug": "breadcrumb-trail",
+      "name": "Breadcrumb Trail",
+      "category": "buttons",
+      "tags": [
+        "breadcrumb",
+        "navigation",
+        "trail",
+        "pills",
+        "accessible"
+      ],
+      "description": {
+        "en": "Semantic breadcrumb bar with active lime pill highlight, selectable path nodes, and expandable middle-level ellipsis collapse.",
+        "zh": "语义化胶囊面包屑导航，带当前层级青柠高亮、可点路径回跳与中间层级省略号折叠展开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "string",
+          "default": "Registry|Buttons|Navigation|Breadcrumb",
+          "description": "Pipe-separated (|) breadcrumb labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "separator",
+          "type": "\"slash\" | \"chevron\" | \"dot\"",
+          "default": "slash",
+          "description": "Divider character between levels.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "slash",
+              "chevron",
+              "dot"
+            ]
+          }
+        },
+        {
+          "name": "collapse",
+          "type": "boolean",
+          "default": false,
+          "description": "Collapse middle levels into an expandable ellipsis.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5926
+    },
+    {
       "category": "data",
       "dependencies": [],
       "description": {
@@ -410,6 +741,73 @@
         "data"
       ],
       "sourceBytes": 2385
+    },
+    {
+      "slug": "counter-text",
+      "name": "Counter Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "counter",
+        "inline",
+        "numbers",
+        "tabular"
+      ],
+      "description": {
+        "en": "Inline prose sentence that automatically detects and rolls up embedded numbers in place without shifting surrounding words.",
+        "zh": "行内数字滚动文字，自动识别句中所有数字并在预留宽度内平滑计数，周围文案零抖动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "72 components tuned at 60 fps with 0 runtime deps",
+          "description": "Sentence containing inline numbers to animate.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 1300,
+          "description": "Count duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 300,
+            "max": 3000,
+            "step": 100
+          }
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "default": true,
+          "description": "Frame inline numbers inside mono badges.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "default": false,
+          "description": "Replay count when scrolling back into view.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4546
     },
     {
       "slug": "dock-nav",
@@ -692,6 +1090,222 @@
       "sourceBytes": 9178
     },
     {
+      "slug": "fade-in-up",
+      "name": "Fade In Up",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "fade",
+        "stagger",
+        "entrance",
+        "container"
+      ],
+      "description": {
+        "en": "Staggered scroll-entrance container that eases child items upward sequentially on viewport entry. Instant under reduced motion.",
+        "zh": "交错淡入上浮容器，滚动入屏时按序将子项平滑推入位；支持重复触发，减弱动效时直接到位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "distance",
+          "type": "number",
+          "default": 22,
+          "description": "Starting downward offset in px.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 60,
+            "step": 2
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 90,
+          "description": "Delay between child items in ms.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 250,
+            "step": 10
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 650,
+          "description": "Entrance duration per item in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 1500,
+            "step": 50
+          }
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "default": false,
+          "description": "Re-trigger each time it enters the viewport.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4673
+    },
+    {
+      "slug": "fade-words",
+      "name": "Fade Words",
+      "category": "text",
+      "tags": [
+        "text",
+        "words",
+        "fade",
+        "rise",
+        "headline"
+      ],
+      "description": {
+        "en": "Baseline-masked word-by-word rise and fade entrance with zero blur filter overhead. Instant under prefers-reduced-motion.",
+        "zh": "基线裁切式逐词淡入上浮动效，无滤镜开销、折行自然；减弱动效时直接静态展示。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Every frame earns its place on screen",
+          "description": "Sentence or headline copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 65,
+          "description": "Delay per word in ms.",
+          "control": {
+            "kind": "range",
+            "min": 15,
+            "max": 180,
+            "step": 5
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 580,
+          "description": "Rise duration per word in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 1400,
+            "step": 40
+          }
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "default": false,
+          "description": "Replay whenever it re-enters view.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3252
+    },
+    {
+      "slug": "feature-card",
+      "name": "Feature Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "feature",
+        "icon",
+        "border",
+        "glow"
+      ],
+      "description": {
+        "en": "Capability card with a geometric SVG icon tile and a pointer-tracking glowing border rim. Illuminates on keyboard focus too.",
+        "zh": "内置几何 SVG 图标砖块的特性卡片，悬停时边框沿光标近处动态发光，键盘聚焦同样点亮。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Zero Runtime Lock-In",
+          "description": "Feature heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "Copy self-contained React + TypeScript straight into your codebase with no wrapper package.",
+          "description": "Supporting feature copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "\"bolt\" | \"shield\" | \"layers\" | \"cpu\"",
+          "default": "bolt",
+          "description": "Built-in geometric icon.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "bolt",
+              "shield",
+              "layers",
+              "cpu"
+            ]
+          }
+        },
+        {
+          "name": "glowRadius",
+          "type": "number",
+          "default": 220,
+          "description": "Border glow radius in px.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 380,
+            "step": 20
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4733
+    },
+    {
       "slug": "flip-card",
       "name": "Flip Card",
       "category": "cards",
@@ -758,6 +1372,218 @@
         "keyboard": true
       },
       "sourceBytes": 6550
+    },
+    {
+      "slug": "funnel-bars",
+      "name": "Funnel Bars",
+      "category": "data",
+      "tags": [
+        "funnel",
+        "conversion",
+        "bars",
+        "chart",
+        "data"
+      ],
+      "description": {
+        "en": "Tapered conversion funnel bars expanding with staggered scaleX motion, tabular counts, and percentage readouts.",
+        "zh": "交错横向展开的转化漏斗条组件，支持居中对称或左对齐，展示等宽数值与阶段转化率。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "values",
+          "type": "string",
+          "default": "1200,840,520,310",
+          "description": "Comma-separated stage values.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "Visited,Previewed,Copied,Shipped",
+          "description": "Comma-separated stage names.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "default": true,
+          "description": "Center bars symmetrically.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 95,
+          "description": "Delay between funnel stages in ms.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 240,
+            "step": 15
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5986
+    },
+    {
+      "slug": "gauge-meter",
+      "name": "Gauge Meter",
+      "category": "data",
+      "tags": [
+        "gauge",
+        "meter",
+        "dial",
+        "svg",
+        "data"
+      ],
+      "description": {
+        "en": "220-degree radial instrument dial with graduated scale ticks, eased needle sweep, and tabular digital readout.",
+        "zh": "220° 刻度盘仪表组件，带内外刻度线、缓动指针扫掠与等宽数字读数，离屏自动停帧。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": 74,
+          "description": "Current meter reading (0–100).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "FRAME BUDGET",
+          "description": "Mono caption below the dial.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "fps",
+          "description": "Unit suffix beside the reading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 1100,
+          "description": "Needle sweep duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 2400,
+            "step": 100
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7399
+    },
+    {
+      "slug": "glitch-text",
+      "name": "Glitch Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "glitch",
+        "cyber",
+        "mono",
+        "headline"
+      ],
+      "description": {
+        "en": "Precision dual-channel chromatic slice glitch text (lime + teal bands) supporting periodic pulse, hover, or continuous modes. Pauses offscreen.",
+        "zh": "青柠与青绿双通道切片位移故障风文字，支持脉冲、悬停或持续模式；离屏自动暂停，减弱动效时零闪烁。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "SIGNAL // LOCKED",
+          "description": "Display text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 4,
+          "description": "Horizontal slice shift in px.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 10,
+            "step": 1
+          }
+        },
+        {
+          "name": "mode",
+          "type": "\"pulse\" | \"hover\" | \"continuous\"",
+          "default": "pulse",
+          "description": "When glitch slices fire.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "pulse",
+              "hover",
+              "continuous"
+            ]
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 2.8,
+          "description": "Pulse cycle duration in seconds.",
+          "control": {
+            "kind": "range",
+            "min": 0.8,
+            "max": 6,
+            "step": 0.2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6180
     },
     {
       "slug": "glow-button",
@@ -908,6 +1734,498 @@
         "keyboard": true
       },
       "sourceBytes": 4269
+    },
+    {
+      "slug": "grid-fade",
+      "name": "Grid Fade",
+      "category": "hero",
+      "tags": [
+        "background",
+        "grid",
+        "spotlight",
+        "canvas",
+        "hero"
+      ],
+      "description": {
+        "en": "Edge-faded drafting grid lit by a pointer-following lantern with glowing intersection nodes. Pauses offscreen, centered under reduced motion.",
+        "zh": "边缘渐隐建筑网格背景，随光标或慢速轨迹点亮局部网格线与交点；离屏自动暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "cellSize",
+          "type": "number",
+          "default": 36,
+          "description": "Grid cell spacing in px.",
+          "control": {
+            "kind": "range",
+            "min": 20,
+            "max": 64,
+            "step": 2
+          }
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": 220,
+          "description": "Lantern illumination radius in px.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 380,
+            "step": 10
+          }
+        },
+        {
+          "name": "autoDrift",
+          "type": "boolean",
+          "default": true,
+          "description": "Gently drift illumination when pointer is outside.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 88,
+          "description": "Accent hue (0–360) for illuminated tracks.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8942
+    },
+    {
+      "slug": "heatmap-grid",
+      "name": "Heatmap Grid",
+      "category": "data",
+      "tags": [
+        "heatmap",
+        "contributions",
+        "grid",
+        "svg",
+        "data"
+      ],
+      "description": {
+        "en": "Contribution activity heatmap scaling cleanly via SVG with column-wave entrance, 5 dark/light botanical tiers, and cell readouts.",
+        "zh": "GitHub 贡献风热力图矩阵，按列波浪入场并适配深浅色五级青柠色阶，支持悬停与方向键读取单格数值。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "weeks",
+          "type": "number",
+          "default": 16,
+          "description": "Number of weekly columns (7 days each).",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 24,
+            "step": 1
+          }
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 42,
+          "description": "Deterministic activity pattern seed.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "default": 0.68,
+          "description": "Active-day ratio (0.2–1).",
+          "control": {
+            "kind": "range",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.04
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 28,
+          "description": "Column entrance stagger in ms.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 80,
+            "step": 4
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8642
+    },
+    {
+      "slug": "highlight-sweep",
+      "name": "Highlight Sweep",
+      "category": "text",
+      "tags": [
+        "text",
+        "highlight",
+        "marker",
+        "sweep",
+        "headline"
+      ],
+      "description": {
+        "en": "Editorial phrase whose emphasized span is swept left-to-right by a slanted lime marker ribbon on scroll into view.",
+        "zh": "入屏时青柠色荧光笔色带由左向右扫过高亮关键词，纯 scaleX 零布局抖动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "before",
+          "type": "string",
+          "default": "Ship motion that feels ",
+          "description": "Leading text before the marker span.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "default": "hand-tuned",
+          "description": "Phrase swept by the highlighter.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "default": ", never canned.",
+          "description": "Trailing text after the marker span.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 680,
+          "description": "Marker sweep duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 1600,
+            "step": 40
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3145
+    },
+    {
+      "slug": "horizontal-scroll",
+      "name": "Horizontal Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "horizontal",
+        "drag",
+        "carousel",
+        "wheel"
+      ],
+      "description": {
+        "en": "Horizontal showcase rail supporting pointer drag, mouse-wheel translation, optional scroll snap, and keyboard/button controls.",
+        "zh": "支持拖拽滑动、滚轮转横向、可选吸附对齐与按钮/键盘控制的横向滚动条带，附实时进度轨。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "cardCount",
+          "type": "number",
+          "default": 6,
+          "description": "Number of showcase cards.",
+          "control": {
+            "kind": "range",
+            "min": 3,
+            "max": 10,
+            "step": 1
+          }
+        },
+        {
+          "name": "wheelTranslate",
+          "type": "boolean",
+          "default": true,
+          "description": "Convert vertical mouse wheel into horizontal scroll.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "snap",
+          "type": "boolean",
+          "default": false,
+          "description": "Snap cards to the leading edge.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": 12,
+          "description": "Gap between cards in px.",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 24,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8899
+    },
+    {
+      "slug": "hover-lift-card",
+      "name": "Hover Lift Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "hover",
+        "elevation",
+        "shadow",
+        "surface"
+      ],
+      "description": {
+        "en": "Tactile surface card rising smoothly on hover or focus with layered ambient shadow and a sweeping top accent rule.",
+        "zh": "悬停或键盘聚焦时平滑上浮并展开分层阴影的卡片，带顶部流光指示条，减弱动效时不位移。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Weighted Elevation",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "Pure transform lift paired with layered ambient shadow and an animated top accent bar.",
+          "description": "Card body copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "lift",
+          "type": "number",
+          "default": 8,
+          "description": "Upward hover lift distance in px.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 18,
+            "step": 1
+          }
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "default": "SURFACE // 01",
+          "description": "Mono kicker badge.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4628
+    },
+    {
+      "slug": "image-zoom-card",
+      "name": "Image Zoom Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "zoom",
+        "media",
+        "gallery",
+        "hover"
+      ],
+      "description": {
+        "en": "Media card with procedural CSS + SVG cover art that scales smoothly inside a masked frame on hover or focus. Zero external image requests.",
+        "zh": "内置程序化渐变几何封面的缩放卡片，悬停或聚焦时在裁切框内平滑放大，无任何外部图片请求。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Botanical Topography",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "Procedural cover art scales inside a masked frame with zero layout shift.",
+          "description": "Supporting caption below the cover.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "default": 1.08,
+          "description": "Cover zoom multiplier on hover/focus.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 1.25,
+            "step": 0.02
+          }
+        },
+        {
+          "name": "artwork",
+          "type": "\"topo\" | \"prism\" | \"meadow\"",
+          "default": "topo",
+          "description": "Built-in procedural cover preset.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "topo",
+              "prism",
+              "meadow"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6326
+    },
+    {
+      "slug": "line-chart-draw",
+      "name": "Line Chart Draw",
+      "category": "data",
+      "tags": [
+        "chart",
+        "line",
+        "axes",
+        "svg",
+        "data"
+      ],
+      "description": {
+        "en": "Multi-axis SVG line chart with Y-scale gridlines, sequential vertex dots, and hover or arrow-key point readouts.",
+        "zh": "带纵轴刻度网格、横轴标签与顶点依次浮现的折线图绘制动画，支持悬停与方向键逐点检视。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "values",
+          "type": "string",
+          "default": "24,42,38,65,58,84,92",
+          "description": "Comma-separated Y-axis values.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "description": "Comma-separated X-axis labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 1200,
+          "description": "Line draw animation duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 300,
+            "max": 2600,
+            "step": 100
+          }
+        },
+        {
+          "name": "showDots",
+          "type": "boolean",
+          "default": true,
+          "description": "Display vertex markers along the series.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9453
     },
     {
       "category": "buttons",
@@ -1115,6 +2433,79 @@
         "keyboard": true
       },
       "sourceBytes": 5826
+    },
+    {
+      "slug": "mesh-gradient",
+      "name": "Mesh Gradient",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "mesh",
+        "gradient",
+        "hero"
+      ],
+      "description": {
+        "en": "Fluid control-point color mesh undulating across canvas with optional spline wireframe isolines. Pauses offscreen, static under reduced motion.",
+        "zh": "基于控制点网格形变的流动多色渐变背景，可选开启网格等值线；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Mesh undulation speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "warp",
+          "type": "number",
+          "default": 0.55,
+          "description": "Vertex displacement amount (0–1).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 96,
+          "description": "Primary botanical palette hue (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "wireframe",
+          "type": "boolean",
+          "default": false,
+          "description": "Overlay subtle deformed mesh isolines.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7352
     },
     {
       "slug": "noise-gradient",
@@ -1339,6 +2730,76 @@
       "sourceBytes": 8279
     },
     {
+      "slug": "pagination-dots",
+      "name": "Pagination Dots",
+      "category": "buttons",
+      "tags": [
+        "pagination",
+        "dots",
+        "carousel",
+        "progress",
+        "nav"
+      ],
+      "description": {
+        "en": "Carousel pagination bar with a morphing progress-filled active capsule, prev/next buttons, and offscreen/hover auto-pause.",
+        "zh": "胶囊伸展式分页圆点指示器，激活项内置自动轮播进度填充，支持悬停、聚焦与离屏自动暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": 5,
+          "description": "Number of pagination steps (3–9).",
+          "control": {
+            "kind": "range",
+            "min": 3,
+            "max": 9,
+            "step": 1
+          }
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-advance with active capsule fill.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 2600,
+          "description": "Slide hold duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 1000,
+            "max": 6000,
+            "step": 200
+          }
+        },
+        {
+          "name": "showArrows",
+          "type": "boolean",
+          "default": true,
+          "description": "Display prev/next step buttons.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7290
+    },
+    {
       "slug": "parallax-layers",
       "name": "Parallax Layers",
       "category": "scroll",
@@ -1413,6 +2874,149 @@
       "sourceBytes": 7914
     },
     {
+      "slug": "particle-network",
+      "name": "Particle Network",
+      "category": "hero",
+      "tags": [
+        "background",
+        "particles",
+        "network",
+        "canvas",
+        "hero"
+      ],
+      "description": {
+        "en": "Constellation particle graph linking nearby nodes and desktop cursor with distance-faded hairlines. Pauses offscreen, static under reduced motion.",
+        "zh": "粒子星座连线网络背景，邻近节点与光标自动生成距离衰减细线；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "nodes",
+          "type": "number",
+          "default": 42,
+          "description": "Number of graph nodes.",
+          "control": {
+            "kind": "range",
+            "min": 15,
+            "max": 85,
+            "step": 1
+          }
+        },
+        {
+          "name": "linkDistance",
+          "type": "number",
+          "default": 125,
+          "description": "Maximum edge connection distance in px.",
+          "control": {
+            "kind": "range",
+            "min": 60,
+            "max": 200,
+            "step": 5
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Drift speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 90,
+          "description": "Accent hue (0–360) for links and primary nodes.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8263
+    },
+    {
+      "slug": "pricing-card",
+      "name": "Pricing Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "pricing",
+        "plan",
+        "checklist",
+        "toggle"
+      ],
+      "description": {
+        "en": "Highlighted pricing tier card with an interactive monthly/annual billing switch, tabular price readout, and verified feature checklist.",
+        "zh": "带高亮推荐态、月付/年付（-20%）切换与勾选特性列表的定价卡片，等宽价格切换不抖动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "plan",
+          "type": "string",
+          "default": "Pro Studio",
+          "description": "Tier title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "monthlyPrice",
+          "type": "number",
+          "default": 29,
+          "description": "Monthly price in USD.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 199,
+            "step": 1
+          }
+        },
+        {
+          "name": "featured",
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight card with accent border and CTA.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "ctaLabel",
+          "type": "string",
+          "default": "Start building",
+          "description": "Action button label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6834
+    },
+    {
       "slug": "progress-ring",
       "name": "Progress Ring",
       "category": "data",
@@ -1484,6 +3088,76 @@
         "keyboard": true
       },
       "sourceBytes": 6859
+    },
+    {
+      "slug": "radar-chart",
+      "name": "Radar Chart",
+      "category": "data",
+      "tags": [
+        "radar",
+        "spider",
+        "chart",
+        "polygon",
+        "data"
+      ],
+      "description": {
+        "en": "Polygonal multi-axis radar chart expanding radially on scroll into view with interactive vertex hover and arrow-key scores.",
+        "zh": "多维多边形雷达图组件，入屏由中心径向展开，支持悬停与方向键检视各维得分。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "values",
+          "type": "string",
+          "default": "96,92,95,90,94,88",
+          "description": "Comma-separated axis scores (0–100).",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "Mobile,Theme,Motion,Focus,Perf,DX",
+          "description": "Comma-separated axis labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "rings",
+          "type": "number",
+          "default": 4,
+          "description": "Concentric grid rings (2–5).",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 5,
+            "step": 1
+          }
+        },
+        {
+          "name": "fillOpacity",
+          "type": "number",
+          "default": 0.24,
+          "description": "Polygon interior fill opacity.",
+          "control": {
+            "kind": "range",
+            "min": 0.05,
+            "max": 0.55,
+            "step": 0.05
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7891
     },
     {
       "slug": "reveal-mask",
@@ -1632,6 +3306,73 @@
         "keyboard": true
       },
       "sourceBytes": 5060
+    },
+    {
+      "slug": "scale-on-scroll",
+      "name": "Scale On Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "scale",
+        "zoom",
+        "viewport",
+        "card"
+      ],
+      "description": {
+        "en": "Continuously scales a card or media block up to full size as it approaches viewport center. Detaches scroll listeners offscreen.",
+        "zh": "随滚动靠近视口中心平滑放大至满尺寸的展示容器，离屏自动解绑滚动监听，减弱动效时固定 100%。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "minScale",
+          "type": "number",
+          "default": 0.86,
+          "description": "Minimum scale near viewport edges (0.7–0.98).",
+          "control": {
+            "kind": "range",
+            "min": 0.7,
+            "max": 0.98,
+            "step": 0.02
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Viewport Scale Frame",
+          "description": "Default card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "default": "Expands smoothly toward full scale as it approaches the center of the viewport.",
+          "description": "Default card description.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "elevate",
+          "type": "boolean",
+          "default": true,
+          "description": "Deepen border and shadow near full scale.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5381
     },
     {
       "slug": "scramble-text",
@@ -1843,6 +3584,294 @@
       "sourceBytes": 1949
     },
     {
+      "slug": "section-divider",
+      "name": "Section Divider",
+      "category": "scroll",
+      "tags": [
+        "divider",
+        "wave",
+        "diagonal",
+        "section",
+        "transition"
+      ],
+      "description": {
+        "en": "Animated architectural section divider supporting dual-wave horizon, diagonal drafting cut, and scanning pulse rule. Pauses offscreen.",
+        "zh": "版块过渡分隔线动画，支持双层波浪、斜切刻度流与脉冲扫描细线三种样式，离屏自动暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"wave\" | \"tilt\" | \"pulse\"",
+          "default": "wave",
+          "description": "Divider geometry preset.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "wave",
+              "tilt",
+              "pulse"
+            ]
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 68,
+          "description": "Divider strip height in px.",
+          "control": {
+            "kind": "range",
+            "min": 36,
+            "max": 120,
+            "step": 4
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 7,
+          "description": "Cycle duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 18,
+            "step": 1
+          }
+        },
+        {
+          "name": "flip",
+          "type": "boolean",
+          "default": false,
+          "description": "Flip divider vertically.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7178
+    },
+    {
+      "slug": "segmented-control",
+      "name": "Segmented Control",
+      "category": "buttons",
+      "tags": [
+        "segmented",
+        "radio",
+        "switcher",
+        "control",
+        "nav"
+      ],
+      "description": {
+        "en": "Recessed architectural radio switcher with a sliding elevated indicator plate and roving arrow-key navigation.",
+        "zh": "凹槽式分段单选控制器，内置浮起滑块指示板与方向键漫游焦点，支持全宽拉伸与紧凑尺寸。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "options",
+          "type": "string",
+          "default": "Canvas|SVG|CSS",
+          "description": "Pipe-separated (|) segment labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "default": 0,
+          "description": "Initially active segment index.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": false,
+          "description": "Stretch segments evenly across container.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "dense",
+          "type": "boolean",
+          "default": false,
+          "description": "Compact vertical padding.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6095
+    },
+    {
+      "slug": "shine-button",
+      "name": "Shine Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "shine",
+        "sheen",
+        "cta",
+        "hover"
+      ],
+      "description": {
+        "en": "High-contrast pill CTA swept by an angled specular light ribbon on hover/focus and optional periodic idle cadence. Pauses offscreen.",
+        "zh": "带斜切高光扫掠的行动按钮，支持悬停聚焦触发与定时微光扫过；离屏暂停，减弱动效时静默。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Copy component",
+          "description": "Button label text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "autoShine",
+          "type": "boolean",
+          "default": true,
+          "description": "Sweep periodic shine automatically while visible.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 3400,
+          "description": "Idle shine cycle duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 1500,
+            "max": 7000,
+            "step": 200
+          }
+        },
+        {
+          "name": "variant",
+          "type": "\"accent\" | \"dark\"",
+          "default": "accent",
+          "description": "Button fill palette.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "accent",
+              "dark"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5377
+    },
+    {
+      "slug": "skeleton-loader",
+      "name": "Skeleton Loader",
+      "category": "scroll",
+      "tags": [
+        "skeleton",
+        "loading",
+        "shimmer",
+        "placeholder",
+        "transition"
+      ],
+      "description": {
+        "en": "GPU-composited loading skeleton (card, list, or profile) with botanical shimmer sweep and loaded-state transition. Pauses offscreen.",
+        "zh": "支持卡片、列表与头像三种骨架布局的流光加载占位组件，可切换加载完成态；离屏暂停，减弱动效时静态占位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "layout",
+          "type": "\"card\" | \"list\" | \"profile\"",
+          "default": "card",
+          "description": "Placeholder wireframe layout.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "card",
+              "list",
+              "profile"
+            ]
+          }
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "default": 3,
+          "description": "Number of text placeholder rows.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 5,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1.6,
+          "description": "Shimmer sweep duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 4,
+            "step": 0.2
+          }
+        },
+        {
+          "name": "loaded",
+          "type": "boolean",
+          "default": false,
+          "description": "Preview transition into hydrated content.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6022
+    },
+    {
       "slug": "sparkline-draw",
       "name": "Sparkline Draw",
       "category": "data",
@@ -1910,6 +3939,76 @@
       "sourceBytes": 10119
     },
     {
+      "slug": "split-flip-text",
+      "name": "Split Flip Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "flip",
+        "split",
+        "3d",
+        "headline"
+      ],
+      "description": {
+        "en": "Characters flip forward into place around a 3D horizontal hinge with crisp stagger on scroll into view. Flat under reduced motion.",
+        "zh": "逐字绕水平轴 3D 翻转入场动效，保持自然词间折行；入屏触发，减弱动效时直接显示。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "ENGINEERED FOR FEEL",
+          "description": "Display headline text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 35,
+          "description": "Delay per character in ms.",
+          "control": {
+            "kind": "range",
+            "min": 10,
+            "max": 120,
+            "step": 5
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 520,
+          "description": "Flip duration per character in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 1200,
+            "step": 40
+          }
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "default": false,
+          "description": "Replay flip whenever it scrolls back into view.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3575
+    },
+    {
       "category": "cards",
       "dependencies": [],
       "description": {
@@ -1969,6 +4068,82 @@
         "gallery"
       ],
       "sourceBytes": 3132
+    },
+    {
+      "slug": "spotlight-hero",
+      "name": "Spotlight Hero",
+      "category": "hero",
+      "tags": [
+        "background",
+        "spotlight",
+        "beams",
+        "canvas",
+        "hero"
+      ],
+      "description": {
+        "en": "Overhead volumetric stage spotlight cones tracking the pointer across the hero floor with illuminated dust motes. Pauses offscreen.",
+        "zh": "顶部体积聚光灯束跟随光标扫掠舞台地面并照亮悬浮微尘，离屏自动暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "beams",
+          "type": "number",
+          "default": 2,
+          "description": "Number of overhead spotlight cones (1–3).",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 3,
+            "step": 1
+          }
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "default": 0.36,
+          "description": "Cone width spread ratio.",
+          "control": {
+            "kind": "range",
+            "min": 0.15,
+            "max": 0.65,
+            "step": 0.03
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 0.8,
+          "description": "Beam brightness intensity (0.2–1).",
+          "control": {
+            "kind": "range",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 88,
+          "description": "Spotlight hue (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8481
     },
     {
       "slug": "stacked-cards",
@@ -2122,6 +4297,76 @@
       "sourceBytes": 8733
     },
     {
+      "slug": "stat-delta",
+      "name": "Stat Delta",
+      "category": "data",
+      "tags": [
+        "stats",
+        "kpi",
+        "delta",
+        "metric",
+        "data"
+      ],
+      "description": {
+        "en": "KPI metric card pairing a tabular count-up with an animated directional trend arrow badge and magnitude bar.",
+        "zh": "带涨跌箭头徽章与幅度条的指标卡片，主数值入屏平滑缓动计数且等宽零抖动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "MAIN BUNDLE",
+          "description": "Metric heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": 434,
+          "description": "Target metric figure.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 9999,
+            "step": 10
+          }
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "kB",
+          "description": "Unit suffix beside the figure.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "delta",
+          "type": "number",
+          "default": 24.8,
+          "description": "Percentage change (positive = up, negative = down).",
+          "control": {
+            "kind": "range",
+            "min": -99,
+            "max": 200,
+            "step": 0.5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6142
+    },
+    {
       "slug": "sticky-stack",
       "name": "Sticky Stack",
       "category": "scroll",
@@ -2257,6 +4502,70 @@
       "sourceBytes": 6293
     },
     {
+      "slug": "testimonial-card",
+      "name": "Testimonial Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "testimonial",
+        "quote",
+        "avatar",
+        "social-proof"
+      ],
+      "description": {
+        "en": "Editorial testimonial quote card with a monogram initials avatar circle (zero external images) and interactive quote switcher dots.",
+        "zh": "首字母圆环头像评价卡片（无外部头像请求），支持多条评价圆点切换与可选自动轮播。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "quote",
+          "type": "string",
+          "default": "Dropped straight into our repo with zero motion-library baggage and clean keyboard focus.",
+          "description": "Primary quote copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "default": "Miku Sato",
+          "description": "Author name (initials derived automatically).",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": "Staff Design Engineer",
+          "description": "Author title or company.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "autoRotate",
+          "type": "boolean",
+          "default": false,
+          "description": "Cycle through companion quotes automatically.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7253
+    },
+    {
       "slug": "tilt-card-3d",
       "name": "Tilt Card 3D",
       "category": "cards",
@@ -2322,6 +4631,75 @@
         "keyboard": true
       },
       "sourceBytes": 8878
+    },
+    {
+      "slug": "toggle-switch",
+      "name": "Toggle Switch",
+      "category": "buttons",
+      "tags": [
+        "switch",
+        "toggle",
+        "control",
+        "form",
+        "accessible"
+      ],
+      "description": {
+        "en": "WAI-ARIA switch control with spring-overshoot thumb travel, press stretch feedback, and live mono state indicator.",
+        "zh": "符合 WAI-ARIA 规范的弹性开关组件，带按压微形变反馈与等宽状态指示；减弱动效时瞬时切换。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Offscreen auto-pause",
+          "description": "Text label beside the switch.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": true,
+          "description": "Initial switch state.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Switch track size.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          }
+        },
+        {
+          "name": "showState",
+          "type": "boolean",
+          "default": true,
+          "description": "Show ON / OFF mono readout.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4820
     },
     {
       "slug": "typewriter",
@@ -2469,6 +4847,152 @@
         "keyboard": true
       },
       "sourceBytes": 5627
+    },
+    {
+      "slug": "wave-lines",
+      "name": "Wave Lines",
+      "category": "hero",
+      "tags": [
+        "background",
+        "waves",
+        "lines",
+        "canvas",
+        "hero"
+      ],
+      "description": {
+        "en": "Layered harmonic contour ribbons undulating smoothly across canvas with progressive phase shift. Pauses offscreen, static under reduced motion.",
+        "zh": "多层相位递进的谐波等高线条背景，随深浅色自适应；离屏自动暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "lines",
+          "type": "number",
+          "default": 13,
+          "description": "Number of stacked wave lines.",
+          "control": {
+            "kind": "range",
+            "min": 5,
+            "max": 24,
+            "step": 1
+          }
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "default": 34,
+          "description": "Vertical wave amplitude in px.",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 72,
+            "step": 2
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Flow speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 92,
+          "description": "Accent hue (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5580
+    },
+    {
+      "slug": "wave-text",
+      "name": "Wave Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "wave",
+        "kinetic",
+        "characters",
+        "headline"
+      ],
+      "description": {
+        "en": "Characters undulate smoothly along a harmonic sine wave with staggered phase offsets. Pauses offscreen, flat under reduced motion.",
+        "zh": "逐字正弦波浪起伏动效，保持自然词间换行；离屏自动暂停，减弱动效时静止平排。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Fluid harmonic rhythm",
+          "description": "Display phrase.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "default": 7,
+          "description": "Vertical wave lift in px.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 18,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1.8,
+          "description": "Wave cycle duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 4,
+            "step": 0.2
+          }
+        },
+        {
+          "name": "hoverOnly",
+          "type": "boolean",
+          "default": false,
+          "description": "Animate only while hovered or focused.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3931
     },
     {
       "slug": "word-rotate",

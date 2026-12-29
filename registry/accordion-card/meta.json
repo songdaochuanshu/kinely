@@ -1,0 +1,42 @@
+{
+  "slug": "accordion-card",
+  "name": "Accordion Card",
+  "category": "cards",
+  "tags": ["accordion", "faq", "disclosure", "card", "accessible"],
+  "description": {
+    "en": "Collapsible disclosure card animated smoothly via CSS Grid 0fr-to-1fr rows with rotating indicator and single or multi-open mode.",
+    "zh": "基于 CSS Grid 0fr→1fr 平滑展开的手风琴卡片，支持单开/多开切换与完整 aria-expanded 键盘语义。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "defaultOpen",
+      "type": "number",
+      "default": 0,
+      "description": "Initially expanded row index (0–2).",
+      "control": { "kind": "range", "min": 0, "max": 2, "step": 1 }
+    },
+    {
+      "name": "allowMultiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Allow multiple rows open at once.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "default": false,
+      "description": "Use compact row padding.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

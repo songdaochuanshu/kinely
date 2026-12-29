@@ -1,0 +1,49 @@
+{
+  "slug": "pricing-card",
+  "name": "Pricing Card",
+  "category": "cards",
+  "tags": ["card", "pricing", "plan", "checklist", "toggle"],
+  "description": {
+    "en": "Highlighted pricing tier card with an interactive monthly/annual billing switch, tabular price readout, and verified feature checklist.",
+    "zh": "带高亮推荐态、月付/年付（-20%）切换与勾选特性列表的定价卡片，等宽价格切换不抖动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "plan",
+      "type": "string",
+      "default": "Pro Studio",
+      "description": "Tier title.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "monthlyPrice",
+      "type": "number",
+      "default": 29,
+      "description": "Monthly price in USD.",
+      "control": { "kind": "range", "min": 0, "max": 199, "step": 1 }
+    },
+    {
+      "name": "featured",
+      "type": "boolean",
+      "default": true,
+      "description": "Highlight card with accent border and CTA.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "default": "Start building",
+      "description": "Action button label.",
+      "control": { "kind": "text" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

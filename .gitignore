@@ -7,6 +7,6 @@ dist/
 #  remove these lines from .gitignore if you want them tracked.)
 .admin-token.local
 screenshots/
-TASK-antigravity-36.md
+TASK-*.md
 test-results/
 playwright-report/
