@@ -1,0 +1,49 @@
+{
+  "slug": "floating-orbs",
+  "name": "Floating Orbs",
+  "category": "hero",
+  "tags": [
+    "background",
+    "decorative",
+    "motion"
+  ],
+  "description": {
+    "en": "Translucent circles drift at different speeds to suggest depth.",
+    "zh": "半透明圆球以不同速度漂移，呈现层次感。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": 5,
+      "description": "Number of drifting orbs.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 10,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 168,
+      "description": "Base color hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

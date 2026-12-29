@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "topographic-lines",
+  "type": "registry:ui",
+  "title": "Topographic Lines",
+  "description": "Layered contour lines with a slow sideways drift.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/topographic-lines.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface TopographicLinesProps {\n  density?: number;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function TopographicLines({ density = 16, hue = 168, className, style }: TopographicLinesProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const count = Number.isFinite(density) ? Math.max(5, Math.min(32, Math.round(density))) : 16;\n  const color = Number.isFinite(hue) ? hue : 168;\n  const contours = Array.from({ length: count }, (_, line) =>\n    Array.from({ length: 45 }, (_, i) => {\n      const x = i * 20 - 80;\n      const y = (line + 0.5) * (320 / count)\n        + Math.sin(x / 130 + line / count * 4) * 35\n        + Math.cos(x / 57 + line / count * 2) * 17;\n      return `${i === 0 ? \"M\" : \"L\"}${x} ${y.toFixed(2)}`;\n    }).join(\" \"),\n  );\n\n  return (\n    <div\n      ref={root}\n      aria-hidden=\"true\"\n      className={className}\n      data-kinely-topographic-lines=\"\"\n      data-running={visible}\n      style={{\n        position: \"relative\",\n        width: \"100%\",\n        height: \"100%\",\n        minHeight: 180,\n        overflow: \"hidden\",\n        isolation: \"isolate\",\n        pointerEvents: \"none\",\n        ...style,\n      }}\n    >\n      <style>{`\n        [data-kinely-topographic-lines][data-running=\"false\"] .kinely-topographic-lines-motion {\n          animation-play-state: paused;\n        }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-topographic-lines] .kinely-topographic-lines-motion { animation: none !important; }\n        }\n        .kinely-topographic-lines-motion { animation: kinely-contour-drift 16s ease-in-out infinite alternate; }\n        @keyframes kinely-contour-drift { from { transform: translateX(-20px); } to { transform: translateX(24px); } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 720 320\" preserveAspectRatio=\"xMidYMid slice\"\n        style={{ position: \"absolute\", inset: 0, background: `hsl(${color} 56% 42% / .08)` }}>\n        <g className=\"kinely-topographic-lines-motion\" fill=\"none\"\n          stroke={`color-mix(in srgb, CanvasText 35%, hsl(${color} 70% 44%))`}>\n          {contours.map((line, index) => (\n            <path key={index} d={line} strokeWidth={index % 4 === 0 ? 1.6 : 0.85}\n              opacity={index % 4 === 0 ? 0.62 : 0.34} />\n          ))}\n        </g>\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "decorative",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight-marker-text",
+  "type": "registry:ui",
+  "title": "Highlight Marker Text",
+  "description": "A marker stroke appears under a selected phrase as it enters the viewport.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/highlight-marker-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface HighlightMarkerTextProps {\n  text?: string;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\n\nexport default function HighlightMarkerText({ text = \"Read this before you ship\", hue = 51, className, style }: HighlightMarkerTextProps) {\n  const marker = useRef<HTMLElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = marker.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => {\n      if (!entry.isIntersecting) return;\n      setVisible(true);\n      observer.disconnect();\n    });\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const tone = Number.isFinite(hue) ? hue : 51;\n  return (\n    <mark ref={marker} className={className} data-kinely-marker={visible ? \"drawn\" : \"idle\"} style={{\n      color: \"inherit\", overflowWrap: \"anywhere\", backgroundColor: \"transparent\",\n      backgroundImage: `linear-gradient(hsl(${tone} 84% 50% / .34), hsl(${tone} 84% 50% / .34))`,\n      backgroundRepeat: \"no-repeat\", backgroundPosition: \"left 90%\",\n      boxDecorationBreak: \"clone\", WebkitBoxDecorationBreak: \"clone\", ...style,\n    }}>\n      <style>{`\n        [data-kinely-marker] { background-size: 0% 58%; transition: background-size .65s ease-out; }\n        [data-kinely-marker=\"drawn\"] { background-size: 100% 58%; }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-marker] { background-size: 100% 58%; transition: none; }\n        }\n      `}</style>\n      {text}\n    </mark>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "text",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

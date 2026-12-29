@@ -1,0 +1,49 @@
+{
+  "slug": "light-rays",
+  "name": "Light Rays",
+  "category": "hero",
+  "tags": [
+    "background",
+    "decorative",
+    "motion"
+  ],
+  "description": {
+    "en": "A fan of soft light beams rocks gently from the upper edge.",
+    "zh": "一束束柔光从上缘散开，轻微摆动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 168,
+      "description": "Base color hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 0.65,
+      "description": "Beam opacity.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

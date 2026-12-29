@@ -1,0 +1,49 @@
+{
+  "slug": "topographic-lines",
+  "name": "Topographic Lines",
+  "category": "hero",
+  "tags": [
+    "background",
+    "decorative",
+    "motion"
+  ],
+  "description": {
+    "en": "Layered contour lines with a slow sideways drift.",
+    "zh": "多层等高线向侧面缓慢漂移。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "density",
+      "type": "number",
+      "default": 16,
+      "description": "Number of contour lines.",
+      "control": {
+        "kind": "range",
+        "min": 5,
+        "max": 32,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 168,
+      "description": "Base color hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "highlight-marker-text",
+  "name": "Highlight Marker Text",
+  "category": "text",
+  "tags": [
+    "typography",
+    "text",
+    "motion"
+  ],
+  "description": {
+    "en": "A marker stroke appears under a selected phrase as it enters the viewport.",
+    "zh": "词组进入视口时，马克笔底色从左到右展开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Read this before you ship",
+      "description": "Text behind the marker stroke.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 51,
+      "description": "Marker hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
