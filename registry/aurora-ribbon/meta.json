@@ -1,0 +1,49 @@
+{
+  "slug": "aurora-ribbon",
+  "name": "Aurora Ribbon",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "ribbon",
+    "svg"
+  ],
+  "description": {
+    "en": "A single folded ribbon with a bright seam drifts across the hero.",
+    "zh": "带有发光折线的单条折叠丝带缓慢掠过 Hero 背景。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 153,
+      "description": "Starting ribbon hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 0.73,
+      "description": "Ribbon opacity.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

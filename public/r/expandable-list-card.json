@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-list-card",
+  "type": "registry:ui",
+  "title": "Expandable List Card",
+  "description": "Native disclosures expand independently inside a fixed-height list pane.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/expandable-list-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, type CSSProperties, type ReactNode } from \"react\";\n\nexport interface ExpandableListItem {\n  id: string;\n  title: string;\n  detail: ReactNode;\n}\n\nexport interface ExpandableListCardProps {\n  title?: string;\n  height?: number;\n  items?: readonly ExpandableListItem[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly ExpandableListItem[] = [\n  { id: \"arrive\", title: \"Arrival\", detail: \"Use the courtyard entrance. The studio opens at 09:30.\" },\n  { id: \"access\", title: \"Access\", detail: \"The first floor is step-free. A lift serves the gallery.\" },\n  { id: \"materials\", title: \"Materials\", detail: \"Paper, pencils, and clips are available at each table.\" },\n];\n\nexport default function ExpandableListCard({\n  title = \"Studio visit\", height = 151, items = sample, className, style,\n}: ExpandableListCardProps) {\n  const name = useId();\n  const size = Number.isFinite(height) ? Math.max(96, Math.min(420, height)) : 151;\n\n  return (\n    <article className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: 11, borderRadius: 12,\n      border: \"1px solid color-mix(in srgb, currentColor 26%, transparent)\", ...style,\n    }}>\n      <h3 id={name} style={{ fontSize: \"1em\", margin: \"0 0 7px\" }}>{title}</h3>\n      {items.length ? <div role=\"region\" aria-labelledby={name} tabIndex={0} style={{\n        height: size, overflowY: \"auto\", overscrollBehaviorY: \"contain\", scrollbarGutter: \"stable\",\n        minWidth: 0, padding: 3,\n      }}>\n        {items.map(({ id, title: label, detail }) => <details key={id} style={{\n          minWidth: 0, marginBottom: 4, padding: \"4px 6px\", borderRadius: 7,\n          border: \"1px solid color-mix(in srgb, currentColor 18%, transparent)\",\n        }}>\n          <summary style={{ cursor: \"pointer\", fontWeight: 650, fontSize: \".9em\" }}>{label}</summary>\n          <div style={{ paddingBlockStart: 4, fontSize: \".83em\" }}>{detail}</div>\n        </details>)}\n      </div> : <p style={{ margin: 0 }}>No items yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "details",
+      "list"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "slope-chart",
+  "name": "Slope Chart",
+  "category": "data",
+  "tags": [
+    "chart",
+    "before-after",
+    "comparison"
+  ],
+  "description": {
+    "en": "Slope lines show changes between two observations, alongside a readable value table.",
+    "zh": "用斜线展示两次观测之间的变化，辅以可读的数值表。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Changes across a release",
+      "description": "Chart heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "beforeLabel",
+      "type": "string",
+      "default": "Before",
+      "description": "First observation heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "afterLabel",
+      "type": "string",
+      "default": "After",
+      "description": "Second observation heading.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

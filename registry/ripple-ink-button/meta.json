@@ -1,0 +1,46 @@
+{
+  "slug": "ripple-ink-button",
+  "name": "Ripple Ink Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "ink",
+    "feedback"
+  ],
+  "description": {
+    "en": "A soft ink stain spreads from the pointer or from the center for keyboard activation.",
+    "zh": "柔和墨迹从指针位置扩开，用键盘触发时从中心扩开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Place stamp",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 209,
+      "description": "First ink hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

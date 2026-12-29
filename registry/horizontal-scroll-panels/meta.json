@@ -1,0 +1,34 @@
+{
+  "slug": "horizontal-scroll-panels",
+  "name": "Horizontal Scroll Panels",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "panels",
+    "snap"
+  ],
+  "description": {
+    "en": "A full-width snap rail shows one panel at a time with previous and next controls.",
+    "zh": "支持滚动吸附的全宽面板轨道，每次呈现一块面板，可用按钮切换。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Working with cut paper",
+      "description": "Heading and accessible region name prefix.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-glare-card",
+  "type": "registry:ui",
+  "title": "Tilt Glare Card",
+  "description": "A card tilts slightly while a broad reflection tracks the pointer.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/tilt-glare-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties, PointerEvent } from \"react\";\n\nexport interface TiltGlareCardProps {\n  title?: string;\n  detail?: string;\n  tilt?: number;\n  href?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function TiltGlareCard({\n  title = \"Window light\", detail = \"A brushed surface gathers light as you move across it.\",\n  tilt = 11, href, className, style,\n}: TiltGlareCardProps) {\n  const amount = Number.isFinite(tilt) ? Math.max(0, Math.min(18, tilt)) : 11;\n  const setPosition = (event: PointerEvent<HTMLElement>) => {\n    if (event.pointerType === \"touch\" || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const element = event.currentTarget;\n    const bounds = element.getBoundingClientRect();\n    if (!bounds.width || !bounds.height) return;\n    const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));\n    const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));\n    element.style.setProperty(\"--kinely-glare-x\", `${100 * x}%`);\n    element.style.setProperty(\"--kinely-glare-y\", `${100 * y}%`);\n    element.style.setProperty(\"--kinely-glare-rx\", `${amount * (1 - 2 * y)}deg`);\n    element.style.setProperty(\"--kinely-glare-ry\", `${amount * (2 * x - 1)}deg`);\n  };\n  const reset = ({ currentTarget }: PointerEvent<HTMLElement>) => {\n    for (const property of [\"x\", \"y\", \"rx\", \"ry\"]) currentTarget.style.removeProperty(`--kinely-glare-${property}`);\n  };\n\n  return (\n    <article className={className} data-kinely-glare=\"\" onPointerMove={setPosition} onPointerLeave={reset} onPointerCancel={reset}\n      style={{ minWidth: 0, maxWidth: \"100%\", padding: 5, perspective: 760, overflowWrap: \"anywhere\", ...style }}>\n      <style>{`\n        .kinely-glare-face {\n          transform: rotateX(var(--kinely-glare-rx, 0deg)) rotateY(var(--kinely-glare-ry, 0deg));\n          transition: transform 180ms ease-out;\n        }\n        .kinely-glare-reflection {\n          background: radial-gradient(ellipse at var(--kinely-glare-x, 19%) var(--kinely-glare-y, 22%),\n            color-mix(in srgb, CanvasText 18%, transparent), transparent 65%);\n        }\n        @media (prefers-reduced-motion: reduce) {\n          .kinely-glare-face { transform: none; transition: none; }\n          .kinely-glare-reflection {\n            background: radial-gradient(ellipse at 19% 22%, color-mix(in srgb, CanvasText 18%, transparent), transparent 65%);\n          }\n        }\n      `}</style>\n      <div className=\"kinely-glare-face\" style={{\n        position: \"relative\", isolation: \"isolate\", minWidth: 0, padding: 14, borderRadius: 13,\n        border: \"1px solid color-mix(in srgb, currentColor 27%, transparent)\",\n        background: \"color-mix(in srgb, Canvas 91%, #597680)\", color: \"CanvasText\",\n      }}>\n        <span className=\"kinely-glare-reflection\" aria-hidden=\"true\" style={{\n          position: \"absolute\", zIndex: -1, inset: 0, pointerEvents: \"none\", borderRadius: \"inherit\",\n        }} />\n        <h3 style={{ margin: 0, fontSize: \"1.02em\" }}>\n          {href ? <a href={href} style={{ color: \"inherit\" }}>{title}</a> : title}\n        </h3>\n        {detail && <p style={{ margin: \"6px 0 0\", fontSize: \".86em\" }}>{detail}</p>}\n      </div>\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "tilt",
+      "reflection"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

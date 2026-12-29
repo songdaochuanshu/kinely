@@ -1,0 +1,55 @@
+{
+  "slug": "tilt-glare-card",
+  "name": "Tilt Glare Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "tilt",
+    "reflection"
+  ],
+  "description": {
+    "en": "A card tilts slightly while a broad reflection tracks the pointer.",
+    "zh": "卡片随指针轻微倾斜，宽幅反光沿指针移动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Window light",
+      "description": "Card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "default": "A brushed surface gathers light as you move across it.",
+      "description": "Supporting line.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": 11,
+      "description": "Maximum tilt in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 18,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "dot-matrix-wave",
+  "name": "Dot Matrix Wave",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "dots",
+    "matrix"
+  ],
+  "description": {
+    "en": "A stepped brightness wave crosses an LED-like dot matrix.",
+    "zh": "阶梯式亮度波穿过 LED 风格的点阵。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "columns",
+      "type": "number",
+      "default": 16,
+      "description": "Number of dot columns.",
+      "control": {
+        "kind": "range",
+        "min": 7,
+        "max": 24,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 189,
+      "description": "Base dot hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
