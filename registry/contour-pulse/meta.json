@@ -1,0 +1,49 @@
+{
+  "slug": "contour-pulse",
+  "name": "Contour Pulse",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "contour",
+    "pulse"
+  ],
+  "description": {
+    "en": "Nested terrain contours breathe at staggered intervals.",
+    "zh": "层叠地形轮廓随不同节拍轻微起伏。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "contours",
+      "type": "number",
+      "default": 12,
+      "description": "Number of contour rings.",
+      "control": {
+        "kind": "range",
+        "min": 4,
+        "max": 22,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 151,
+      "description": "First contour hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

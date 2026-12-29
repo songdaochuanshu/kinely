@@ -1,0 +1,55 @@
+{
+  "slug": "swipe-confirm-button",
+  "name": "Swipe Confirm Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "swipe",
+    "confirmation"
+  ],
+  "description": {
+    "en": "Offers a forward swipe or two deliberate activations to confirm.",
+    "zh": "可向前滑动确认，也可通过两次明确的按钮操作完成确认。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Confirm selection",
+      "description": "Initial button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": 65,
+      "description": "Swipe distance required as a percentage of track length.",
+      "control": {
+        "kind": "range",
+        "min": 35,
+        "max": 90,
+        "step": 1
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable confirmation.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

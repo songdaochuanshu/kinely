@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-spark-card",
+  "type": "registry:ui",
+  "title": "Metric Spark Card",
+  "description": "Pairs the latest metric with a compact trend and the change from the first sample.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/metric-spark-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface MetricSparkCardProps {\n  title?: string;\n  unit?: string;\n  values?: readonly number[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [41, 45, 43, 52, 47, 63, 68, 65];\nconst format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 5, notation: \"compact\" });\nconst signed = new Intl.NumberFormat(undefined, {\n  maximumSignificantDigits: 5, notation: \"compact\", signDisplay: \"exceptZero\",\n});\n\nexport default function MetricSparkCard({\n  title = \"Open workspaces\", unit = \"workspaces\", values = sample, className, style,\n}: MetricSparkCardProps) {\n  const data = values.filter(Number.isFinite);\n  const last = data.at(-1);\n  const change = last === undefined || data.length < 2 ? undefined : last - data[0];\n  const scale = data.reduce((max, value) => Math.max(max, Math.abs(value)), 1);\n  const min = data.reduce((low, value) => Math.min(low, value / scale), Infinity);\n  const max = data.reduce((high, value) => Math.max(high, value / scale), -Infinity);\n  const points = data.map((value, index) => [\n    data.length === 1 ? 100 : 4 + index * 192 / (data.length - 1),\n    min === max ? 29 : 50 - 41 * ((value / scale - min) / (max - min)),\n  ] as const);\n  const end = points.at(-1);\n\n  return (\n    <article className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: 12, borderRadius: 12,\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\", ...style,\n    }}>\n      <h3 style={{ fontSize: \".96em\", margin: \"0 0 5px\" }}>{title}</h3>\n      {last !== undefined && end ? <>\n        <p style={{ margin: 0 }}><strong style={{ fontVariantNumeric: \"tabular-nums\", fontSize: \"1.45em\" }}>\n          {format.format(last)}\n        </strong>{unit && <> <span style={{ fontSize: \".8em\" }}>{unit}</span></>}</p>\n        <svg width=\"100%\" viewBox=\"0 0 200 57\" role=\"img\" aria-label={`Trend, oldest to newest: ${data.join(\", \")}`}\n          style={{ display: \"block\", maxHeight: 106 }}>\n          <path d=\"M4 50H196\" stroke=\"currentColor\" opacity={.24} />\n          {points.length > 1 && <polyline points={points.map(point => point.join(\",\")).join(\" \")}\n            fill=\"none\" stroke=\"currentColor\" strokeWidth={1.8} strokeLinecap=\"round\" strokeLinejoin=\"round\" />}\n          <circle cx={end[0]} cy={end[1]} r={3} fill=\"currentColor\" />\n        </svg>\n        {change !== undefined && Number.isFinite(change) && <p style={{ fontSize: \".8em\", margin: 0 }}>\n          Change from first sample <strong>{signed.format(change)}</strong>\n        </p>}\n      </> : <p style={{ margin: 0 }}>No samples yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "metric",
+      "sparkline"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "zoom-out-hero-scroll",
+  "name": "Zoom Out Hero Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "scale",
+    "hero"
+  ],
+  "description": {
+    "en": "The hero artwork gradually pulls back on scroll while its title stays in place.",
+    "zh": "向下滚动时 Hero 配图逐渐缩小，标题保持固定布局。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "An island in view",
+      "description": "Stationary heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "minScale",
+      "type": "number",
+      "default": 0.74,
+      "description": "Minimum artwork scale.",
+      "control": {
+        "kind": "range",
+        "min": 0.55,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 175,
+      "description": "Base artwork hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

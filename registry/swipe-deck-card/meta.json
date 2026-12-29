@@ -1,0 +1,46 @@
+{
+  "slug": "swipe-deck-card",
+  "name": "Swipe Deck Card",
+  "category": "cards",
+  "tags": [
+    "cards",
+    "swipe",
+    "deck"
+  ],
+  "description": {
+    "en": "A stack of cards with sideways swipes, keyboard navigation, and an announced position.",
+    "zh": "支持左右滑动、键盘切换和位置播报的卡片堆。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Studio studies",
+      "description": "Deck heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "initialIndex",
+      "type": "number",
+      "default": 0,
+      "description": "Zero-based starting card index.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 2,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

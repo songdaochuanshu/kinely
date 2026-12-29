@@ -1,0 +1,49 @@
+{
+  "slug": "prism-split",
+  "name": "Prism Split",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "prism",
+    "svg"
+  ],
+  "description": {
+    "en": "A single beam crosses a geometric prism and separates into shifting color bands.",
+    "zh": "一束光穿过几何棱镜，分成缓慢错动的多色光带。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 201,
+      "description": "Base hue of the split rays.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": 14,
+      "description": "Vertical drift distance in SVG units.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

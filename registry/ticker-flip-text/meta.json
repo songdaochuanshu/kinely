@@ -1,0 +1,46 @@
+{
+  "slug": "ticker-flip-text",
+  "name": "Ticker Flip Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "ticker",
+    "rotation"
+  ],
+  "description": {
+    "en": "Rotates short phrases with a flip and supplies pause and next-word controls.",
+    "zh": "用翻转动效轮换短语，提供暂停与下一条按钮。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "words",
+      "type": "string",
+      "default": "Sketch | Prototype | Refine",
+      "description": "Up to 16 phrases separated by pipes.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 2400,
+      "description": "Time between phrases in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 900,
+        "max": 8000,
+        "step": 100
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

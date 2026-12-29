@@ -1,0 +1,46 @@
+{
+  "slug": "treemap-tiles",
+  "name": "Treemap Tiles",
+  "category": "data",
+  "tags": [
+    "chart",
+    "treemap",
+    "composition"
+  ],
+  "description": {
+    "en": "A nested rectangular partition shows each category’s share of the total.",
+    "zh": "用按比例分割的矩形显示各类别在总量中的占比。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Library composition",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "maxTiles",
+      "type": "number",
+      "default": 8,
+      "description": "Maximum tiles, including a combined remainder tile.",
+      "control": {
+        "kind": "range",
+        "min": 2,
+        "max": 18,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

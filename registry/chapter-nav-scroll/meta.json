@@ -1,0 +1,46 @@
+{
+  "slug": "chapter-nav-scroll",
+  "name": "Chapter Nav Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "chapter",
+    "navigation"
+  ],
+  "description": {
+    "en": "A chapter rail tracks the active section in a keyboard-scrollable pane.",
+    "zh": "章节导航随可用键盘滚动的窗格更新高亮，并支持直接跳转。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Walking route",
+      "description": "Heading and accessible name prefix.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 146,
+      "description": "Scroll pane height in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 96,
+        "max": 260,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

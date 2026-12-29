@@ -1,0 +1,46 @@
+{
+  "slug": "confetti-burst-button",
+  "name": "Confetti Burst Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "confetti",
+    "feedback"
+  ],
+  "description": {
+    "en": "Fires a short decorative confetti burst from a native button.",
+    "zh": "通过原生按钮触发短暂的彩纸绽放。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Celebrate",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "pieces",
+      "type": "number",
+      "default": 18,
+      "description": "Maximum confetti pieces per activation.",
+      "control": {
+        "kind": "range",
+        "min": 4,
+        "max": 28,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
