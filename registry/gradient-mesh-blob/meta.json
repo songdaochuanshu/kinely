@@ -1,0 +1,72 @@
+{
+  "slug": "gradient-mesh-blob",
+  "name": "Gradient Mesh Blob",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "gradient",
+    "mesh",
+    "ambient",
+    "decorative"
+  ],
+  "description": {
+    "en": "A procedural hero backdrop made from three softly blurred, slowly drifting color fields with a subtle dotted contour and reduced-motion support.",
+    "zh": "由三个柔和模糊、缓慢漂移的色彩场构成的程序化 Hero 背景，配有细腻的点状轮廓，并支持减少动态效果。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 208,
+      "description": "Base color hue in degrees (0–360).",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 0.85,
+      "description": "Overall color-field strength (0–1.4).",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 1.4,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 0.6,
+      "description": "Drift speed multiplier; 0 disables motion.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 2.5,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "Enable slow ambient drifting when motion is allowed.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "theme-toggle-button",
+  "name": "Theme Toggle Button",
+  "category": "buttons",
+  "tags": [
+    "theme",
+    "toggle",
+    "light-mode",
+    "dark-mode",
+    "accessible",
+    "button"
+  ],
+  "description": {
+    "en": "A self-contained accessible light/dark toggle with a crisp inline icon, current-state label, pressed semantics, and a miniature surface preview.",
+    "zh": "独立的无障碍明暗主题切换按钮，带有清晰的内联图标、当前状态标签、按下语义和迷你界面预览。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "defaultTheme",
+      "type": "\"light\" | \"dark\"",
+      "default": "light",
+      "description": "Initial local appearance state; toggling does not mutate the document theme.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "light",
+          "dark"
+        ]
+      }
+    },
+    {
+      "name": "lightLabel",
+      "type": "string",
+      "default": "Light",
+      "description": "Visible state label displayed in light mode.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "darkLabel",
+      "type": "string",
+      "default": "Dark",
+      "description": "Visible state label displayed in dark mode.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

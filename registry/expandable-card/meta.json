@@ -1,0 +1,63 @@
+{
+  "slug": "expandable-card",
+  "name": "Expandable Card",
+  "category": "cards",
+  "tags": [
+    "category",
+    "disclosure",
+    "expandable",
+    "card",
+    "accessible"
+  ],
+  "description": {
+    "en": "A compact category disclosure card with an always-visible summary, a user-controlled details panel, and a quick checklist.",
+    "zh": "简洁的分类展开卡片，始终显示摘要，并可通过按钮展开详情与快速清单。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Explore this category",
+      "description": "Main heading that remains visible in both disclosure states.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "default": "Open this card for a little more detail.",
+      "description": "Short introduction always shown beneath the title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "default": "Use this space to share the information that matters.",
+      "description": "Supporting text shown while the card is expanded.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "initiallyOpen",
+      "type": "boolean",
+      "default": false,
+      "description": "Start with the details panel expanded.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

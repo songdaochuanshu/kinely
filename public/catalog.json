@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T18:02:39.073Z",
+  "generatedAt": "2026-12-29T19:03:29.605Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 96,
+  "count": 108,
   "components": [
     {
       "slug": "accordion-card",
@@ -1095,6 +1095,91 @@
       "sourceBytes": 4546
     },
     {
+      "slug": "diagonal-stripes",
+      "name": "Diagonal Stripes",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "background",
+        "stripes",
+        "gradient",
+        "motion"
+      ],
+      "description": {
+        "en": "A responsive CSS-gradient hero background with two offset diagonal stripe layers, a soft edge glow, and visibility-aware slow drift.",
+        "zh": "响应式 CSS 渐变 Hero 背景，包含两层错位斜纹与柔和边缘光晕；缓慢漂移会遵循可见性与减少动态效果设置。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "angle",
+          "type": "number",
+          "default": 135,
+          "description": "Direction of the repeating diagonal bands, in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": 44,
+          "description": "Distance between stripe repeats, in pixels (clamped to 8–200).",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 200,
+            "step": 1
+          }
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "default": 0.24,
+          "description": "Stripe layer strength from 0 (invisible) to 1 (full strength).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 34,
+          "description": "Time for one slow drift cycle, in seconds; 0 disables motion.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 120,
+            "step": 1
+          }
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "default": true,
+          "description": "Enable gentle drift when motion is allowed.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5474
+    },
+    {
       "slug": "dock-nav",
       "name": "Dock Nav",
       "category": "buttons",
@@ -1408,6 +1493,129 @@
         "keyboard": true
       },
       "sourceBytes": 9178
+    },
+    {
+      "slug": "expandable-card",
+      "name": "Expandable Card",
+      "category": "cards",
+      "tags": [
+        "category",
+        "disclosure",
+        "expandable",
+        "card",
+        "accessible"
+      ],
+      "description": {
+        "en": "A compact category disclosure card with an always-visible summary, a user-controlled details panel, and a quick checklist.",
+        "zh": "简洁的分类展开卡片，始终显示摘要，并可通过按钮展开详情与快速清单。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Explore this category",
+          "description": "Main heading that remains visible in both disclosure states.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "default": "Open this card for a little more detail.",
+          "description": "Short introduction always shown beneath the title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "default": "Use this space to share the information that matters.",
+          "description": "Supporting text shown while the card is expanded.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "initiallyOpen",
+          "type": "boolean",
+          "default": false,
+          "description": "Start with the details panel expanded.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7130
+    },
+    {
+      "slug": "fade-edge-list",
+      "name": "Fade Edge List",
+      "category": "scroll",
+      "tags": [
+        "list",
+        "scroll",
+        "fade",
+        "overflow",
+        "keyboard",
+        "accessible"
+      ],
+      "description": {
+        "en": "A contained, keyboard-scrollable list with top and bottom fade edges shown only while more content remains in that direction.",
+        "zh": "带有上下渐隐边缘的独立滚动列表，仅在对应方向仍有更多内容时显示渐隐提示，并支持键盘滚动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "string",
+          "default": "Understand the essentials,Keep important details close,Make room for the next idea,Return to what matters,Share a clear direction,Build a thoughtful finish",
+          "description": "Comma-separated text labels for the list rows.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "default": 240,
+          "description": "Scroll viewport height in pixels, or a valid CSS height string.",
+          "control": {
+            "kind": "range",
+            "min": 120,
+            "max": 480,
+            "step": 20
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Scrollable list",
+          "description": "Accessible name announced for the scrollable region.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6379
     },
     {
       "slug": "fade-in-up",
@@ -1881,6 +2089,70 @@
       "sourceBytes": 7399
     },
     {
+      "slug": "glass-card",
+      "name": "Glass Card",
+      "category": "cards",
+      "tags": [
+        "glass",
+        "category",
+        "card",
+        "translucent",
+        "theme-aware"
+      ],
+      "description": {
+        "en": "A theme-adaptive glass-effect content card with a luminous edge, compact eyebrow, heading, supporting copy, and optional static action label.",
+        "zh": "主题自适应的玻璃质感内容卡片，带微光边缘、眉题、标题、说明文字和可选的静态操作标签。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "default": "FEATURED CATEGORY",
+          "description": "Small category label shown above the title; an empty string hides it.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Thoughtful by design",
+          "description": "Primary card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "A clear, considered space for the ideas and details that matter.",
+          "description": "Supporting card copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "default": "",
+          "description": "Optional static action label; it is visual text, not a button and needs no callback.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7036
+    },
+    {
       "slug": "glitch-text",
       "name": "Glitch Text",
       "category": "text",
@@ -2029,6 +2301,79 @@
         "keyboard": true
       },
       "sourceBytes": 6173
+    },
+    {
+      "slug": "gradient-mesh-blob",
+      "name": "Gradient Mesh Blob",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "gradient",
+        "mesh",
+        "ambient",
+        "decorative"
+      ],
+      "description": {
+        "en": "A procedural hero backdrop made from three softly blurred, slowly drifting color fields with a subtle dotted contour and reduced-motion support.",
+        "zh": "由三个柔和模糊、缓慢漂移的色彩场构成的程序化 Hero 背景，配有细腻的点状轮廓，并支持减少动态效果。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 208,
+          "description": "Base color hue in degrees (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 0.85,
+          "description": "Overall color-field strength (0–1.4).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1.4,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 0.6,
+          "description": "Drift speed multiplier; 0 disables motion.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 2.5,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "default": true,
+          "description": "Enable slow ambient drifting when motion is allowed.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7153
     },
     {
       "slug": "gradient-text-flow",
@@ -2369,6 +2714,73 @@
       "sourceBytes": 3145
     },
     {
+      "slug": "hold-to-confirm-button",
+      "name": "Hold to Confirm Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "hold",
+        "confirm",
+        "progress",
+        "accessible"
+      ],
+      "description": {
+        "en": "A deliberate press-and-hold confirmation button with a clear progress ring, early-release cancellation, accessible status feedback, and keyboard support.",
+        "zh": "需要持续按住才会确认的按钮，带清晰进度环、提前松开取消、无障碍状态提示与键盘支持。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Hold to confirm",
+          "description": "Button label shown before and during the hold.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "default": "Confirmed",
+          "description": "Button label and live status shown after the hold completes.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "holdDuration",
+          "type": "number",
+          "default": 900,
+          "description": "Continuous hold time required, in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 300,
+            "max": 3000,
+            "step": 100
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Disable pointer and keyboard interaction.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9495
+    },
+    {
       "slug": "horizontal-scroll",
       "name": "Horizontal Scroll",
       "category": "scroll",
@@ -2548,6 +2960,82 @@
         "keyboard": true
       },
       "sourceBytes": 1854
+    },
+    {
+      "slug": "image-parallax-card",
+      "name": "Image Parallax Card",
+      "category": "scroll",
+      "tags": [
+        "image",
+        "parallax",
+        "card",
+        "editorial",
+        "reduced-motion"
+      ],
+      "description": {
+        "en": "An image-led editorial card with a CSS/SVG fallback illustration and gentle, image-only pointer and scroll parallax.",
+        "zh": "以图像为主的编辑式卡片，带 CSS/SVG 备用插画与轻柔的纯图像指针、滚动视差效果。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "imageUrl",
+          "type": "string",
+          "default": "",
+          "description": "Optional image URL; the procedural illustration is shown when empty or when loading fails.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "A quieter horizon",
+          "description": "Card heading rendered below the artwork.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "A little room to look, linger, and let the details come forward.",
+          "description": "Supporting caption rendered below the heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 12,
+          "description": "Maximum pointer-driven image travel in pixels (clamped from 0 to 32).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 32,
+            "step": 1
+          }
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "default": 280,
+          "description": "Artwork height in pixels when numeric, or a valid CSS length such as 18rem.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9745
     },
     {
       "slug": "image-zoom-card",
@@ -3017,6 +3505,144 @@
         "keyboard": true
       },
       "sourceBytes": 7340
+    },
+    {
+      "slug": "mini-calendar-heat",
+      "name": "Mini Calendar Heat",
+      "category": "data",
+      "tags": [
+        "calendar",
+        "heatmap",
+        "contributions",
+        "data",
+        "responsive",
+        "accessible"
+      ],
+      "description": {
+        "en": "A compact contribution-style calendar with deterministic seeded pseudo-activity, quiet weekday markers, and a clear five-step intensity legend.",
+        "zh": "紧凑的贡献日历热度网格，以固定种子生成确定性伪数据，配有轻量星期标记和清晰的五级强度图例。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "weeks",
+          "type": "number",
+          "default": 12,
+          "description": "Number of displayed weeks, rounded and clamped from 1 to 52.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 52,
+            "step": 1
+          }
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 17,
+          "description": "Integer seed for the stable pseudo-activity pattern.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 9999,
+            "step": 1
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Activity",
+          "description": "Short visible label and accessible calendar name.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": true,
+          "description": "Show the less-to-more five-level intensity legend.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5275
+    },
+    {
+      "slug": "neon-sign-text",
+      "name": "Neon Sign Text",
+      "category": "text",
+      "tags": [
+        "neon",
+        "text",
+        "glow",
+        "flicker",
+        "typography"
+      ],
+      "description": {
+        "en": "Semantic text styled as a neon sign with a restrained multi-ring glow and optional slow, gentle flicker that pauses offscreen.",
+        "zh": "将语义化文本呈现为霓虹灯牌效果，带克制的多层光晕与可选的缓慢轻微闪烁，并在离屏时暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "NEON SIGN",
+          "description": "Text content rendered as ordinary accessible HTML text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "#7df9ff",
+          "description": "CSS color for the neon tube and layered glow.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "flicker",
+          "type": "boolean",
+          "default": false,
+          "description": "Enable a subtle, slow glow variation; reduced-motion users always see a stable glow.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "default": 700,
+          "description": "Font weight, clamped to the CSS range 100–900.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 900,
+            "step": 100
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4799
     },
     {
       "slug": "noise-gradient",
@@ -3822,6 +4448,68 @@
         "keyboard": true
       },
       "sourceBytes": 6859
+    },
+    {
+      "slug": "progress-steps",
+      "name": "Progress Steps",
+      "category": "data",
+      "tags": [
+        "progress",
+        "steps",
+        "navigation",
+        "workflow",
+        "accessible"
+      ],
+      "description": {
+        "en": "A compact, clickable multi-step navigator with numbered completed, current, and upcoming states, horizontal or vertical tracks, and wrapping labels.",
+        "zh": "紧凑且可点击的多步骤导航器，提供编号、已完成/当前/后续状态、横向或纵向连接轨道，并支持标签换行。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "Choose a plan,Add your details,Review,Done",
+          "description": "Comma-separated step labels, shown in the supplied order.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "currentStep",
+          "type": "number",
+          "default": 1,
+          "description": "One-based active step; values are rounded and clamped to the available steps.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 4,
+            "step": 1
+          }
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "default": "horizontal",
+          "description": "Arrange steps in a horizontal row or vertical column.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "horizontal",
+              "vertical"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9219
     },
     {
       "slug": "radar-chart",
@@ -5564,6 +6252,66 @@
       "sourceBytes": 7253
     },
     {
+      "slug": "theme-toggle-button",
+      "name": "Theme Toggle Button",
+      "category": "buttons",
+      "tags": [
+        "theme",
+        "toggle",
+        "light-mode",
+        "dark-mode",
+        "accessible",
+        "button"
+      ],
+      "description": {
+        "en": "A self-contained accessible light/dark toggle with a crisp inline icon, current-state label, pressed semantics, and a miniature surface preview.",
+        "zh": "独立的无障碍明暗主题切换按钮，带有清晰的内联图标、当前状态标签、按下语义和迷你界面预览。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "defaultTheme",
+          "type": "\"light\" | \"dark\"",
+          "default": "light",
+          "description": "Initial local appearance state; toggling does not mutate the document theme.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        {
+          "name": "lightLabel",
+          "type": "string",
+          "default": "Light",
+          "description": "Visible state label displayed in light mode.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "darkLabel",
+          "type": "string",
+          "default": "Dark",
+          "description": "Visible state label displayed in dark mode.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5678
+    },
+    {
       "slug": "tilt-card-3d",
       "name": "Tilt Card 3D",
       "category": "cards",
@@ -5942,6 +6690,76 @@
         "keyboard": true
       },
       "sourceBytes": 5627
+    },
+    {
+      "slug": "vertical-text-marquee",
+      "name": "Vertical Text Marquee",
+      "category": "text",
+      "tags": [
+        "text",
+        "marquee",
+        "vertical",
+        "motion",
+        "accessible"
+      ],
+      "description": {
+        "en": "A clipped vertical phrase rail that scrolls upward in a seamless loop, pauses when not visible, and becomes still for reduced motion.",
+        "zh": "在裁切轨道中循环向上滚动的短句文字条；离开视口时暂停，并在减少动态效果偏好下显示静态文字。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Make room for what matters",
+          "description": "Short phrase in the rail; empty text falls back to a readable generic phrase.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 8,
+          "description": "Loop duration in seconds; runtime values are limited to 1–120 seconds.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 30,
+            "step": 1
+          }
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "default": false,
+          "description": "Reverse direction so the phrase moves downward.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 56,
+          "description": "Rail height in pixels; runtime values are limited to 24–512 pixels.",
+          "control": {
+            "kind": "range",
+            "min": 32,
+            "max": 128,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5103
     },
     {
       "slug": "waterfall-chart",

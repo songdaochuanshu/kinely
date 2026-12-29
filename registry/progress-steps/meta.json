@@ -1,0 +1,61 @@
+{
+  "slug": "progress-steps",
+  "name": "Progress Steps",
+  "category": "data",
+  "tags": [
+    "progress",
+    "steps",
+    "navigation",
+    "workflow",
+    "accessible"
+  ],
+  "description": {
+    "en": "A compact, clickable multi-step navigator with numbered completed, current, and upcoming states, horizontal or vertical tracks, and wrapping labels.",
+    "zh": "紧凑且可点击的多步骤导航器，提供编号、已完成/当前/后续状态、横向或纵向连接轨道，并支持标签换行。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "Choose a plan,Add your details,Review,Done",
+      "description": "Comma-separated step labels, shown in the supplied order.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "currentStep",
+      "type": "number",
+      "default": 1,
+      "description": "One-based active step; values are rounded and clamped to the available steps.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 4,
+        "step": 1
+      }
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "default": "horizontal",
+      "description": "Arrange steps in a horizontal row or vertical column.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

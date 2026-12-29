@@ -282,6 +282,8 @@ function DemoContent({
       );
     case "dot-grid-wave":
     case "beam-lines":
+    case "gradient-mesh-blob":
+    case "diagonal-stripes":
     case "noise-gradient":
     case "orbit-rings":
     case "starfield-drift":
@@ -301,6 +303,7 @@ function DemoContent({
     case "scramble-text":
     case "counter-text":
     case "glitch-text":
+    case "vertical-text-marquee":
       return (
         <div className="demo-stage demo-stage--center">
           <Component
@@ -326,6 +329,7 @@ function DemoContent({
     case "outline-fill-text":
     case "rotating-badge-text":
     case "highlight-marker-text":
+    case "neon-sign-text":
       return (
         <div className="demo-stage demo-stage--center">
           <Component
@@ -355,6 +359,8 @@ function DemoContent({
     case "profile-card":
     case "notification-card":
     case "comparison-card":
+    case "glass-card":
+    case "expandable-card":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
@@ -374,6 +380,8 @@ function DemoContent({
     case "copy-button":
     case "icon-morph-button":
     case "speed-dial":
+    case "hold-to-confirm-button":
+    case "theme-toggle-button":
       return (
         <div className="demo-stage demo-stage--center demo-stage--dots" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
@@ -404,11 +412,15 @@ function DemoContent({
     case "fade-in-up":
     case "scale-on-scroll":
     case "heatmap-grid":
+    case "progress-steps":
+    case "mini-calendar-heat":
     case "stat-delta":
     case "horizontal-scroll":
     case "funnel-bars":
     case "radar-chart":
     case "skeleton-loader":
+    case "image-parallax-card":
+    case "fade-edge-list":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
