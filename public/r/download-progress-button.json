@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "download-progress-button",
+  "type": "registry:ui",
+  "title": "Download Progress Button",
+  "description": "Pairs a download action with determinate or indeterminate progress and retry feedback.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/download-progress-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface DownloadProgressButtonProps {\n  label?: string;\n  onDownload?: (reportProgress: (percent: number) => void, signal: AbortSignal) => Promise<void>;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function DownloadProgressButton({\n  label = \"Download report\", onDownload, className, style,\n}: DownloadProgressButtonProps) {\n  const [status, setStatus] = useState<\"idle\" | \"running\" | \"done\" | \"failed\">(\"idle\");\n  const [percent, setPercent] = useState<number>();\n  const request = useRef<AbortController>(null);\n  useEffect(() => () => request.current?.abort(), []);\n\n  const start = async () => {\n    if (!onDownload || request.current) return;\n    const controller = new AbortController();\n    request.current = controller;\n    setPercent(undefined);\n    setStatus(\"running\");\n\n    try {\n      await onDownload((value) => {\n        if (!controller.signal.aborted && request.current === controller && Number.isFinite(value)) {\n          setPercent(Math.min(100, Math.max(0, value)));\n        }\n      }, controller.signal);\n      if (!controller.signal.aborted) {\n        setPercent(100);\n        setStatus(\"done\");\n      }\n    } catch {\n      if (!controller.signal.aborted) setStatus(\"failed\");\n    } finally {\n      if (request.current === controller) request.current = null;\n    }\n  };\n\n  return (\n    <div className={className} style={{ width: \"min(100%, 16rem)\", minWidth: 0, overflowWrap: \"anywhere\", ...style }}>\n      <button type=\"button\" onClick={() => void start()} disabled={!onDownload} aria-disabled={status === \"running\" || undefined}\n        style={{\n          width: \"100%\", font: \"inherit\", color: \"inherit\", background: \"transparent\", cursor: \"pointer\",\n          padding: \"8px 13px\", borderRadius: 9, border: \"1px solid currentColor\", overflowWrap: \"anywhere\",\n        }}>\n        {label}\n      </button>\n      <div style={{ height: \"1.2rem\", display: \"grid\", alignItems: \"center\" }}>\n        {status === \"running\" && <progress aria-label=\"Download progress\" max={100} value={percent}\n          style={{ width: \"100%\", accentColor: \"currentColor\" }} />}\n      </div>\n      <p role=\"status\" style={{ margin: 0, minHeight: \"1.45em\", fontSize: \".82em\" }}>\n        {status === \"running\" && \"Downloading…\"}\n        {status === \"done\" && \"Download complete.\"}\n        {status === \"failed\" && \"Download failed. Try again.\"}\n      </p>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "download",
+      "progress",
+      "async"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy Button",
+  "description": "Copies a text value and announces whether the clipboard write succeeded.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/copy-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface CopyButtonProps {\n  text?: string;\n  label?: string;\n  successLabel?: string;\n  failureLabel?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function CopyButton({\n  text = \"npm run build\", label = \"Copy command\", successLabel = \"Copied\",\n  failureLabel = \"Copy failed\", className, style,\n}: CopyButtonProps) {\n  const [status, setStatus] = useState<\"idle\" | \"copied\" | \"failed\">(\"idle\");\n  const timer = useRef<number>(undefined);\n  const active = useRef(false);\n  const pending = useRef(false);\n  useEffect(() => {\n    active.current = true;\n    return () => {\n      active.current = false;\n      window.clearTimeout(timer.current);\n    };\n  }, []);\n\n  const copy = async () => {\n    if (pending.current) return;\n    pending.current = true;\n    window.clearTimeout(timer.current);\n    setStatus(\"idle\");\n    let result = false;\n    try {\n      await navigator.clipboard.writeText(text);\n      result = true;\n    } catch {\n      const focused = document.activeElement;\n      const field = document.createElement(\"textarea\");\n      field.value = text;\n      field.style.cssText = \"position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none\";\n      field.readOnly = true;\n      document.body.append(field);\n      field.select();\n      try {\n        result = document.execCommand(\"copy\");\n      } catch {\n        result = false;\n      } finally {\n        field.remove();\n        if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });\n      }\n    }\n    pending.current = false;\n    if (!active.current) return;\n    setStatus(result ? \"copied\" : \"failed\");\n    timer.current = window.setTimeout(() => setStatus(\"idle\"), 2500);\n  };\n\n  return (\n    <span className={className} style={{ display: \"inline-grid\", justifyItems: \"start\", minWidth: 0, maxWidth: \"100%\", ...style }}>\n      <button type=\"button\" onClick={() => void copy()} disabled={!text} style={{\n        font: \"inherit\", color: \"inherit\", background: \"transparent\", cursor: \"pointer\",\n        padding: \"8px 13px\", borderRadius: 9, border: \"1px solid currentColor\",\n        maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      }}>\n        {label}\n      </button>\n      <span role=\"status\" style={{ minHeight: \"1.5em\", fontSize: \".82em\", overflowWrap: \"anywhere\" }}>\n        {status === \"copied\" ? successLabel : status === \"failed\" ? failureLabel : \"\"}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "clipboard",
+      "button",
+      "feedback"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

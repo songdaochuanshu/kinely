@@ -146,6 +146,60 @@ function BackToTopStage({
   );
 }
 
+function ReadingStage({
+  Component,
+  values,
+  sticky,
+}: {
+  Component: ComponentType<Record<string, unknown>>;
+  values: Record<string, string | number | boolean>;
+  sticky: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="demo-stage demo-stage--pad">
+      <div
+        ref={containerRef}
+        tabIndex={0}
+        aria-label="Scrollable progress preview"
+        style={{ height: 196, overflowY: "auto", borderRadius: 12, border: "1px solid var(--line-strong)" }}
+      >
+        {sticky ? <Component {...values} containerRef={containerRef} /> : (
+          <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "8px 12px", background: "var(--surface)" }}>
+            <Component {...values} containerRef={containerRef} />
+          </div>
+        )}
+        <div style={{ padding: "0 14px 24px", display: "grid", gap: 12 }}>
+          <p>Scroll this pane to see the preview respond.</p>
+          <p>At the trailhead, take the gravel path toward the inlet. A short footbridge crosses the marsh.</p>
+          <p>Beyond the bridge, follow the blue markers to a clearing overlooking the water.</p>
+          <p>From the clearing, the loop heads back uphill through a patch of cedar.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function previewDownload(report: (percent: number) => void, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    let progress = 0;
+    const timer = window.setInterval(() => {
+      progress += 10;
+      report(progress);
+      if (progress < 100) return;
+      window.clearInterval(timer);
+      signal.removeEventListener("abort", abort);
+      resolve();
+    }, 95);
+    const abort = () => {
+      window.clearInterval(timer);
+      reject(signal.reason);
+    };
+    signal.addEventListener("abort", abort, { once: true });
+  });
+}
+
 /**
  * Renders a registry component with sensible demo content.
  * Prop values come from meta defaults, overridden by detail-page controls.
@@ -317,11 +371,30 @@ function DemoContent({
     case "segmented-control":
     case "breadcrumb-trail":
     case "pagination-dots":
+    case "copy-button":
+    case "icon-morph-button":
+    case "speed-dial":
       return (
         <div className="demo-stage demo-stage--center demo-stage--dots" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
         </div>
       );
+    case "download-progress-button":
+      return (
+        <div className="demo-stage demo-stage--center demo-stage--stack demo-stage--dots">
+          <Component {...values} onDownload={previewDownload} />
+          <span className="demo-stage__caption">Simulated download</span>
+        </div>
+      );
+    case "reading-progress-ring":
+    case "sticky-header-shrink":
+      return <ReadingStage Component={Component} values={values} sticky={meta.slug === "sticky-header-shrink"} />;
+    case "area-chart-fill":
+    case "radial-bars":
+    case "timeline-steps":
+    case "waterfall-chart":
+    case "scroll-snap-gallery":
+    case "parallax-hero-split":
     case "bar-chart-grow":
     case "sparkline-draw":
     case "parallax-layers":

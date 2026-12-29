@@ -1,0 +1,43 @@
+{
+  "slug": "scroll-snap-gallery",
+  "name": "Scroll Snap Gallery",
+  "category": "scroll",
+  "tags": [
+    "gallery",
+    "snap",
+    "carousel"
+  ],
+  "description": {
+    "en": "A swipeable, scroll-snapping gallery with keyboard-accessible previous and next buttons.",
+    "zh": "支持滑动和滚动吸附的画廊，上一张和下一张按钮可用键盘操作。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Field notes",
+      "description": "Gallery heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "showControls",
+      "type": "boolean",
+      "default": true,
+      "description": "Show previous and next controls.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

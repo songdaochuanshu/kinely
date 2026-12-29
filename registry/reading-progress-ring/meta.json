@@ -1,0 +1,46 @@
+{
+  "slug": "reading-progress-ring",
+  "name": "Reading Progress Ring",
+  "category": "scroll",
+  "tags": [
+    "reading",
+    "progress",
+    "scroll"
+  ],
+  "description": {
+    "en": "A circular reading indicator for the page or a nested scrolling pane.",
+    "zh": "追踪整个页面或内嵌滚动区域的圆形阅读进度指示器。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Reading progress",
+      "description": "Accessible progress label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": 58,
+      "description": "Diameter in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 36,
+        "max": 120,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

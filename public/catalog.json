@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T17:45:48.999Z",
+  "generatedAt": "2026-12-29T18:02:39.073Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 84,
+  "count": 96,
   "components": [
     {
       "slug": "accordion-card",
@@ -69,6 +69,53 @@
         "keyboard": true
       },
       "sourceBytes": 5696
+    },
+    {
+      "slug": "area-chart-fill",
+      "name": "Area Chart Fill",
+      "category": "data",
+      "tags": [
+        "chart",
+        "area",
+        "trend"
+      ],
+      "description": {
+        "en": "A responsive area chart whose fill meets a zero line for positive and negative values.",
+        "zh": "响应式面积图，以零线为基准显示正值和负值。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Weekly change",
+          "description": "Chart title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "fillOpacity",
+          "type": "number",
+          "default": 0.3,
+          "description": "Opacity of the tinted area.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.05
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2442
     },
     {
       "category": "hero",
@@ -876,6 +923,50 @@
       "sourceBytes": 2400
     },
     {
+      "slug": "copy-button",
+      "name": "Copy Button",
+      "category": "buttons",
+      "tags": [
+        "clipboard",
+        "button",
+        "feedback"
+      ],
+      "description": {
+        "en": "Copies a text value and announces whether the clipboard write succeeded.",
+        "zh": "复制指定文字，并向辅助技术反馈复制成功或失败。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "npm run build",
+          "description": "Text sent to the clipboard.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Copy command",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2499
+    },
+    {
       "category": "data",
       "dependencies": [],
       "description": {
@@ -1209,6 +1300,41 @@
         "keyboard": true
       },
       "sourceBytes": 7133
+    },
+    {
+      "slug": "download-progress-button",
+      "name": "Download Progress Button",
+      "category": "buttons",
+      "tags": [
+        "download",
+        "progress",
+        "async"
+      ],
+      "description": {
+        "en": "Pairs a download action with determinate or indeterminate progress and retry feedback.",
+        "zh": "为下载操作显示进度，支持未知进度、失败反馈和重试。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Download report",
+          "description": "Initial action label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2490
     },
     {
       "slug": "expand-gallery",
@@ -2380,6 +2506,50 @@
       "sourceBytes": 4628
     },
     {
+      "slug": "icon-morph-button",
+      "name": "Icon Morph Button",
+      "category": "buttons",
+      "tags": [
+        "toggle",
+        "icon",
+        "playback"
+      ],
+      "description": {
+        "en": "A playback toggle that morphs between play and pause while keeping one accessible name.",
+        "zh": "播放开关在播放和暂停图标之间变形，辅助技术名称保持一致。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Playback",
+          "description": "Accessible name for the toggle.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "default": false,
+          "description": "Whether playback starts active.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1854
+    },
+    {
       "slug": "image-zoom-card",
       "name": "Image Zoom Card",
       "category": "cards",
@@ -3255,6 +3425,62 @@
       "sourceBytes": 7290
     },
     {
+      "slug": "parallax-hero-split",
+      "name": "Parallax Hero Split",
+      "category": "scroll",
+      "tags": [
+        "parallax",
+        "hero",
+        "split"
+      ],
+      "description": {
+        "en": "A two-column hero whose artwork moves subtly with scrolling and holds still under reduced motion.",
+        "zh": "双栏 Hero，配图随滚动轻微位移，减弱动效时保持静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "After the rain",
+          "description": "Hero headline.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "A closer look at the colors that follow a storm.",
+          "description": "Supporting copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "default": 22,
+          "description": "Maximum artwork offset in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 60,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3571
+    },
+    {
       "slug": "parallax-layers",
       "name": "Parallax Layers",
       "category": "scroll",
@@ -3666,6 +3892,100 @@
         "keyboard": true
       },
       "sourceBytes": 7891
+    },
+    {
+      "slug": "radial-bars",
+      "name": "Radial Bars",
+      "category": "data",
+      "tags": [
+        "chart",
+        "progress",
+        "radial"
+      ],
+      "description": {
+        "en": "Concentric progress tracks with a labeled legend and exact percentages.",
+        "zh": "同心圆进度条，配有图例和准确百分比。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Sprint capacity",
+          "description": "Chart title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 100,
+          "description": "Value represented by a full circle.",
+          "control": {
+            "kind": "range",
+            "min": 10,
+            "max": 200,
+            "step": 5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2757
+    },
+    {
+      "slug": "reading-progress-ring",
+      "name": "Reading Progress Ring",
+      "category": "scroll",
+      "tags": [
+        "reading",
+        "progress",
+        "scroll"
+      ],
+      "description": {
+        "en": "A circular reading indicator for the page or a nested scrolling pane.",
+        "zh": "追踪整个页面或内嵌滚动区域的圆形阅读进度指示器。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Reading progress",
+          "description": "Accessible progress label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": 58,
+          "description": "Diameter in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 36,
+            "max": 120,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3466
     },
     {
       "slug": "reveal-mask",
@@ -4136,6 +4456,50 @@
       "sourceBytes": 1949
     },
     {
+      "slug": "scroll-snap-gallery",
+      "name": "Scroll Snap Gallery",
+      "category": "scroll",
+      "tags": [
+        "gallery",
+        "snap",
+        "carousel"
+      ],
+      "description": {
+        "en": "A swipeable, scroll-snapping gallery with keyboard-accessible previous and next buttons.",
+        "zh": "支持滑动和滚动吸附的画廊，上一张和下一张按钮可用键盘操作。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Field notes",
+          "description": "Gallery heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "showControls",
+          "type": "boolean",
+          "default": true,
+          "description": "Show previous and next controls.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3828
+    },
+    {
       "slug": "section-divider",
       "name": "Section Divider",
       "category": "scroll",
@@ -4489,6 +4853,41 @@
         "keyboard": true
       },
       "sourceBytes": 10119
+    },
+    {
+      "slug": "speed-dial",
+      "name": "Speed Dial",
+      "category": "buttons",
+      "tags": [
+        "actions",
+        "disclosure",
+        "keyboard"
+      ],
+      "description": {
+        "en": "A compact action disclosure with a regular tab order and Escape to return to its trigger.",
+        "zh": "紧凑的快捷操作展开按钮，支持 Tab 遍历和 Escape 返回触发按钮。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Quick actions",
+          "description": "Disclosure label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2606
     },
     {
       "slug": "split-flip-text",
@@ -4919,6 +5318,53 @@
       "sourceBytes": 6142
     },
     {
+      "slug": "sticky-header-shrink",
+      "name": "Sticky Header Shrink",
+      "category": "scroll",
+      "tags": [
+        "header",
+        "sticky",
+        "scroll"
+      ],
+      "description": {
+        "en": "A sticky heading with a compact visual state after scrolling, using a stable layout footprint.",
+        "zh": "滚动后切换到紧凑样式的粘性页头，保持原有布局占位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Field guide",
+          "description": "Header title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": 56,
+          "description": "Scroll distance before compact mode.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 180,
+            "step": 4
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2960
+    },
+    {
       "slug": "sticky-stack",
       "name": "Sticky Stack",
       "category": "scroll",
@@ -5185,6 +5631,53 @@
       "sourceBytes": 8878
     },
     {
+      "slug": "timeline-steps",
+      "name": "Timeline Steps",
+      "category": "data",
+      "tags": [
+        "timeline",
+        "steps",
+        "workflow"
+      ],
+      "description": {
+        "en": "An ordered workflow that marks completed, current, and upcoming steps.",
+        "zh": "按顺序展示工作流程，标出已完成、当前和后续步骤。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Release checklist",
+          "description": "Timeline heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "currentStep",
+          "type": "number",
+          "default": 2,
+          "description": "Current step, starting at one. Zero means pending.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 5,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1867
+    },
+    {
       "slug": "toggle-switch",
       "name": "Toggle Switch",
       "category": "buttons",
@@ -5449,6 +5942,53 @@
         "keyboard": true
       },
       "sourceBytes": 5627
+    },
+    {
+      "slug": "waterfall-chart",
+      "name": "Waterfall Chart",
+      "category": "data",
+      "tags": [
+        "chart",
+        "waterfall",
+        "balance"
+      ],
+      "description": {
+        "en": "Shows how signed changes build a running total, with a visible zero line.",
+        "zh": "展示正负变动如何累积为余额，并标出零基线。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Balance changes",
+          "description": "Chart title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "startingValue",
+          "type": "number",
+          "default": 40,
+          "description": "Opening balance.",
+          "control": {
+            "kind": "range",
+            "min": -50,
+            "max": 100,
+            "step": 5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3138
     },
     {
       "slug": "wave-lines",

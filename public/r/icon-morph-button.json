@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-morph-button",
+  "type": "registry:ui",
+  "title": "Icon Morph Button",
+  "description": "A playback toggle that morphs between play and pause while keeping one accessible name.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/icon-morph-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties } from \"react\";\n\nexport interface IconMorphButtonProps {\n  label?: string;\n  defaultPlaying?: boolean;\n  playing?: boolean;\n  onPlayingChange?: (playing: boolean) => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function IconMorphButton({\n  label = \"Playback\", defaultPlaying = false, playing, onPlayingChange, className, style,\n}: IconMorphButtonProps) {\n  const [local, setLocal] = useState(defaultPlaying);\n  const active = playing ?? local;\n  return (\n    <button type=\"button\" className={className} aria-label={label} aria-pressed={active}\n      data-kinely-icon-morph={active ? \"playing\" : \"paused\"}\n      onClick={() => {\n        if (playing === undefined) setLocal(!active);\n        onPlayingChange?.(!active);\n      }}\n      style={{\n        width: 48, height: 48, flex: \"0 0 auto\", padding: 10, display: \"inline-grid\", placeItems: \"center\",\n        background: \"color-mix(in srgb, currentColor 8%, transparent)\", color: \"inherit\",\n        border: \"1px solid currentColor\", borderRadius: 12, cursor: \"pointer\", ...style,\n      }}>\n      <style>{`\n        [data-kinely-icon-morph] .kinely-morph-sheet {\n          width: 24px; height: 24px; display: block; background: currentColor;\n          clip-path: polygon(7px 3px, 22px 12px, 7px 21px, 7px 21px, 7px 21px, 7px 3px, 7px 3px, 7px 3px);\n          transition: clip-path 240ms ease;\n        }\n        [data-kinely-icon-morph=\"playing\"] .kinely-morph-sheet {\n          clip-path: polygon(5px 3px, 9px 3px, 9px 21px, 14px 21px, 14px 3px, 19px 3px, 19px 21px, 5px 21px);\n        }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-icon-morph] .kinely-morph-sheet { transition: none; }\n        }\n      `}</style>\n      <span aria-hidden=\"true\" className=\"kinely-morph-sheet\" />\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "toggle",
+      "icon",
+      "playback"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

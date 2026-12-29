@@ -1,0 +1,43 @@
+{
+  "slug": "icon-morph-button",
+  "name": "Icon Morph Button",
+  "category": "buttons",
+  "tags": [
+    "toggle",
+    "icon",
+    "playback"
+  ],
+  "description": {
+    "en": "A playback toggle that morphs between play and pause while keeping one accessible name.",
+    "zh": "播放开关在播放和暂停图标之间变形，辅助技术名称保持一致。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Playback",
+      "description": "Accessible name for the toggle.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "defaultPlaying",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether playback starts active.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

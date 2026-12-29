@@ -1,0 +1,46 @@
+{
+  "slug": "radial-bars",
+  "name": "Radial Bars",
+  "category": "data",
+  "tags": [
+    "chart",
+    "progress",
+    "radial"
+  ],
+  "description": {
+    "en": "Concentric progress tracks with a labeled legend and exact percentages.",
+    "zh": "同心圆进度条，配有图例和准确百分比。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Sprint capacity",
+      "description": "Chart title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100,
+      "description": "Value represented by a full circle.",
+      "control": {
+        "kind": "range",
+        "min": 10,
+        "max": 200,
+        "step": 5
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

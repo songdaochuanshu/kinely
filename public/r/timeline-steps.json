@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-steps",
+  "type": "registry:ui",
+  "title": "Timeline Steps",
+  "description": "An ordered workflow that marks completed, current, and upcoming steps.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/timeline-steps.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface TimelineStep {\n  label: string;\n  detail?: string;\n}\n\nexport interface TimelineStepsProps {\n  title?: string;\n  steps?: readonly TimelineStep[];\n  currentStep?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly TimelineStep[] = [\n  { label: \"Prepare\", detail: \"Collect the release notes\" },\n  { label: \"Review\", detail: \"Check scope and approvals\" },\n  { label: \"Publish\", detail: \"Share the changelog\" },\n  { label: \"Monitor\", detail: \"Check the first deploy\" },\n];\n\nexport default function TimelineSteps({\n  title = \"Release checklist\", steps = sample, currentStep = 2, className, style,\n}: TimelineStepsProps) {\n  const current = Number.isFinite(currentStep) ? Math.max(0, Math.round(currentStep)) : 0;\n  return (\n    <section aria-label={title} className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", textAlign: \"start\", ...style,\n    }}>\n      <h3 style={{ margin: \"0 0 10px\", fontSize: \"1em\" }}>{title}</h3>\n      {steps.length ? <ol style={{ margin: 0, paddingInlineStart: \"1.65em\" }}>\n        {steps.map(({ label, detail }, index) => {\n          const n = index + 1;\n          const status = n < current ? \"Complete\" : n === current ? \"Current\" : \"Upcoming\";\n          return <li key={index} aria-current={n === current ? \"step\" : undefined} style={{\n            padding: \"4px 8px\", marginBottom: 4, borderRadius: 7,\n            background: n === current ? \"color-mix(in srgb, currentColor 11%, transparent)\" : undefined,\n          }}>\n            <strong>{label}</strong>{\" \"}\n            <span style={{ fontSize: \".76em\" }}>· {status}</span>\n            {detail && <p style={{ margin: 0, fontSize: \".81em\" }}>{detail}</p>}\n          </li>;\n        })}\n      </ol> : <p>No steps yet.</p>}\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "timeline",
+      "steps",
+      "workflow"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

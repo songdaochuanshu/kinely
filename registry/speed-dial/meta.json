@@ -1,0 +1,34 @@
+{
+  "slug": "speed-dial",
+  "name": "Speed Dial",
+  "category": "buttons",
+  "tags": [
+    "actions",
+    "disclosure",
+    "keyboard"
+  ],
+  "description": {
+    "en": "A compact action disclosure with a regular tab order and Escape to return to its trigger.",
+    "zh": "紧凑的快捷操作展开按钮，支持 Tab 遍历和 Escape 返回触发按钮。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Quick actions",
+      "description": "Disclosure label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

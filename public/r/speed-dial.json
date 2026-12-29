@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "speed-dial",
+  "type": "registry:ui",
+  "title": "Speed Dial",
+  "description": "A compact action disclosure with a regular tab order and Escape to return to its trigger.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/speed-dial.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface SpeedDialAction {\n  id: string;\n  label: string;\n  onSelect?: () => void;\n}\n\nexport interface SpeedDialProps {\n  label?: string;\n  actions?: readonly SpeedDialAction[];\n  onSelect?: (id: string) => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [\n  { id: \"note\", label: \"New note\" },\n  { id: \"folder\", label: \"New folder\" },\n  { id: \"link\", label: \"Copy link\" },\n] as const;\n\nconst button: CSSProperties = {\n  font: \"inherit\", color: \"inherit\", background: \"transparent\", cursor: \"pointer\",\n  padding: \"6px 10px\", border: \"1px solid currentColor\", borderRadius: 8,\n  maxWidth: \"100%\", overflowWrap: \"anywhere\",\n};\n\nexport default function SpeedDial({ label = \"Quick actions\", actions = sample, onSelect, className, style }: SpeedDialProps) {\n  const [open, setOpen] = useState(false);\n  const [selected, setSelected] = useState(\"\");\n  const trigger = useRef<HTMLButtonElement>(null);\n  const list = useId();\n  const expanded = open && actions.length > 0;\n\n  const close = () => {\n    setOpen(false);\n    trigger.current?.focus();\n  };\n\n  return (\n    <div className={className} style={{ minWidth: 0, maxWidth: \"100%\", ...style }} onKeyDown={(event) => {\n      if (event.key !== \"Escape\" || !expanded) return;\n      event.stopPropagation();\n      close();\n    }}>\n      <button ref={trigger} type=\"button\" aria-expanded={expanded} aria-controls={list}\n        disabled={!actions.length} onClick={() => setOpen(!open)} style={button}>\n        <span aria-hidden=\"true\">{expanded ? \"− \" : \"+ \"}</span>{label}\n      </button>\n      <div style={{ display: \"grid\", marginTop: 8 }}>\n        <ul id={list} aria-hidden={!expanded || undefined} style={{\n          gridArea: \"1 / 1\", visibility: expanded ? \"visible\" : \"hidden\",\n          display: \"flex\", justifyContent: \"center\", flexWrap: \"wrap\", gap: 6, padding: 0, margin: 0, listStyle: \"none\",\n        }}>\n          {actions.map((action) => (\n            <li key={action.id} style={{ minWidth: 0 }}>\n              <button type=\"button\" style={button} tabIndex={expanded ? 0 : -1} onClick={() => {\n                action.onSelect?.();\n                onSelect?.(action.id);\n                setSelected(action.label);\n                close();\n              }}>{action.label}</button>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <p role=\"status\" style={{ margin: \"4px 0 0\", minHeight: \"1.4em\", fontSize: \".8em\", overflowWrap: \"anywhere\" }}>\n        {selected && `Selected: ${selected}`}\n      </p>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "actions",
+      "disclosure",
+      "keyboard"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
