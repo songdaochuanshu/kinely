@@ -47,34 +47,38 @@ function RecentVisits({ visits, lang }: { visits: RecentVisit[]; lang: "en" | "z
         <ol className="recent-visits">
           {visits.map((visit, index) => {
             const time = visitTime(visit.ts, lang);
+            const location = visitLocation(visit);
+            const path = visit.path?.trim() || "—";
             return (
               <li className="recent-visit" key={`${visit.ts}-${index}`}>
-                <div className="recent-visit__head">
-                  <time
-                    className="recent-visit__time"
-                    dateTime={time.dateTime}
-                    aria-label={`${t("adminVisitTime")}: ${time.label}`}
-                  >
-                    {time.label}
-                  </time>
-                  <span className={`recent-visit__status${visit.isNew ? " is-new" : ""}`}>
-                    {visit.isNew ? t("adminVisitNew") : t("adminVisitReturning")}
-                  </span>
-                </div>
-                <p className="recent-visit__field">
-                  <span className="recent-visit__label">{t("adminVisitLocation")}</span>
-                  <span className="recent-visit__value">{visitLocation(visit)}</span>
-                </p>
-                <p className="recent-visit__field">
-                  <span className="recent-visit__label">{t("adminVisitPage")}</span>
-                  <code className="recent-visit__value">{visit.path?.trim() || "—"}</code>
-                </p>
-                {visit.referrer && (
-                  <p className="recent-visit__field">
-                    <span className="recent-visit__label">{t("adminReferrer")}</span>
-                    <span className="recent-visit__value">{visit.referrer}</span>
-                  </p>
-                )}
+                <time
+                  className="recent-visit__time"
+                  dateTime={time.dateTime}
+                  aria-label={`${t("adminVisitTime")}: ${time.label}`}
+                  title={time.label}
+                >
+                  {time.label}
+                </time>
+                <span
+                  className="recent-visit__location"
+                  aria-label={`${t("adminVisitLocation")}: ${location}`}
+                  title={location}
+                >
+                  {location}
+                </span>
+                <code
+                  className="recent-visit__page"
+                  aria-label={`${t("adminVisitPage")}: ${path}`}
+                  title={path}
+                >
+                  {path}
+                </code>
+                <span
+                  className={`recent-visit__status${visit.isNew ? " is-new" : ""}`}
+                  aria-label={`${visit.isNew ? t("adminVisitNew") : t("adminVisitReturning")}`}
+                >
+                  {visit.isNew ? t("adminVisitNew") : t("adminVisitReturning")}
+                </span>
               </li>
             );
           })}

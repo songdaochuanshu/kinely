@@ -1,4 +1,5 @@
 import { API } from "../config";
+import { createPageViewDeduper, firstVisitFlag } from "./analyticsState";
 
 export type AnalyticsEvent =
   | "page_view"
@@ -13,8 +14,7 @@ export interface TrackData {
   path?: string;
 }
 
-const SEEN_KEY = "kinely-seen";
-let isNewVisitor: boolean | null = null;
+const shouldTrackPageView = createPageViewDeduper(2_000);
 
 /**
  * First-visit flag from localStorage only — no fingerprinting, no
@@ -23,14 +23,7 @@ let isNewVisitor: boolean | null = null;
  * false rather than inflating "new visitor" counts.
  */
 function newVisitorFlag(): boolean {
-  if (isNewVisitor !== null) return isNewVisitor;
-  try {
-    isNewVisitor = localStorage.getItem(SEEN_KEY) === null;
-    if (isNewVisitor) localStorage.setItem(SEEN_KEY, new Date().toISOString());
-  } catch {
-    isNewVisitor = false;
-  }
-  return isNewVisitor;
+  return firstVisitFlag(() => localStorage);
 }
 
 /**
@@ -41,10 +34,12 @@ function newVisitorFlag(): boolean {
  */
 export function track(event: AnalyticsEvent, data: TrackData = {}): void {
   try {
+    const path = data.path ?? window.location.hash.replace(/^#/, "") ?? "/";
+    if (event === "page_view" && !shouldTrackPageView(path)) return;
     const payload = JSON.stringify({
       type: event,
       slug: data.slug ?? null,
-      path: data.path ?? window.location.hash.replace(/^#/, "") ?? "/",
+      path,
       referrer: document.referrer || null,
       isNew: newVisitorFlag(),
     });
