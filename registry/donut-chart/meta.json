@@ -1,0 +1,49 @@
+{
+  "slug": "donut-chart",
+  "name": "Donut Chart",
+  "category": "data",
+  "tags": ["chart", "donut", "pie", "svg", "data"],
+  "description": {
+    "en": "Animated segmented SVG donut chart with staggered arc sweeps and interactive keyboard-accessible legend highlighting.",
+    "zh": "分段交错扫掠的 SVG 环形图动画，支持悬停与键盘聚焦联动高亮图例与中心百分比。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "values",
+      "type": "string",
+      "default": "44,28,18,10",
+      "description": "Comma-separated segment values.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "Core,Motion,Tokens,Utils",
+      "description": "Comma-separated segment labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": 22,
+      "description": "Ring stroke thickness in px.",
+      "control": { "kind": "range", "min": 8, "max": 36, "step": 2 }
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": 2.5,
+      "description": "Angular gap between segments in degrees.",
+      "control": { "kind": "range", "min": 0, "max": 6, "step": 0.5 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

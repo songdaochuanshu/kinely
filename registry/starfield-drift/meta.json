@@ -1,0 +1,49 @@
+{
+  "slug": "starfield-drift",
+  "name": "Starfield Drift",
+  "category": "hero",
+  "tags": ["background", "canvas", "stars", "particles", "hero"],
+  "description": {
+    "en": "Multi-depth stardust canvas with drift, radial warp, or gentle upward rise. Pauses offscreen, serene static sky under reduced motion.",
+    "zh": "多景深星尘漂移 Canvas 背景，支持漂移、跃迁与上升三种轨迹；离屏暂停，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": 90,
+      "description": "Number of star and dust particles.",
+      "control": { "kind": "range", "min": 15, "max": 220, "step": 5 }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1,
+      "description": "Drift velocity multiplier; 0 is still.",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 0.1 }
+    },
+    {
+      "name": "direction",
+      "type": "\"drift\" | \"warp\" | \"rise\"",
+      "default": "drift",
+      "description": "Motion pattern across the field.",
+      "control": { "kind": "select", "options": ["drift", "warp", "rise"] }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 90,
+      "description": "Accent hue (0–360) for near-field motes.",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

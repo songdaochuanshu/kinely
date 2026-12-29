@@ -1,0 +1,2546 @@
+{
+  "name": "kinely",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-29T04:21:29.384Z",
+  "categories": [
+    "hero",
+    "text",
+    "cards",
+    "buttons",
+    "data",
+    "scroll"
+  ],
+  "count": 36,
+  "components": [
+    {
+      "category": "hero",
+      "dependencies": [],
+      "description": {
+        "en": "A slow, breathing aurora hero background on canvas. Pauses offscreen, static under reduced motion.",
+        "zh": "Canvas 渲染的缓慢呼吸极光背景，离屏自动暂停，减弱动效时静止。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Aurora Field",
+      "props": [
+        {
+          "control": {
+            "kind": "range",
+            "max": 3,
+            "min": 0,
+            "step": 0.1
+          },
+          "default": 1,
+          "description": "Animation speed multiplier; 0 is still.",
+          "name": "speed",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 1,
+            "min": 0,
+            "step": 0.05
+          },
+          "default": 0.8,
+          "description": "Glow intensity, 0–1.",
+          "name": "intensity",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 360,
+            "min": 0,
+            "step": 1
+          },
+          "default": 140,
+          "description": "Base hue (0–360) the palette drifts around.",
+          "name": "hue",
+          "type": "number"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "aurora-field",
+      "tags": [
+        "background",
+        "canvas",
+        "gradient",
+        "aurora",
+        "hero"
+      ],
+      "sourceBytes": 3882
+    },
+    {
+      "slug": "bar-chart-grow",
+      "name": "Bar Chart Grow",
+      "category": "data",
+      "tags": [
+        "chart",
+        "bars",
+        "data",
+        "stagger",
+        "stats"
+      ],
+      "description": {
+        "en": "Staggered vertical bar chart scaling smoothly into place on scroll with interactive hover and keyboard focus readouts.",
+        "zh": "入屏交错向上生长的柱状图动画，纯 scaleY 无抖动，支持悬停与键盘聚焦高亮读数。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "values",
+          "type": "string",
+          "default": "42,68,54,88,76,94",
+          "description": "Comma-separated bar heights.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "JAN,FEB,MAR,APR,MAY,JUN",
+          "description": "Comma-separated X-axis labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 75,
+          "description": "Delay between bars in ms.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 220,
+            "step": 15
+          }
+        },
+        {
+          "name": "showValues",
+          "type": "boolean",
+          "default": true,
+          "description": "Show tabular values above bars.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8122
+    },
+    {
+      "slug": "beam-lines",
+      "name": "Beam Lines",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "beams",
+        "grid",
+        "hero"
+      ],
+      "description": {
+        "en": "Tilted architectural grid tracks lit by gliding energy beams. Pauses offscreen, static frame under reduced motion.",
+        "zh": "倾斜建筑网格轨道上滑行的光束线条背景，离屏自动暂停，减弱动效时保持静止帧。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "beams",
+          "type": "number",
+          "default": 7,
+          "description": "Concurrent light beams gliding across tracks.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 18,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Beam speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "default": -18,
+          "description": "Grid tilt angle in degrees.",
+          "control": {
+            "kind": "range",
+            "min": -45,
+            "max": 45,
+            "step": 3
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 86,
+          "description": "Accent hue (0–360) for beam glow.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8738
+    },
+    {
+      "category": "text",
+      "dependencies": [],
+      "description": {
+        "en": "Headline words resolve out of blur and rise into place, once, on scroll into view.",
+        "zh": "标题文字逐词从模糊中浮现并上移，滚动进入视口时触发一次。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Blur Reveal Text",
+      "props": [
+        {
+          "control": {
+            "kind": "text"
+          },
+          "default": "Motion you can feel, code you own",
+          "description": "The headline text.",
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 240,
+            "min": 0,
+            "step": 10
+          },
+          "default": 70,
+          "description": "Extra delay per word, ms.",
+          "name": "stagger",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 24,
+            "min": 0,
+            "step": 1
+          },
+          "default": 12,
+          "description": "Starting blur radius, px.",
+          "name": "blur",
+          "type": "number"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "blur-reveal-text",
+      "tags": [
+        "text",
+        "reveal",
+        "blur",
+        "headline",
+        "stagger"
+      ],
+      "sourceBytes": 2300
+    },
+    {
+      "slug": "border-beam-card",
+      "name": "Border Beam Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "border",
+        "beam",
+        "svg",
+        "glow"
+      ],
+      "description": {
+        "en": "A crisp light beam orbiting the card's exact rounded perimeter via SVG stroke offset. Pauses offscreen, static under reduced motion.",
+        "zh": "使用 SVG 路径偏移实现的圆角边框流光卡片，贴合任意尺寸；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Perimeter Beam",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "A luminous light segment tracing the exact rounded perimeter track. Pauses automatically offscreen.",
+          "description": "Supporting copy inside the card.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 5,
+          "description": "Orbit duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 14,
+            "step": 0.5
+          }
+        },
+        {
+          "name": "beamSize",
+          "type": "number",
+          "default": 24,
+          "description": "Beam length as percentage of the perimeter.",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 48,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7253
+    },
+    {
+      "category": "data",
+      "dependencies": [],
+      "description": {
+        "en": "A weighted count-up for stats, eased out and tabular so digits never jitter.",
+        "zh": "为数据指标设计的加权计数动画，缓出收尾，等宽数字不抖动。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Count Up",
+      "props": [
+        {
+          "control": {
+            "kind": "range",
+            "max": 50000,
+            "min": 0,
+            "step": 10
+          },
+          "default": 12840,
+          "description": "Target value.",
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 4000,
+            "min": 200,
+            "step": 100
+          },
+          "default": 1600,
+          "description": "Count duration, ms.",
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "text"
+          },
+          "default": "+",
+          "description": "Text after the number.",
+          "name": "suffix",
+          "type": "string"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "count-up",
+      "tags": [
+        "number",
+        "ticker",
+        "stats",
+        "counter",
+        "data"
+      ],
+      "sourceBytes": 2385
+    },
+    {
+      "slug": "dock-nav",
+      "name": "Dock Nav",
+      "category": "buttons",
+      "tags": [
+        "nav",
+        "dock",
+        "toolbar",
+        "magnify",
+        "interactive"
+      ],
+      "description": {
+        "en": "Magnifying icon dock with cosine proximity scaling, mono tooltips, and full arrow-key support. Still on touch and under reduced motion.",
+        "zh": "基于余弦衰减曲线的 Dock 放大导航栏，含等宽提示标签与方向键导航；触屏及减弱动效时保持静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "magnification",
+          "type": "number",
+          "default": 1.45,
+          "description": "Peak scale factor directly under the pointer.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 1.8,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "default": 110,
+          "description": "Horizontal proximity radius in px.",
+          "control": {
+            "kind": "range",
+            "min": 60,
+            "max": 200,
+            "step": 10
+          }
+        },
+        {
+          "name": "showLabels",
+          "type": "boolean",
+          "default": true,
+          "description": "Show mono label tooltip on hover or focus.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9400
+    },
+    {
+      "slug": "donut-chart",
+      "name": "Donut Chart",
+      "category": "data",
+      "tags": [
+        "chart",
+        "donut",
+        "pie",
+        "svg",
+        "data"
+      ],
+      "description": {
+        "en": "Animated segmented SVG donut chart with staggered arc sweeps and interactive keyboard-accessible legend highlighting.",
+        "zh": "分段交错扫掠的 SVG 环形图动画，支持悬停与键盘聚焦联动高亮图例与中心百分比。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "values",
+          "type": "string",
+          "default": "44,28,18,10",
+          "description": "Comma-separated segment values.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "labels",
+          "type": "string",
+          "default": "Core,Motion,Tokens,Utils",
+          "description": "Comma-separated segment labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "default": 22,
+          "description": "Ring stroke thickness in px.",
+          "control": {
+            "kind": "range",
+            "min": 8,
+            "max": 36,
+            "step": 2
+          }
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": 2.5,
+          "description": "Angular gap between segments in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 6,
+            "step": 0.5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9905
+    },
+    {
+      "slug": "dot-grid-wave",
+      "name": "Dot Grid Wave",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "dots",
+        "wave",
+        "hero"
+      ],
+      "description": {
+        "en": "A harmonic dot lattice rippling across canvas with subtle pointer disturbance. Pauses offscreen, static under reduced motion.",
+        "zh": "Canvas 绘制的谐波点阵波浪背景，悬停带轻微涟漪扰动；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "spacing",
+          "type": "number",
+          "default": 26,
+          "description": "Distance between grid dots in px.",
+          "control": {
+            "kind": "range",
+            "min": 14,
+            "max": 48,
+            "step": 2
+          }
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "default": 14,
+          "description": "Vertical wave lift in px.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 36,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Wave speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 92,
+          "description": "Accent hue (0–360) for wave crests.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7145
+    },
+    {
+      "slug": "expand-gallery",
+      "name": "Expand Gallery",
+      "category": "cards",
+      "tags": [
+        "gallery",
+        "accordion",
+        "cards",
+        "interactive",
+        "keyboard"
+      ],
+      "description": {
+        "en": "Horizontal accordion gallery with procedural SVG art panels. Expands smoothly on hover, click, or arrow keys.",
+        "zh": "横向手风琴展开画廊，内置程序化 SVG 几何纹理，支持悬停、点击与方向键平滑展开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "defaultActive",
+          "type": "number",
+          "default": 0,
+          "description": "Initially expanded panel index (0–3).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 1
+          }
+        },
+        {
+          "name": "expandRatio",
+          "type": "number",
+          "default": 3.2,
+          "description": "Relative flex growth of the active panel.",
+          "control": {
+            "kind": "range",
+            "min": 1.6,
+            "max": 5,
+            "step": 0.2
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 220,
+          "description": "Gallery container height in px.",
+          "control": {
+            "kind": "range",
+            "min": 160,
+            "max": 340,
+            "step": 10
+          }
+        },
+        {
+          "name": "hoverExpand",
+          "type": "boolean",
+          "default": true,
+          "description": "Expand panels on pointer hover as well as click.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 9178
+    },
+    {
+      "slug": "flip-card",
+      "name": "Flip Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "flip",
+        "3d",
+        "interactive",
+        "hover"
+      ],
+      "description": {
+        "en": "Two-sided 3D flip card supporting hover, click, and keyboard toggle. Degrades to a clean flat swap under reduced motion.",
+        "zh": "双面 3D 翻转卡片，支持悬停、点击与键盘切换；减弱动效时降级为平面切换。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "frontTitle",
+          "type": "string",
+          "default": "Hand-Tuned Motion",
+          "description": "Front face heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "backTitle",
+          "type": "string",
+          "default": "Zero Dependencies",
+          "description": "Back face heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "axis",
+          "type": "\"y\" | \"x\"",
+          "default": "y",
+          "description": "3D rotation axis (horizontal Y or vertical X).",
+          "control": {
+            "kind": "select",
+            "options": [
+              "y",
+              "x"
+            ]
+          }
+        },
+        {
+          "name": "flipOnHover",
+          "type": "boolean",
+          "default": true,
+          "description": "Flip on desktop hover in addition to click/keyboard.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6550
+    },
+    {
+      "slug": "glow-button",
+      "name": "Glow Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "glow",
+        "aura",
+        "cta",
+        "hover"
+      ],
+      "description": {
+        "en": "Pill button framed by an orbiting luminous border aura and pointer-tracking sheen. Pauses offscreen, static glow under reduced motion.",
+        "zh": "环绕流动辉光边框与指针跟随高光的胶囊按钮，离屏自动暂停，减弱动效时保持静谧微光。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Launch Kinely",
+          "description": "Button label text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 0.85,
+          "description": "Ambient aura and sheen intensity (0.2–1).",
+          "control": {
+            "kind": "range",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.05
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 4,
+          "description": "Aura orbit cycle in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 10,
+            "step": 0.5
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Button size preset.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6173
+    },
+    {
+      "slug": "gradient-text-flow",
+      "name": "Gradient Text Flow",
+      "category": "text",
+      "tags": [
+        "text",
+        "gradient",
+        "shimmer",
+        "headline",
+        "css"
+      ],
+      "description": {
+        "en": "Display headline with a seamless flowing color ribbon tuned for high contrast in both dark and light mode. Pauses offscreen.",
+        "zh": "为深浅色分别调校高对比度色带的渐变流光标题字，离屏暂停动画，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Motion with quiet precision",
+          "description": "Display headline text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 6,
+          "description": "Flow cycle duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 16,
+            "step": 0.5
+          }
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "default": 110,
+          "description": "Gradient flow angle in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 10
+          }
+        },
+        {
+          "name": "palette",
+          "type": "\"lime\" | \"emerald\" | \"solar\"",
+          "default": "lime",
+          "description": "Curated color ramp.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "lime",
+              "emerald",
+              "solar"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4269
+    },
+    {
+      "category": "buttons",
+      "dependencies": [],
+      "description": {
+        "en": "A call-to-action that leans toward a nearby cursor and springs back. Transform-only, no layout shift.",
+        "zh": "按钮会朝附近的光标倾斜靠近，离开时弹性回位；纯 transform，无布局抖动。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Magnetic Button",
+      "props": [
+        {
+          "control": {
+            "kind": "text"
+          },
+          "default": "Get the components",
+          "description": "Button label.",
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 1,
+            "min": 0,
+            "step": 0.05
+          },
+          "default": 0.35,
+          "description": "How far it leans toward the cursor, 0–1.",
+          "name": "strength",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 220,
+            "min": 0,
+            "step": 10
+          },
+          "default": 90,
+          "description": "Pointer distance (px) where the pull starts.",
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "magnetic-button",
+      "tags": [
+        "button",
+        "magnetic",
+        "hover",
+        "cta",
+        "nav"
+      ],
+      "sourceBytes": 2950
+    },
+    {
+      "slug": "marquee-row",
+      "name": "Marquee Row",
+      "category": "scroll",
+      "tags": [
+        "marquee",
+        "ticker",
+        "scroll",
+        "strip",
+        "loop"
+      ],
+      "description": {
+        "en": "Seamless infinite marquee strip with edge masks and hover/focus pause. Pauses offscreen and degrades to a scrollable strip under reduced motion.",
+        "zh": "无缝双轨跑马灯行，边缘渐变遮罩，支持悬停/聚焦与离屏自动暂停；减弱动效时变为可滑动静态条。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "string",
+          "default": "390px checked|Dark + light|Reduced motion|Offscreen pause|Zero deps|MIT + Commons",
+          "description": "Pipe-separated (|) tokens in the strip.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 24,
+          "description": "Loop duration in seconds; 0 is static.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 60,
+            "step": 2
+          }
+        },
+        {
+          "name": "direction",
+          "type": "\"left\" | \"right\"",
+          "default": "left",
+          "description": "Horizontal travel direction.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "default": true,
+          "description": "Pause loop on pointer hover or keyboard focus.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6419
+    },
+    {
+      "slug": "menu-morph",
+      "name": "Menu Morph",
+      "category": "buttons",
+      "tags": [
+        "menu",
+        "hamburger",
+        "morph",
+        "icon",
+        "nav"
+      ],
+      "description": {
+        "en": "Hamburger menu button whose SVG bars morph cleanly into a cross, arrow, or minus bar. Accessible aria-expanded state and reduced-motion snap.",
+        "zh": "汉堡菜单变形按钮，三条 SVG 线段可平滑变形为关闭叉号、返回箭头或减号；完整 aria-expanded 语义支持。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"cross\" | \"arrow\" | \"minus\"",
+          "default": "cross",
+          "description": "Target open-state icon shape.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "cross",
+              "arrow",
+              "minus"
+            ]
+          }
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": 48,
+          "description": "Icon hit-target diameter in px.",
+          "control": {
+            "kind": "range",
+            "min": 36,
+            "max": 72,
+            "step": 4
+          }
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "default": 2.2,
+          "description": "Bar stroke thickness in px.",
+          "control": {
+            "kind": "range",
+            "min": 1.5,
+            "max": 4,
+            "step": 0.2
+          }
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "default": true,
+          "description": "Display live mono MENU / CLOSE label.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5826
+    },
+    {
+      "slug": "noise-gradient",
+      "name": "Noise Gradient",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "gradient",
+        "grain",
+        "hero"
+      ],
+      "description": {
+        "en": "Organic drifting color mesh topped with tactile film grain. Cheap tiled noise, pauses offscreen, static under reduced motion.",
+        "zh": "流动的多色有机渐变叠加细腻胶片噪点纹理，离屏暂停，减弱动效时静止呈现。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Mesh drift speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "grain",
+          "type": "number",
+          "default": 0.16,
+          "description": "Film grain texture opacity (0–0.4).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 0.4,
+            "step": 0.02
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 112,
+          "description": "Primary palette hue (0–360).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "contrast",
+          "type": "number",
+          "default": 0.85,
+          "description": "Mesh color depth and contrast.",
+          "control": {
+            "kind": "range",
+            "min": 0.3,
+            "max": 1.2,
+            "step": 0.05
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7644
+    },
+    {
+      "slug": "odometer",
+      "name": "Odometer",
+      "category": "data",
+      "tags": [
+        "odometer",
+        "number",
+        "counter",
+        "digits",
+        "data"
+      ],
+      "description": {
+        "en": "Mechanical vertical-reel digit drums that roll independently into place with zero width jitter. Instant digits under reduced motion.",
+        "zh": "机械滚轮式里程表数字翻滚组件，逐位独立滚动、等宽零抖动；减弱动效时直接显示目标数值。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": 4829,
+          "description": "Target integer value.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 99999,
+            "step": 17
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 900,
+          "description": "Reel roll duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 2200,
+            "step": 50
+          }
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": "$",
+          "description": "Leading unit or currency symbol.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "default": "",
+          "description": "Trailing unit or symbol.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6529
+    },
+    {
+      "slug": "orbit-rings",
+      "name": "Orbit Rings",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "orbit",
+        "rings",
+        "hero"
+      ],
+      "description": {
+        "en": "Concentric dashed orbital rings with sweeping luminous arcs and satellite nodes. Pauses offscreen, static under reduced motion.",
+        "zh": "同心虚实轨道环背景，带流光弧段与卫星节点运行；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "rings",
+          "type": "number",
+          "default": 5,
+          "description": "Number of concentric orbital rings.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Orbital speed multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "tilt",
+          "type": "number",
+          "default": 0.42,
+          "description": "Perspective compression (0 = flat circle, 0.75 = horizon disc).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 0.75,
+            "step": 0.03
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 88,
+          "description": "Accent hue (0–360) for arcs and nodes.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8279
+    },
+    {
+      "slug": "parallax-layers",
+      "name": "Parallax Layers",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "parallax",
+        "layers",
+        "depth",
+        "transition"
+      ],
+      "description": {
+        "en": "Three-plane depth parallax driven by scroll position and subtle desktop pointer assist. Detaches listeners offscreen, still under reduced motion.",
+        "zh": "三层景深视差容器，随滚动与指针位置产生分层位移；离屏自动解绑监听，减弱动效时静止居中。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "depth",
+          "type": "number",
+          "default": 36,
+          "description": "Max parallax travel distance in px.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 72,
+            "step": 4
+          }
+        },
+        {
+          "name": "direction",
+          "type": "\"vertical\" | \"horizontal\"",
+          "default": "vertical",
+          "description": "Primary scroll parallax axis.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "vertical",
+              "horizontal"
+            ]
+          }
+        },
+        {
+          "name": "pointerAssist",
+          "type": "boolean",
+          "default": true,
+          "description": "Add subtle desktop pointer parallax.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 220,
+          "description": "Stage height in px.",
+          "control": {
+            "kind": "range",
+            "min": 160,
+            "max": 340,
+            "step": 10
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7914
+    },
+    {
+      "slug": "progress-ring",
+      "name": "Progress Ring",
+      "category": "data",
+      "tags": [
+        "progress",
+        "ring",
+        "gauge",
+        "svg",
+        "data"
+      ],
+      "description": {
+        "en": "Precision SVG radial progress gauge with outer tick marks, eased sweep on view, and tabular percentage readout.",
+        "zh": "精密 SVG 环形进度仪表，带外圈刻度线、入屏缓出扫掠与等宽数字读数，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": 78,
+          "description": "Target progress value (0–100).",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": 156,
+          "description": "Outer ring diameter in px.",
+          "control": {
+            "kind": "range",
+            "min": 96,
+            "max": 220,
+            "step": 8
+          }
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "default": 11,
+          "description": "Arc stroke width in px.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 20,
+            "step": 1
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "CHECKED",
+          "description": "Mono caption inside the gauge.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6859
+    },
+    {
+      "slug": "reveal-mask",
+      "name": "Reveal Mask",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "reveal",
+        "mask",
+        "clip-path",
+        "transition"
+      ],
+      "description": {
+        "en": "Editorial clip-path curtain reveal with a sweeping accent hairline on viewport entry. Zero layout shift and instant under reduced motion.",
+        "zh": "基于 clip-path 的遮罩揭示动效，伴随青柠色引导细线扫过展开；支持四向与重复触发，减弱动效时直接呈现。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"left\" | \"right\" | \"up\" | \"down\"",
+          "default": "left",
+          "description": "Direction the mask wipes open.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ]
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 780,
+          "description": "Wipe duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 1800,
+            "step": 60
+          }
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": 0,
+          "description": "Delay before reveal starts, ms.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 600,
+            "step": 50
+          }
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "default": false,
+          "description": "Re-mask and replay every time it enters view.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5558
+    },
+    {
+      "slug": "ripple-button",
+      "name": "Ripple Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "ripple",
+        "click",
+        "cta",
+        "interactive"
+      ],
+      "description": {
+        "en": "Tactile CTA button launching a radial ripple from the exact click point or center on keyboard activation. Clean reduced-motion fallback.",
+        "zh": "从点击坐标扩散的径向涟漪按钮，键盘触发时由中心展开；自动回收节点，减弱动效时静默反馈。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Trigger ripple",
+          "description": "Button label text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"outline\" | \"ghost\"",
+          "default": "solid",
+          "description": "Visual surface style.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "solid",
+              "outline",
+              "ghost"
+            ]
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 620,
+          "description": "Ripple expansion duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 250,
+            "max": 1200,
+            "step": 30
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Disable interaction.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5060
+    },
+    {
+      "slug": "scramble-text",
+      "name": "Scramble Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "scramble",
+        "cipher",
+        "mono",
+        "hover"
+      ],
+      "description": {
+        "en": "Characters decode left-to-right out of crisp mono glyphs on scroll into view or hover/focus. Static under reduced motion.",
+        "zh": "字符从等宽扰动符号中逐位解码显现，支持入屏与悬停/聚焦触发；减弱动效时直接显示。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "KINELY // MOTION SYSTEM",
+          "description": "Target decoded string.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 900,
+          "description": "Decode duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 2500,
+            "step": 50
+          }
+        },
+        {
+          "name": "trigger",
+          "type": "\"view\" | \"hover\" | \"both\"",
+          "default": "both",
+          "description": "When the cipher decode triggers.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "view",
+              "hover",
+              "both"
+            ]
+          }
+        },
+        {
+          "name": "charset",
+          "type": "\"mono\" | \"binary\" | \"alpha\"",
+          "default": "mono",
+          "description": "Glyph pool used while decoding.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "mono",
+              "binary",
+              "alpha"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5464
+    },
+    {
+      "slug": "scroll-progress-bar",
+      "name": "Scroll Progress Bar",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "progress",
+        "bar",
+        "reading",
+        "sticky"
+      ],
+      "description": {
+        "en": "GPU-composited reading progress bar tracking window or container scroll via passive listeners and rAF, with optional mono percentage readout.",
+        "zh": "基于 scaleX 与 rAF 节流的顶部滚动进度条，支持整页或局部滚动容器，并可选等宽百分比读数。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "height",
+          "type": "number",
+          "default": 4,
+          "description": "Progress bar thickness in px.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 10,
+            "step": 1
+          }
+        },
+        {
+          "name": "position",
+          "type": "\"sticky\" | \"fixed\"",
+          "default": "sticky",
+          "description": "Stick to container top or fix to viewport top.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "sticky",
+              "fixed"
+            ]
+          }
+        },
+        {
+          "name": "showPercent",
+          "type": "boolean",
+          "default": true,
+          "description": "Display live mono percentage badge.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "glow",
+          "type": "boolean",
+          "default": true,
+          "description": "Add soft glow along the active bar.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4566
+    },
+    {
+      "category": "scroll",
+      "dependencies": [],
+      "description": {
+        "en": "Wraps any block and eases it up into place as it enters the viewport.",
+        "zh": "包裹任意内容块，滚动进入视口时平滑上移浮现。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Scroll Reveal",
+      "props": [
+        {
+          "control": {
+            "kind": "range",
+            "max": 80,
+            "min": 0,
+            "step": 2
+          },
+          "default": 28,
+          "description": "Rise distance in px.",
+          "name": "offset",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 800,
+            "min": 0,
+            "step": 50
+          },
+          "default": 0,
+          "description": "Delay before revealing, ms.",
+          "name": "delay",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "toggle"
+          },
+          "default": false,
+          "description": "Reveal every time it enters.",
+          "name": "repeat",
+          "type": "boolean"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "scroll-reveal",
+      "tags": [
+        "scroll",
+        "reveal",
+        "wrapper",
+        "transition",
+        "fade"
+      ],
+      "sourceBytes": 1949
+    },
+    {
+      "slug": "sparkline-draw",
+      "name": "Sparkline Draw",
+      "category": "data",
+      "tags": [
+        "sparkline",
+        "chart",
+        "svg",
+        "line",
+        "data"
+      ],
+      "description": {
+        "en": "SVG telemetry sparkline that draws itself on viewport entry with smooth curves, area wash, and pointer/arrow-key scrubbing.",
+        "zh": "入屏自动描绘的 SVG 折线图，支持平滑曲线、面积渐变与指针/方向键逐点检视。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "points",
+          "type": "string",
+          "default": "18,26,22,38,34,52,48,64,59,78,72,91",
+          "description": "Comma-separated numeric values.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 1100,
+          "description": "Stroke draw duration in ms.",
+          "control": {
+            "kind": "range",
+            "min": 200,
+            "max": 2600,
+            "step": 100
+          }
+        },
+        {
+          "name": "smooth",
+          "type": "boolean",
+          "default": true,
+          "description": "Use smooth cubic curve interpolation.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "showArea",
+          "type": "boolean",
+          "default": true,
+          "description": "Fill subtle gradient beneath the line.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 10119
+    },
+    {
+      "category": "cards",
+      "dependencies": [],
+      "description": {
+        "en": "A light follows the pointer across the card while it tilts toward the cursor. Focus lights it too.",
+        "zh": "光晕跟随指针，卡片朝光标方向轻微倾斜；键盘聚焦同样点亮。"
+      },
+      "license": "MIT + Commons Clause",
+      "name": "Spotlight Card",
+      "props": [
+        {
+          "control": {
+            "kind": "text"
+          },
+          "default": "Tuned, not generated",
+          "description": "Card heading.",
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 14,
+            "min": 0,
+            "step": 1
+          },
+          "default": 6,
+          "description": "Max tilt in degrees; 0 disables tilt.",
+          "name": "tilt",
+          "type": "number"
+        },
+        {
+          "control": {
+            "kind": "range",
+            "max": 560,
+            "min": 120,
+            "step": 20
+          },
+          "default": 320,
+          "description": "Spotlight radius in px.",
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "quality": {
+        "darkLight": true,
+        "keyboard": true,
+        "mobile": true,
+        "offscreenPause": true,
+        "reducedMotion": true
+      },
+      "slug": "spotlight-card",
+      "tags": [
+        "card",
+        "spotlight",
+        "tilt",
+        "hover",
+        "gallery"
+      ],
+      "sourceBytes": 3132
+    },
+    {
+      "slug": "stacked-cards",
+      "name": "Stacked Cards",
+      "category": "cards",
+      "tags": [
+        "cards",
+        "deck",
+        "stack",
+        "carousel",
+        "interactive"
+      ],
+      "description": {
+        "en": "Layered card deck that cycles smoothly on click, arrow keys, or optional auto-play. Pauses offscreen and on hover/focus.",
+        "zh": "分层堆叠卡片组，点击、方向键或自动轮播可流畅切牌；悬停、聚焦与离屏自动暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "offset",
+          "type": "number",
+          "default": 12,
+          "description": "Vertical peek offset per card in px.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 24,
+            "step": 2
+          }
+        },
+        {
+          "name": "scaleStep",
+          "type": "number",
+          "default": 0.05,
+          "description": "Scale decrement for each rear layer.",
+          "control": {
+            "kind": "range",
+            "min": 0.02,
+            "max": 0.1,
+            "step": 0.01
+          }
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "default": false,
+          "description": "Cycle cards automatically on an interval.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 3200,
+          "description": "Auto-play interval in ms.",
+          "control": {
+            "kind": "range",
+            "min": 1200,
+            "max": 6000,
+            "step": 200
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8988
+    },
+    {
+      "slug": "starfield-drift",
+      "name": "Starfield Drift",
+      "category": "hero",
+      "tags": [
+        "background",
+        "canvas",
+        "stars",
+        "particles",
+        "hero"
+      ],
+      "description": {
+        "en": "Multi-depth stardust canvas with drift, radial warp, or gentle upward rise. Pauses offscreen, serene static sky under reduced motion.",
+        "zh": "多景深星尘漂移 Canvas 背景，支持漂移、跃迁与上升三种轨迹；离屏暂停，减弱动效时静止。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": 90,
+          "description": "Number of star and dust particles.",
+          "control": {
+            "kind": "range",
+            "min": 15,
+            "max": 220,
+            "step": 5
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1,
+          "description": "Drift velocity multiplier; 0 is still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 0.1
+          }
+        },
+        {
+          "name": "direction",
+          "type": "\"drift\" | \"warp\" | \"rise\"",
+          "default": "drift",
+          "description": "Motion pattern across the field.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "drift",
+              "warp",
+              "rise"
+            ]
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 90,
+          "description": "Accent hue (0–360) for near-field motes.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8733
+    },
+    {
+      "slug": "sticky-stack",
+      "name": "Sticky Stack",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "sticky",
+        "stack",
+        "cards",
+        "sections"
+      ],
+      "description": {
+        "en": "Scroll-driven sticky section stack pinning cards in a stepped cascade with subtle depth compression. Keyboard scrollable and offscreen-aware.",
+        "zh": "滚动粘性堆叠段落，卡片阶梯吸顶并随后续覆盖轻微缩放；支持键盘滚动与离屏停算。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "stepOffset",
+          "type": "number",
+          "default": 14,
+          "description": "Vertical sticky offset per pinned card in px.",
+          "control": {
+            "kind": "range",
+            "min": 6,
+            "max": 28,
+            "step": 2
+          }
+        },
+        {
+          "name": "scaleStep",
+          "type": "number",
+          "default": 0.04,
+          "description": "Scale compression per covered layer.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 0.08,
+            "step": 0.01
+          }
+        },
+        {
+          "name": "viewportHeight",
+          "type": "number",
+          "default": 220,
+          "description": "Internal scroll height in px (0 uses page scroll).",
+          "control": {
+            "kind": "range",
+            "min": 180,
+            "max": 360,
+            "step": 20
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 7228
+    },
+    {
+      "slug": "tabs-pill",
+      "name": "Tabs Pill",
+      "category": "buttons",
+      "tags": [
+        "tabs",
+        "pill",
+        "indicator",
+        "nav",
+        "keyboard"
+      ],
+      "description": {
+        "en": "WAI-ARIA tablist with a sliding acid-lime capsule indicator measured via ResizeObserver. Full arrow-key support and instant reduced-motion snap.",
+        "zh": "带自适应滑移胶囊指示器的标签页导航，支持完整方向键操作与 ResizeObserver 尺寸同步，减弱动效时瞬时切换。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "tabs",
+          "type": "string",
+          "default": "Overview|Motion|Tokens|Code",
+          "description": "Pipe-separated (|) tab labels.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "default": 0,
+          "description": "Initially active tab index.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 3,
+            "step": 1
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "default": "md",
+          "description": "Tab pill sizing preset.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "sm",
+              "md"
+            ]
+          }
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": false,
+          "description": "Stretch tabs evenly across the container.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6293
+    },
+    {
+      "slug": "tilt-card-3d",
+      "name": "Tilt Card 3D",
+      "category": "cards",
+      "tags": [
+        "card",
+        "3d",
+        "tilt",
+        "parallax",
+        "glare"
+      ],
+      "description": {
+        "en": "Layered 3D perspective card with spring-damped tilt and specular sheen. Idle rAF stops when settled; flat under reduced motion.",
+        "zh": "多层景深 3D 倾斜卡片，带阻尼回弹与镜面高光；静止后自动停帧，减弱动效时保持平整。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Spatial Depth",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "default": "Layered 3D perspective with spring settle and directional specular sheen.",
+          "description": "Supporting description text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "default": 14,
+          "description": "Maximum tilt angle in degrees; 0 disables tilt.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 28,
+            "step": 1
+          }
+        },
+        {
+          "name": "glare",
+          "type": "boolean",
+          "default": true,
+          "description": "Show directional specular glare.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 8878
+    },
+    {
+      "slug": "typewriter",
+      "name": "Typewriter",
+      "category": "text",
+      "tags": [
+        "text",
+        "typewriter",
+        "cursor",
+        "mono",
+        "headline"
+      ],
+      "description": {
+        "en": "Tactile phrase typewriter with blinking lime caret and zero layout shift. Pauses offscreen, static under reduced motion.",
+        "zh": "带闪烁青柠色光标的打字机文字动效，预留尺寸零抖动；离屏暂停，减弱动效时静态展示首句。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Hand-tuned motion|Zero runtime bloat|Code you actually own",
+          "description": "Pipe-separated (|) phrases to type and cycle.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 65,
+          "description": "Typing cadence in ms per character.",
+          "control": {
+            "kind": "range",
+            "min": 20,
+            "max": 180,
+            "step": 5
+          }
+        },
+        {
+          "name": "pause",
+          "type": "number",
+          "default": 1800,
+          "description": "Hold duration before deleting, ms.",
+          "control": {
+            "kind": "range",
+            "min": 400,
+            "max": 4000,
+            "step": 100
+          }
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "default": true,
+          "description": "Cycle continuously through all phrases.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6045
+    },
+    {
+      "slug": "underline-draw",
+      "name": "Underline Draw",
+      "category": "text",
+      "tags": [
+        "text",
+        "underline",
+        "svg",
+        "link",
+        "stroke"
+      ],
+      "description": {
+        "en": "Editorial text emphasis with an animated SVG stroke underline (arc, straight, or double) drawn on view or hover/focus.",
+        "zh": "手调 SVG 笔触下划线描绘动效，支持弧线、直线与双线样式，入屏或悬停聚焦平滑勾勒。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Read the motion spec",
+          "description": "Emphasized text or link copy.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "variant",
+          "type": "\"arc\" | \"straight\" | \"double\"",
+          "default": "arc",
+          "description": "SVG underline geometry.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "arc",
+              "straight",
+              "double"
+            ]
+          }
+        },
+        {
+          "name": "trigger",
+          "type": "\"hover\" | \"view\" | \"always\"",
+          "default": "view",
+          "description": "When the stroke draws in.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "view",
+              "hover",
+              "always"
+            ]
+          }
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "default": 3,
+          "description": "Underline stroke thickness in px.",
+          "control": {
+            "kind": "range",
+            "min": 1.5,
+            "max": 6,
+            "step": 0.5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5627
+    },
+    {
+      "slug": "word-rotate",
+      "name": "Word Rotate",
+      "category": "text",
+      "tags": [
+        "text",
+        "rotate",
+        "headline",
+        "kinetic",
+        "transition"
+      ],
+      "description": {
+        "en": "Rotates highlighted words inside a headline with slide, flip, or fade motion and zero layout shift. Pauses offscreen.",
+        "zh": "标题内关键词平滑轮换，支持滑动、翻转与淡入三种过渡，预留最大词宽无布局抖动；离屏暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": "Built to feel",
+          "description": "Static leading phrase.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "words",
+          "type": "string",
+          "default": "tactile|weightless|crisp|yours",
+          "description": "Pipe-separated (|) words to rotate.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 2200,
+          "description": "Duration each word stays visible, ms.",
+          "control": {
+            "kind": "range",
+            "min": 800,
+            "max": 5000,
+            "step": 100
+          }
+        },
+        {
+          "name": "mode",
+          "type": "\"slide\" | \"flip\" | \"fade\"",
+          "default": "slide",
+          "description": "Word transition style.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "slide",
+              "flip",
+              "fade"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6705
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "border-beam-card",
+  "name": "Border Beam Card",
+  "category": "cards",
+  "tags": ["card", "border", "beam", "svg", "glow"],
+  "description": {
+    "en": "A crisp light beam orbiting the card's exact rounded perimeter via SVG stroke offset. Pauses offscreen, static under reduced motion.",
+    "zh": "使用 SVG 路径偏移实现的圆角边框流光卡片，贴合任意尺寸；离屏暂停，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Perimeter Beam",
+      "description": "Card heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "A luminous light segment tracing the exact rounded perimeter track. Pauses automatically offscreen.",
+      "description": "Supporting copy inside the card.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 5,
+      "description": "Orbit duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 14, "step": 0.5 }
+    },
+    {
+      "name": "beamSize",
+      "type": "number",
+      "default": 24,
+      "description": "Beam length as percentage of the perimeter.",
+      "control": { "kind": "range", "min": 8, "max": 48, "step": 2 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

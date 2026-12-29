@@ -1,0 +1,42 @@
+{
+  "slug": "sticky-stack",
+  "name": "Sticky Stack",
+  "category": "scroll",
+  "tags": ["scroll", "sticky", "stack", "cards", "sections"],
+  "description": {
+    "en": "Scroll-driven sticky section stack pinning cards in a stepped cascade with subtle depth compression. Keyboard scrollable and offscreen-aware.",
+    "zh": "滚动粘性堆叠段落，卡片阶梯吸顶并随后续覆盖轻微缩放；支持键盘滚动与离屏停算。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "stepOffset",
+      "type": "number",
+      "default": 14,
+      "description": "Vertical sticky offset per pinned card in px.",
+      "control": { "kind": "range", "min": 6, "max": 28, "step": 2 }
+    },
+    {
+      "name": "scaleStep",
+      "type": "number",
+      "default": 0.04,
+      "description": "Scale compression per covered layer.",
+      "control": { "kind": "range", "min": 0, "max": 0.08, "step": 0.01 }
+    },
+    {
+      "name": "viewportHeight",
+      "type": "number",
+      "default": 220,
+      "description": "Internal scroll height in px (0 uses page scroll).",
+      "control": { "kind": "range", "min": 180, "max": 360, "step": 20 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

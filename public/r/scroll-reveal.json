@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-reveal",
+  "type": "registry:ui",
+  "title": "Scroll Reveal",
+  "description": "Wraps any block and eases it up into place as it enters the viewport.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/scroll-reveal.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface ScrollRevealProps {\n  children: React.ReactNode;\n  /** Rise distance in px. */\n  offset?: number;\n  /** Delay before revealing, ms. */\n  delay?: number;\n  /** Reveal every time it enters, instead of once. */\n  repeat?: boolean;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * ScrollReveal — wraps any content and eases it up into place as it\n * enters the viewport. Transform + opacity only; content is never\n * hidden from assistive tech, and reduced-motion shows it in place.\n */\nexport function ScrollReveal({\n  children,\n  offset = 28,\n  delay = 0,\n  repeat = false,\n  className,\n  style,\n}: ScrollRevealProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [shown, setShown] = useState(false);\n  const [reduced, setReduced] = useState(false);\n\n  useEffect(() => {\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setReduced(mq.matches);\n    if (mq.matches) {\n      setShown(true);\n      return;\n    }\n    const el = ref.current;\n    if (!el) return;\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (entry.isIntersecting) {\n          setShown(true);\n          if (!repeat) io.disconnect();\n        } else if (repeat) {\n          setShown(false);\n        }\n      },\n      { threshold: 0.18, rootMargin: \"0px 0px -8% 0px\" },\n    );\n    io.observe(el);\n    return () => io.disconnect();\n  }, [repeat]);\n\n  return (\n    <div\n      ref={ref}\n      className={className}\n      style={{\n        opacity: shown ? 1 : 0,\n        transform: shown || reduced ? \"translateY(0)\" : `translateY(${offset}px)`,\n        transition: reduced\n          ? \"none\"\n          : `opacity 800ms ease ${delay}ms, transform 800ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`,\n        willChange: shown ? \"auto\" : \"opacity, transform\",\n        ...style,\n      }}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport default ScrollReveal;\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "scroll",
+      "reveal",
+      "wrapper",
+      "transition",
+      "fade"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "sparkline-draw",
+  "name": "Sparkline Draw",
+  "category": "data",
+  "tags": ["sparkline", "chart", "svg", "line", "data"],
+  "description": {
+    "en": "SVG telemetry sparkline that draws itself on viewport entry with smooth curves, area wash, and pointer/arrow-key scrubbing.",
+    "zh": "入屏自动描绘的 SVG 折线图，支持平滑曲线、面积渐变与指针/方向键逐点检视。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "points",
+      "type": "string",
+      "default": "18,26,22,38,34,52,48,64,59,78,72,91",
+      "description": "Comma-separated numeric values.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 1100,
+      "description": "Stroke draw duration in ms.",
+      "control": { "kind": "range", "min": 200, "max": 2600, "step": 100 }
+    },
+    {
+      "name": "smooth",
+      "type": "boolean",
+      "default": true,
+      "description": "Use smooth cubic curve interpolation.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "showArea",
+      "type": "boolean",
+      "default": true,
+      "description": "Fill subtle gradient beneath the line.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

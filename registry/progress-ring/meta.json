@@ -1,0 +1,49 @@
+{
+  "slug": "progress-ring",
+  "name": "Progress Ring",
+  "category": "data",
+  "tags": ["progress", "ring", "gauge", "svg", "data"],
+  "description": {
+    "en": "Precision SVG radial progress gauge with outer tick marks, eased sweep on view, and tabular percentage readout.",
+    "zh": "精密 SVG 环形进度仪表，带外圈刻度线、入屏缓出扫掠与等宽数字读数，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": 78,
+      "description": "Target progress value (0–100).",
+      "control": { "kind": "range", "min": 0, "max": 100, "step": 1 }
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": 156,
+      "description": "Outer ring diameter in px.",
+      "control": { "kind": "range", "min": 96, "max": 220, "step": 8 }
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "default": 11,
+      "description": "Arc stroke width in px.",
+      "control": { "kind": "range", "min": 4, "max": 20, "step": 1 }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "CHECKED",
+      "description": "Mono caption inside the gauge.",
+      "control": { "kind": "text" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

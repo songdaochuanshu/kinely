@@ -1,0 +1,49 @@
+{
+  "slug": "typewriter",
+  "name": "Typewriter",
+  "category": "text",
+  "tags": ["text", "typewriter", "cursor", "mono", "headline"],
+  "description": {
+    "en": "Tactile phrase typewriter with blinking lime caret and zero layout shift. Pauses offscreen, static under reduced motion.",
+    "zh": "带闪烁青柠色光标的打字机文字动效，预留尺寸零抖动；离屏暂停，减弱动效时静态展示首句。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Hand-tuned motion|Zero runtime bloat|Code you actually own",
+      "description": "Pipe-separated (|) phrases to type and cycle.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 65,
+      "description": "Typing cadence in ms per character.",
+      "control": { "kind": "range", "min": 20, "max": 180, "step": 5 }
+    },
+    {
+      "name": "pause",
+      "type": "number",
+      "default": 1800,
+      "description": "Hold duration before deleting, ms.",
+      "control": { "kind": "range", "min": 400, "max": 4000, "step": 100 }
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": true,
+      "description": "Cycle continuously through all phrases.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

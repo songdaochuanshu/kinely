@@ -1,0 +1,49 @@
+{
+  "slug": "expand-gallery",
+  "name": "Expand Gallery",
+  "category": "cards",
+  "tags": ["gallery", "accordion", "cards", "interactive", "keyboard"],
+  "description": {
+    "en": "Horizontal accordion gallery with procedural SVG art panels. Expands smoothly on hover, click, or arrow keys.",
+    "zh": "横向手风琴展开画廊，内置程序化 SVG 几何纹理，支持悬停、点击与方向键平滑展开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "defaultActive",
+      "type": "number",
+      "default": 0,
+      "description": "Initially expanded panel index (0–3).",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 1 }
+    },
+    {
+      "name": "expandRatio",
+      "type": "number",
+      "default": 3.2,
+      "description": "Relative flex growth of the active panel.",
+      "control": { "kind": "range", "min": 1.6, "max": 5, "step": 0.2 }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 220,
+      "description": "Gallery container height in px.",
+      "control": { "kind": "range", "min": 160, "max": 340, "step": 10 }
+    },
+    {
+      "name": "hoverExpand",
+      "type": "boolean",
+      "default": true,
+      "description": "Expand panels on pointer hover as well as click.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

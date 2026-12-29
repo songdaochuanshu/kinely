@@ -1,0 +1,49 @@
+{
+  "slug": "noise-gradient",
+  "name": "Noise Gradient",
+  "category": "hero",
+  "tags": ["background", "canvas", "gradient", "grain", "hero"],
+  "description": {
+    "en": "Organic drifting color mesh topped with tactile film grain. Cheap tiled noise, pauses offscreen, static under reduced motion.",
+    "zh": "流动的多色有机渐变叠加细腻胶片噪点纹理，离屏暂停，减弱动效时静止呈现。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 1,
+      "description": "Mesh drift speed multiplier; 0 is still.",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 0.1 }
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": 0.16,
+      "description": "Film grain texture opacity (0–0.4).",
+      "control": { "kind": "range", "min": 0, "max": 0.4, "step": 0.02 }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 112,
+      "description": "Primary palette hue (0–360).",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 1 }
+    },
+    {
+      "name": "contrast",
+      "type": "number",
+      "default": 0.85,
+      "description": "Mesh color depth and contrast.",
+      "control": { "kind": "range", "min": 0.3, "max": 1.2, "step": 0.05 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "marquee-row",
+  "name": "Marquee Row",
+  "category": "scroll",
+  "tags": ["marquee", "ticker", "scroll", "strip", "loop"],
+  "description": {
+    "en": "Seamless infinite marquee strip with edge masks and hover/focus pause. Pauses offscreen and degrades to a scrollable strip under reduced motion.",
+    "zh": "无缝双轨跑马灯行，边缘渐变遮罩，支持悬停/聚焦与离屏自动暂停；减弱动效时变为可滑动静态条。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": "390px checked|Dark + light|Reduced motion|Offscreen pause|Zero deps|MIT + Commons",
+      "description": "Pipe-separated (|) tokens in the strip.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 24,
+      "description": "Loop duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 60, "step": 2 }
+    },
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\"",
+      "default": "left",
+      "description": "Horizontal travel direction.",
+      "control": { "kind": "select", "options": ["left", "right"] }
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": true,
+      "description": "Pause loop on pointer hover or keyboard focus.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

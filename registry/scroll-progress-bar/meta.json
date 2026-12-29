@@ -1,0 +1,49 @@
+{
+  "slug": "scroll-progress-bar",
+  "name": "Scroll Progress Bar",
+  "category": "scroll",
+  "tags": ["scroll", "progress", "bar", "reading", "sticky"],
+  "description": {
+    "en": "GPU-composited reading progress bar tracking window or container scroll via passive listeners and rAF, with optional mono percentage readout.",
+    "zh": "基于 scaleX 与 rAF 节流的顶部滚动进度条，支持整页或局部滚动容器，并可选等宽百分比读数。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "height",
+      "type": "number",
+      "default": 4,
+      "description": "Progress bar thickness in px.",
+      "control": { "kind": "range", "min": 2, "max": 10, "step": 1 }
+    },
+    {
+      "name": "position",
+      "type": "\"sticky\" | \"fixed\"",
+      "default": "sticky",
+      "description": "Stick to container top or fix to viewport top.",
+      "control": { "kind": "select", "options": ["sticky", "fixed"] }
+    },
+    {
+      "name": "showPercent",
+      "type": "boolean",
+      "default": true,
+      "description": "Display live mono percentage badge.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "glow",
+      "type": "boolean",
+      "default": true,
+      "description": "Add soft glow along the active bar.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

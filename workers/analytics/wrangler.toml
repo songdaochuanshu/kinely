@@ -1,0 +1,26 @@
+# Kinely analytics Worker — NOT deployed yet. See README "Admin backend"
+# for the deploy checklist. Do not run `wrangler deploy` until the owner
+# approves creating the D1 database (it uses 1 D1 slot).
+name = "kinely-analytics"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# D1 binding placeholder — replace database_id after:
+#   wrangler d1 create kinely-analytics
+#   wrangler d1 execute kinely-analytics --remote --file=schema.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "kinely-analytics"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Secrets (set with `wrangler secret put <NAME>`, never commit values):
+#   ADMIN_TOKEN  — long random string; the /admin page asks for it
+#   HASH_SALT    — long random string; salts visitor hashes
+#
+# Routing when live (same origin as the site, so /api/* just works):
+#   Add a route for your domain, e.g.
+#   routes = [{ pattern = "kinely.example.com/api/*", zone_name = "example.com" }]
+# or bind the Worker to the Pages project. Until then workers_dev gives
+# a *.workers.dev URL for testing, and the site's API endpoints in
+# src/config.ts would need to point at it (CORS allows localhost dev).

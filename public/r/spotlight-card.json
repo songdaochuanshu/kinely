@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "type": "registry:ui",
+  "title": "Spotlight Card",
+  "description": "A light follows the pointer across the card while it tilts toward the cursor. Focus lights it too.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/spotlight-card.tsx",
+      "type": "registry:ui",
+      "content": "import { useRef, useState } from \"react\";\n\nexport interface SpotlightCardProps {\n  title: string;\n  description?: string;\n  /** Max tilt in degrees. 0 disables tilt (spotlight still tracks). */\n  tilt?: number;\n  /** Spotlight radius in px. */\n  radius?: number;\n  /** Any CSS color for the spotlight glow. */\n  glow?: string;\n  children?: React.ReactNode;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * SpotlightCard — a light follows the pointer across the card while it\n * tilts a few degrees toward the cursor. Keyboard focus lights it from\n * the centre. No tilt or tracking under prefers-reduced-motion.\n */\nexport function SpotlightCard({\n  title,\n  description,\n  tilt = 6,\n  radius = 320,\n  glow = \"rgba(190, 242, 100, 0.22)\",\n  children,\n  className,\n  style,\n}: SpotlightCardProps) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [spot, setSpot] = useState<{ x: number; y: number; on: boolean }>({ x: 50, y: 50, on: false });\n  const [rot, setRot] = useState({ rx: 0, ry: 0 });\n\n  const reduced = () =>\n    typeof window !== \"undefined\" &&\n    window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n  const onMove = (e: React.PointerEvent) => {\n    const el = ref.current;\n    if (!el || e.pointerType === \"touch\") return;\n    const r = el.getBoundingClientRect();\n    const px = (e.clientX - r.left) / r.width;\n    const py = (e.clientY - r.top) / r.height;\n    setSpot({ x: px * 100, y: py * 100, on: true });\n    if (!reduced() && tilt > 0) {\n      setRot({ rx: (0.5 - py) * tilt, ry: (px - 0.5) * tilt });\n    }\n  };\n  const onLeave = () => {\n    setSpot((s) => ({ ...s, on: false }));\n    setRot({ rx: 0, ry: 0 });\n  };\n\n  return (\n    <div\n      ref={ref}\n      className={className}\n      tabIndex={0}\n      onPointerMove={onMove}\n      onPointerLeave={onLeave}\n      onFocus={() => setSpot({ x: 50, y: 50, on: true })}\n      onBlur={onLeave}\n      style={{\n        position: \"relative\",\n        overflow: \"hidden\",\n        borderRadius: 18,\n        padding: \"28px 26px\",\n        border: \"1px solid color-mix(in srgb, currentColor 16%, transparent)\",\n        background: \"color-mix(in srgb, currentColor 4%, transparent)\",\n        transform: `perspective(900px) rotateX(${rot.rx}deg) rotateY(${rot.ry}deg)`,\n        transition: spot.on ? \"transform 120ms ease-out\" : \"transform 450ms cubic-bezier(0.22,1,0.36,1)\",\n        outlineOffset: 3,\n        ...style,\n      }}\n    >\n      <div\n        aria-hidden=\"true\"\n        style={{\n          position: \"absolute\",\n          inset: 0,\n          pointerEvents: \"none\",\n          opacity: spot.on ? 1 : 0,\n          transition: \"opacity 350ms ease\",\n          background: `radial-gradient(${radius}px circle at ${spot.x}% ${spot.y}%, ${glow}, transparent 65%)`,\n        }}\n      />\n      <div style={{ position: \"relative\" }}>\n        <h3 style={{ margin: \"0 0 8px\", fontSize: 20, lineHeight: 1.25 }}>{title}</h3>\n        {description ? (\n          <p style={{ margin: 0, opacity: 0.72, lineHeight: 1.55, fontSize: 15 }}>{description}</p>\n        ) : null}\n        {children}\n      </div>\n    </div>\n  );\n}\n\nexport default SpotlightCard;\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "spotlight",
+      "tilt",
+      "hover",
+      "gallery"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

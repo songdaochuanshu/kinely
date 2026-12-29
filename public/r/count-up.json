@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-up",
+  "type": "registry:ui",
+  "title": "Count Up",
+  "description": "A weighted count-up for stats, eased out and tabular so digits never jitter.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/count-up.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface CountUpProps {\n  /** Target value to count to. */\n  value: number;\n  /** Count duration, ms. */\n  duration?: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * CountUp — eases a number from 0 to its target when scrolled into\n * view, once. Tabular figures so the width never jitters; the final\n * value is what screen readers and reduced-motion users get.\n */\nexport function CountUp({\n  value,\n  duration = 1600,\n  decimals = 0,\n  prefix = \"\",\n  suffix = \"\",\n  className,\n  style,\n}: CountUpProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const [display, setDisplay] = useState(0);\n  const started = useRef(false);\n\n  useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (reduced) {\n      setDisplay(value);\n      return;\n    }\n    let raf = 0;\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry.isIntersecting || started.current) return;\n        started.current = true;\n        io.disconnect();\n        const t0 = performance.now();\n        const tick = (now: number) => {\n          const p = Math.min(1, (now - t0) / Math.max(duration, 1));\n          // easeOutExpo: fast start, long settle — numbers feel weighted.\n          const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);\n          setDisplay(value * eased);\n          if (p < 1) raf = requestAnimationFrame(tick);\n        };\n        raf = requestAnimationFrame(tick);\n      },\n      { threshold: 0.4 },\n    );\n    io.observe(el);\n    return () => {\n      io.disconnect();\n      cancelAnimationFrame(raf);\n    };\n  }, [value, duration]);\n\n  const formatted = display.toLocaleString(\"en-US\", {\n    minimumFractionDigits: decimals,\n    maximumFractionDigits: decimals,\n  });\n  const final = value.toLocaleString(\"en-US\", {\n    minimumFractionDigits: decimals,\n    maximumFractionDigits: decimals,\n  });\n\n  return (\n    <span\n      ref={ref}\n      className={className}\n      style={{ fontVariantNumeric: \"tabular-nums\", ...style }}\n      aria-label={`${prefix}${final}${suffix}`}\n    >\n      <span aria-hidden=\"true\">\n        {prefix}\n        {formatted}\n        {suffix}\n      </span>\n    </span>\n  );\n}\n\nexport default CountUp;\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "number",
+      "ticker",
+      "stats",
+      "counter",
+      "data"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

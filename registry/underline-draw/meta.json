@@ -1,0 +1,49 @@
+{
+  "slug": "underline-draw",
+  "name": "Underline Draw",
+  "category": "text",
+  "tags": ["text", "underline", "svg", "link", "stroke"],
+  "description": {
+    "en": "Editorial text emphasis with an animated SVG stroke underline (arc, straight, or double) drawn on view or hover/focus.",
+    "zh": "手调 SVG 笔触下划线描绘动效，支持弧线、直线与双线样式，入屏或悬停聚焦平滑勾勒。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Read the motion spec",
+      "description": "Emphasized text or link copy.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "variant",
+      "type": "\"arc\" | \"straight\" | \"double\"",
+      "default": "arc",
+      "description": "SVG underline geometry.",
+      "control": { "kind": "select", "options": ["arc", "straight", "double"] }
+    },
+    {
+      "name": "trigger",
+      "type": "\"hover\" | \"view\" | \"always\"",
+      "default": "view",
+      "description": "When the stroke draws in.",
+      "control": { "kind": "select", "options": ["view", "hover", "always"] }
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": 3,
+      "description": "Underline stroke thickness in px.",
+      "control": { "kind": "range", "min": 1.5, "max": 6, "step": 0.5 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

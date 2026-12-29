@@ -1,0 +1,64 @@
+/* Kinely tokens + base. Dark-first; light is warm paper, same lime. */
+:root {
+  --kinely-accent: #bef264;
+  --kinely-on-accent: #16200a;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --radius: 18px;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f0b;
+  --bg-2: #10160f;
+  --surface: #141b13;
+  --ink: #eef3e4;
+  --muted: #9dab97;
+  --line: rgba(190, 242, 100, 0.16);
+  --line-strong: rgba(238, 243, 228, 0.22);
+  --accent-ink: #bef264;
+  --chip: rgba(190, 242, 100, 0.09);
+  --code-bg: #0d120c;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f2f0e6;
+  --bg-2: #e9e6d8;
+  --surface: #fffdf4;
+  --ink: #1a2410;
+  --muted: #5c6a4e;
+  --line: rgba(77, 124, 15, 0.25);
+  --line-strong: rgba(26, 36, 16, 0.3);
+  --accent-ink: #3f6212;
+  --chip: rgba(101, 163, 13, 0.12);
+  --code-bg: #ece9db;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+code { font-family: var(--font-mono); font-size: 0.92em; }
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection { background: var(--kinely-accent); color: var(--kinely-on-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

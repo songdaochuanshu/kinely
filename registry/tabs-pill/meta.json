@@ -1,0 +1,49 @@
+{
+  "slug": "tabs-pill",
+  "name": "Tabs Pill",
+  "category": "buttons",
+  "tags": ["tabs", "pill", "indicator", "nav", "keyboard"],
+  "description": {
+    "en": "WAI-ARIA tablist with a sliding acid-lime capsule indicator measured via ResizeObserver. Full arrow-key support and instant reduced-motion snap.",
+    "zh": "带自适应滑移胶囊指示器的标签页导航，支持完整方向键操作与 ResizeObserver 尺寸同步，减弱动效时瞬时切换。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "tabs",
+      "type": "string",
+      "default": "Overview|Motion|Tokens|Code",
+      "description": "Pipe-separated (|) tab labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "default": 0,
+      "description": "Initially active tab index.",
+      "control": { "kind": "range", "min": 0, "max": 3, "step": 1 }
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "md",
+      "description": "Tab pill sizing preset.",
+      "control": { "kind": "select", "options": ["sm", "md"] }
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Stretch tabs evenly across the container.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

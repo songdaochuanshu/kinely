@@ -1,0 +1,49 @@
+{
+  "slug": "reveal-mask",
+  "name": "Reveal Mask",
+  "category": "scroll",
+  "tags": ["scroll", "reveal", "mask", "clip-path", "transition"],
+  "description": {
+    "en": "Editorial clip-path curtain reveal with a sweeping accent hairline on viewport entry. Zero layout shift and instant under reduced motion.",
+    "zh": "基于 clip-path 的遮罩揭示动效，伴随青柠色引导细线扫过展开；支持四向与重复触发，减弱动效时直接呈现。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\" | \"up\" | \"down\"",
+      "default": "left",
+      "description": "Direction the mask wipes open.",
+      "control": { "kind": "select", "options": ["left", "right", "up", "down"] }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 780,
+      "description": "Wipe duration in ms.",
+      "control": { "kind": "range", "min": 200, "max": 1800, "step": 60 }
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": 0,
+      "description": "Delay before reveal starts, ms.",
+      "control": { "kind": "range", "min": 0, "max": 600, "step": 50 }
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": false,
+      "description": "Re-mask and replay every time it enters view.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

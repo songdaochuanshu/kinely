@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+# Generated from registry/ by scripts/generate-registry.mjs — regenerate, don't hand-edit.
+# (Kept in the repo for now so static hosts serve them without a build step;
+#  remove these lines from .gitignore if you want them tracked.)
+.admin-token.local
+screenshots/
+TASK-antigravity-36.md

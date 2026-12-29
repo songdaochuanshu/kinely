@@ -1,0 +1,49 @@
+{
+  "slug": "bar-chart-grow",
+  "name": "Bar Chart Grow",
+  "category": "data",
+  "tags": ["chart", "bars", "data", "stagger", "stats"],
+  "description": {
+    "en": "Staggered vertical bar chart scaling smoothly into place on scroll with interactive hover and keyboard focus readouts.",
+    "zh": "入屏交错向上生长的柱状图动画，纯 scaleY 无抖动，支持悬停与键盘聚焦高亮读数。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "values",
+      "type": "string",
+      "default": "42,68,54,88,76,94",
+      "description": "Comma-separated bar heights.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "labels",
+      "type": "string",
+      "default": "JAN,FEB,MAR,APR,MAY,JUN",
+      "description": "Comma-separated X-axis labels.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 75,
+      "description": "Delay between bars in ms.",
+      "control": { "kind": "range", "min": 0, "max": 220, "step": 15 }
+    },
+    {
+      "name": "showValues",
+      "type": "boolean",
+      "default": true,
+      "description": "Show tabular values above bars.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

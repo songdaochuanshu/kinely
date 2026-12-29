@@ -1,0 +1,49 @@
+{
+  "slug": "ripple-button",
+  "name": "Ripple Button",
+  "category": "buttons",
+  "tags": ["button", "ripple", "click", "cta", "interactive"],
+  "description": {
+    "en": "Tactile CTA button launching a radial ripple from the exact click point or center on keyboard activation. Clean reduced-motion fallback.",
+    "zh": "从点击坐标扩散的径向涟漪按钮，键盘触发时由中心展开；自动回收节点，减弱动效时静默反馈。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Trigger ripple",
+      "description": "Button label text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"outline\" | \"ghost\"",
+      "default": "solid",
+      "description": "Visual surface style.",
+      "control": { "kind": "select", "options": ["solid", "outline", "ghost"] }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 620,
+      "description": "Ripple expansion duration in ms.",
+      "control": { "kind": "range", "min": 250, "max": 1200, "step": 30 }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable interaction.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora-field",
+  "type": "registry:ui",
+  "title": "Aurora Field",
+  "description": "A slow, breathing aurora hero background on canvas. Pauses offscreen, static under reduced motion.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/aurora-field.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef } from \"react\";\n\nexport interface AuroraFieldProps {\n  /** Animation speed multiplier. 0 = still. */\n  speed?: number;\n  /** Glow intensity, 0–1. */\n  intensity?: number;\n  /** Base hue (0–360) the palette drifts around. */\n  hue?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * AuroraField — a slow, breathing aurora rendered on canvas.\n * Pauses when offscreen or when the tab is hidden; renders one static\n * frame under prefers-reduced-motion. Fills its parent (position it\n * absolutely behind hero content).\n */\nexport function AuroraField({\n  speed = 1,\n  intensity = 0.8,\n  hue = 140,\n  className,\n  style,\n}: AuroraFieldProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    let raf = 0;\n    let running = false;\n    let visible = true;\n    let w = 0;\n    let h = 0;\n    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);\n\n    const resize = () => {\n      const rect = canvas.getBoundingClientRect();\n      w = Math.max(1, Math.floor(rect.width));\n      h = Math.max(1, Math.floor(rect.height));\n      canvas.width = Math.floor(w * dpr);\n      canvas.height = Math.floor(h * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      if (reduced || speed === 0) draw(4000);\n    };\n\n    // Three drifting radial blooms on slow Lissajous paths + a grain of\n    // vertical light streaks. Cheap: no per-pixel work.\n    const draw = (t: number) => {\n      ctx.clearRect(0, 0, w, h);\n      const tt = t * 0.00008 * Math.max(speed, 0.0001);\n      const blooms = [\n        { x: 0.28 + 0.16 * Math.sin(tt * 1.7), y: 0.32 + 0.12 * Math.cos(tt * 1.3), r: 0.62, dh: 0 },\n        { x: 0.72 + 0.14 * Math.cos(tt * 1.1 + 2), y: 0.24 + 0.16 * Math.sin(tt * 1.5 + 1), r: 0.55, dh: 55 },\n        { x: 0.52 + 0.2 * Math.sin(tt * 0.9 + 4), y: 0.78 + 0.1 * Math.cos(tt * 1.9), r: 0.7, dh: -45 },\n      ];\n      ctx.globalCompositeOperation = \"lighter\";\n      for (const b of blooms) {\n        const radius = Math.max(w, h) * b.r;\n        const g = ctx.createRadialGradient(b.x * w, b.y * h, 0, b.x * w, b.y * h, radius);\n        const a = 0.34 * intensity;\n        g.addColorStop(0, `hsla(${hue + b.dh}, 90%, 62%, ${a})`);\n        g.addColorStop(0.55, `hsla(${hue + b.dh}, 85%, 45%, ${a * 0.38})`);\n        g.addColorStop(1, \"hsla(0, 0%, 0%, 0)\");\n        ctx.fillStyle = g;\n        ctx.fillRect(0, 0, w, h);\n      }\n      ctx.globalCompositeOperation = \"source-over\";\n    };\n\n    const loop = (t: number) => {\n      draw(t);\n      if (running) raf = requestAnimationFrame(loop);\n    };\n    const start = () => {\n      if (running || reduced || speed === 0 || !visible || document.hidden) return;\n      running = true;\n      raf = requestAnimationFrame(loop);\n    };\n    const stop = () => {\n      running = false;\n      cancelAnimationFrame(raf);\n    };\n\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        visible = entry.isIntersecting;\n        if (visible) start();\n        else stop();\n      },\n      { threshold: 0.02 },\n    );\n    io.observe(canvas);\n    const ro = new ResizeObserver(resize);\n    ro.observe(canvas);\n    const onVis = () => (document.hidden ? stop() : start());\n    document.addEventListener(\"visibilitychange\", onVis);\n    resize();\n    start();\n\n    return () => {\n      stop();\n      io.disconnect();\n      ro.disconnect();\n      document.removeEventListener(\"visibilitychange\", onVis);\n    };\n  }, [speed, intensity, hue]);\n\n  return (\n    <canvas\n      ref={canvasRef}\n      className={className}\n      aria-hidden=\"true\"\n      style={{ display: \"block\", width: \"100%\", height: \"100%\", ...style }}\n    />\n  );\n}\n\nexport default AuroraField;\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "canvas",
+      "gradient",
+      "aurora",
+      "hero"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

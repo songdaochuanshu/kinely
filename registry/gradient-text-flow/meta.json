@@ -1,0 +1,49 @@
+{
+  "slug": "gradient-text-flow",
+  "name": "Gradient Text Flow",
+  "category": "text",
+  "tags": ["text", "gradient", "shimmer", "headline", "css"],
+  "description": {
+    "en": "Display headline with a seamless flowing color ribbon tuned for high contrast in both dark and light mode. Pauses offscreen.",
+    "zh": "为深浅色分别调校高对比度色带的渐变流光标题字，离屏暂停动画，减弱动效时静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Motion with quiet precision",
+      "description": "Display headline text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": 6,
+      "description": "Flow cycle duration in seconds; 0 is static.",
+      "control": { "kind": "range", "min": 0, "max": 16, "step": 0.5 }
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": 110,
+      "description": "Gradient flow angle in degrees.",
+      "control": { "kind": "range", "min": 0, "max": 360, "step": 10 }
+    },
+    {
+      "name": "palette",
+      "type": "\"lime\" | \"emerald\" | \"solar\"",
+      "default": "lime",
+      "description": "Curated color ramp.",
+      "control": { "kind": "select", "options": ["lime", "emerald", "solar"] }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

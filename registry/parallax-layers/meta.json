@@ -1,0 +1,49 @@
+{
+  "slug": "parallax-layers",
+  "name": "Parallax Layers",
+  "category": "scroll",
+  "tags": ["scroll", "parallax", "layers", "depth", "transition"],
+  "description": {
+    "en": "Three-plane depth parallax driven by scroll position and subtle desktop pointer assist. Detaches listeners offscreen, still under reduced motion.",
+    "zh": "三层景深视差容器，随滚动与指针位置产生分层位移；离屏自动解绑监听，减弱动效时静止居中。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "depth",
+      "type": "number",
+      "default": 36,
+      "description": "Max parallax travel distance in px.",
+      "control": { "kind": "range", "min": 0, "max": 72, "step": 4 }
+    },
+    {
+      "name": "direction",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "vertical",
+      "description": "Primary scroll parallax axis.",
+      "control": { "kind": "select", "options": ["vertical", "horizontal"] }
+    },
+    {
+      "name": "pointerAssist",
+      "type": "boolean",
+      "default": true,
+      "description": "Add subtle desktop pointer parallax.",
+      "control": { "kind": "toggle" }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 220,
+      "description": "Stage height in px.",
+      "control": { "kind": "range", "min": 160, "max": 340, "step": 10 }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

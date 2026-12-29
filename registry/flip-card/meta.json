@@ -1,0 +1,49 @@
+{
+  "slug": "flip-card",
+  "name": "Flip Card",
+  "category": "cards",
+  "tags": ["card", "flip", "3d", "interactive", "hover"],
+  "description": {
+    "en": "Two-sided 3D flip card supporting hover, click, and keyboard toggle. Degrades to a clean flat swap under reduced motion.",
+    "zh": "双面 3D 翻转卡片，支持悬停、点击与键盘切换；减弱动效时降级为平面切换。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "frontTitle",
+      "type": "string",
+      "default": "Hand-Tuned Motion",
+      "description": "Front face heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "backTitle",
+      "type": "string",
+      "default": "Zero Dependencies",
+      "description": "Back face heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "axis",
+      "type": "\"y\" | \"x\"",
+      "default": "y",
+      "description": "3D rotation axis (horizontal Y or vertical X).",
+      "control": { "kind": "select", "options": ["y", "x"] }
+    },
+    {
+      "name": "flipOnHover",
+      "type": "boolean",
+      "default": true,
+      "description": "Flip on desktop hover in addition to click/keyboard.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

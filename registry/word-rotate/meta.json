@@ -1,0 +1,49 @@
+{
+  "slug": "word-rotate",
+  "name": "Word Rotate",
+  "category": "text",
+  "tags": ["text", "rotate", "headline", "kinetic", "transition"],
+  "description": {
+    "en": "Rotates highlighted words inside a headline with slide, flip, or fade motion and zero layout shift. Pauses offscreen.",
+    "zh": "标题内关键词平滑轮换，支持滑动、翻转与淡入三种过渡，预留最大词宽无布局抖动；离屏暂停。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "prefix",
+      "type": "string",
+      "default": "Built to feel",
+      "description": "Static leading phrase.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "words",
+      "type": "string",
+      "default": "tactile|weightless|crisp|yours",
+      "description": "Pipe-separated (|) words to rotate.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 2200,
+      "description": "Duration each word stays visible, ms.",
+      "control": { "kind": "range", "min": 800, "max": 5000, "step": 100 }
+    },
+    {
+      "name": "mode",
+      "type": "\"slide\" | \"flip\" | \"fade\"",
+      "default": "slide",
+      "description": "Word transition style.",
+      "control": { "kind": "select", "options": ["slide", "flip", "fade"] }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

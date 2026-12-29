@@ -1,0 +1,49 @@
+{
+  "slug": "scramble-text",
+  "name": "Scramble Text",
+  "category": "text",
+  "tags": ["text", "scramble", "cipher", "mono", "hover"],
+  "description": {
+    "en": "Characters decode left-to-right out of crisp mono glyphs on scroll into view or hover/focus. Static under reduced motion.",
+    "zh": "字符从等宽扰动符号中逐位解码显现，支持入屏与悬停/聚焦触发；减弱动效时直接显示。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "KINELY // MOTION SYSTEM",
+      "description": "Target decoded string.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 900,
+      "description": "Decode duration in ms.",
+      "control": { "kind": "range", "min": 200, "max": 2500, "step": 50 }
+    },
+    {
+      "name": "trigger",
+      "type": "\"view\" | \"hover\" | \"both\"",
+      "default": "both",
+      "description": "When the cipher decode triggers.",
+      "control": { "kind": "select", "options": ["view", "hover", "both"] }
+    },
+    {
+      "name": "charset",
+      "type": "\"mono\" | \"binary\" | \"alpha\"",
+      "default": "mono",
+      "description": "Glyph pool used while decoding.",
+      "control": { "kind": "select", "options": ["mono", "binary", "alpha"] }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

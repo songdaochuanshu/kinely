@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-reveal-text",
+  "type": "registry:ui",
+  "title": "Blur Reveal Text",
+  "description": "Headline words resolve out of blur and rise into place, once, on scroll into view.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/blur-reveal-text.tsx",
+      "type": "registry:ui",
+      "content": "import { useEffect, useRef, useState } from \"react\";\n\nexport interface BlurRevealTextProps {\n  text: string;\n  /** Delay before the first word starts, ms. */\n  delay?: number;\n  /** Extra delay per word, ms. */\n  stagger?: number;\n  /** Starting blur radius, px. */\n  blur?: number;\n  className?: string;\n  style?: React.CSSProperties;\n}\n\n/**\n * BlurRevealText — words resolve out of blur and rise into place,\n * once, when scrolled into view. Screen readers get the plain text;\n * reduced-motion users get it instantly with no transform.\n */\nexport function BlurRevealText({\n  text,\n  delay = 0,\n  stagger = 70,\n  blur = 12,\n  className,\n  style,\n}: BlurRevealTextProps) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const [shown, setShown] = useState(false);\n  const [reduced, setReduced] = useState(false);\n\n  useEffect(() => {\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    setReduced(mq.matches);\n    if (mq.matches) {\n      setShown(true);\n      return;\n    }\n    const el = ref.current;\n    if (!el) return;\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (entry.isIntersecting) {\n          setShown(true);\n          io.disconnect();\n        }\n      },\n      { threshold: 0.35 },\n    );\n    io.observe(el);\n    return () => io.disconnect();\n  }, []);\n\n  const words = text.split(/\\s+/).filter(Boolean);\n  return (\n    <span ref={ref} className={className} style={style} aria-label={text}>\n      {words.map((word, i) => (\n        <span\n          key={`${word}-${i}`}\n          aria-hidden=\"true\"\n          style={{\n            display: \"inline-block\",\n            whiteSpace: \"pre\",\n            opacity: shown ? 1 : 0,\n            filter: shown || reduced ? \"blur(0px)\" : `blur(${blur}px)`,\n            transform: shown || reduced ? \"translateY(0)\" : \"translateY(0.35em)\",\n            transition: reduced\n              ? \"none\"\n              : `opacity 700ms ease ${delay + i * stagger}ms, filter 700ms ease ${delay + i * stagger}ms, transform 700ms cubic-bezier(0.22,1,0.36,1) ${delay + i * stagger}ms`,\n            willChange: shown ? \"auto\" : \"opacity, filter, transform\",\n          }}\n        >\n          {word}\n          {i < words.length - 1 ? \" \" : \"\"}\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport default BlurRevealText;\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "reveal",
+      "blur",
+      "headline",
+      "stagger"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

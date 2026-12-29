@@ -1,0 +1,86 @@
+# Kinely
+
+> Hand-tuned animated React components for humans and AI coding tools.
+> Every component: copy the TSX source, copy an AI prompt, or install via the shadcn CLI.
+> License: MIT + Commons Clause (free commercial use; do not resell the components themselves).
+
+## Components
+
+- [Aurora Field](/r/aurora-field.json) — A slow, breathing aurora hero background on canvas. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, gradient, aurora, hero.
+  Props: speed: number = 1; intensity: number = 0.8; hue: number = 140
+- [Bar Chart Grow](/r/bar-chart-grow.json) — Staggered vertical bar chart scaling smoothly into place on scroll with interactive hover and keyboard focus readouts. Category: data. Tags: chart, bars, data, stagger, stats.
+  Props: values: string = "42,68,54,88,76,94"; labels: string = "JAN,FEB,MAR,APR,MAY,JUN"; stagger: number = 75; showValues: boolean = true
+- [Beam Lines](/r/beam-lines.json) — Tilted architectural grid tracks lit by gliding energy beams. Pauses offscreen, static frame under reduced motion. Category: hero. Tags: background, canvas, beams, grid, hero.
+  Props: beams: number = 7; speed: number = 1; angle: number = -18; hue: number = 86
+- [Blur Reveal Text](/r/blur-reveal-text.json) — Headline words resolve out of blur and rise into place, once, on scroll into view. Category: text. Tags: text, reveal, blur, headline, stagger.
+  Props: text: string = "Motion you can feel, code you own"; stagger: number = 70; blur: number = 12
+- [Border Beam Card](/r/border-beam-card.json) — A crisp light beam orbiting the card's exact rounded perimeter via SVG stroke offset. Pauses offscreen, static under reduced motion. Category: cards. Tags: card, border, beam, svg, glow.
+  Props: title: string = "Perimeter Beam"; description: string = "A luminous light segment tracing the exact rounded perimeter track. Pauses automatically offscreen."; duration: number = 5; beamSize: number = 24
+- [Count Up](/r/count-up.json) — A weighted count-up for stats, eased out and tabular so digits never jitter. Category: data. Tags: number, ticker, stats, counter, data.
+  Props: value: number = 12840; duration: number = 1600; suffix: string = "+"
+- [Dock Nav](/r/dock-nav.json) — Magnifying icon dock with cosine proximity scaling, mono tooltips, and full arrow-key support. Still on touch and under reduced motion. Category: buttons. Tags: nav, dock, toolbar, magnify, interactive.
+  Props: magnification: number = 1.45; distance: number = 110; showLabels: boolean = true
+- [Donut Chart](/r/donut-chart.json) — Animated segmented SVG donut chart with staggered arc sweeps and interactive keyboard-accessible legend highlighting. Category: data. Tags: chart, donut, pie, svg, data.
+  Props: values: string = "44,28,18,10"; labels: string = "Core,Motion,Tokens,Utils"; thickness: number = 22; gap: number = 2.5
+- [Dot Grid Wave](/r/dot-grid-wave.json) — A harmonic dot lattice rippling across canvas with subtle pointer disturbance. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, dots, wave, hero.
+  Props: spacing: number = 26; amplitude: number = 14; speed: number = 1; hue: number = 92
+- [Expand Gallery](/r/expand-gallery.json) — Horizontal accordion gallery with procedural SVG art panels. Expands smoothly on hover, click, or arrow keys. Category: cards. Tags: gallery, accordion, cards, interactive, keyboard.
+  Props: defaultActive: number = 0; expandRatio: number = 3.2; height: number = 220; hoverExpand: boolean = true
+- [Flip Card](/r/flip-card.json) — Two-sided 3D flip card supporting hover, click, and keyboard toggle. Degrades to a clean flat swap under reduced motion. Category: cards. Tags: card, flip, 3d, interactive, hover.
+  Props: frontTitle: string = "Hand-Tuned Motion"; backTitle: string = "Zero Dependencies"; axis: "y" | "x" = "y"; flipOnHover: boolean = true
+- [Glow Button](/r/glow-button.json) — Pill button framed by an orbiting luminous border aura and pointer-tracking sheen. Pauses offscreen, static glow under reduced motion. Category: buttons. Tags: button, glow, aura, cta, hover.
+  Props: label: string = "Launch Kinely"; intensity: number = 0.85; speed: number = 4; size: "sm" | "md" | "lg" = "md"
+- [Gradient Text Flow](/r/gradient-text-flow.json) — Display headline with a seamless flowing color ribbon tuned for high contrast in both dark and light mode. Pauses offscreen. Category: text. Tags: text, gradient, shimmer, headline, css.
+  Props: text: string = "Motion with quiet precision"; speed: number = 6; angle: number = 110; palette: "lime" | "emerald" | "solar" = "lime"
+- [Magnetic Button](/r/magnetic-button.json) — A call-to-action that leans toward a nearby cursor and springs back. Transform-only, no layout shift. Category: buttons. Tags: button, magnetic, hover, cta, nav.
+  Props: label: string = "Get the components"; strength: number = 0.35; radius: number = 90
+- [Marquee Row](/r/marquee-row.json) — Seamless infinite marquee strip with edge masks and hover/focus pause. Pauses offscreen and degrades to a scrollable strip under reduced motion. Category: scroll. Tags: marquee, ticker, scroll, strip, loop.
+  Props: items: string = "390px checked|Dark + light|Reduced motion|Offscreen pause|Zero deps|MIT + Commons"; speed: number = 24; direction: "left" | "right" = "left"; pauseOnHover: boolean = true
+- [Menu Morph](/r/menu-morph.json) — Hamburger menu button whose SVG bars morph cleanly into a cross, arrow, or minus bar. Accessible aria-expanded state and reduced-motion snap. Category: buttons. Tags: menu, hamburger, morph, icon, nav.
+  Props: variant: "cross" | "arrow" | "minus" = "cross"; size: number = 48; strokeWidth: number = 2.2; showLabel: boolean = true
+- [Noise Gradient](/r/noise-gradient.json) — Organic drifting color mesh topped with tactile film grain. Cheap tiled noise, pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, gradient, grain, hero.
+  Props: speed: number = 1; grain: number = 0.16; hue: number = 112; contrast: number = 0.85
+- [Odometer](/r/odometer.json) — Mechanical vertical-reel digit drums that roll independently into place with zero width jitter. Instant digits under reduced motion. Category: data. Tags: odometer, number, counter, digits, data.
+  Props: value: number = 4829; duration: number = 900; prefix: string = "$"; suffix: string = ""
+- [Orbit Rings](/r/orbit-rings.json) — Concentric dashed orbital rings with sweeping luminous arcs and satellite nodes. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, orbit, rings, hero.
+  Props: rings: number = 5; speed: number = 1; tilt: number = 0.42; hue: number = 88
+- [Parallax Layers](/r/parallax-layers.json) — Three-plane depth parallax driven by scroll position and subtle desktop pointer assist. Detaches listeners offscreen, still under reduced motion. Category: scroll. Tags: scroll, parallax, layers, depth, transition.
+  Props: depth: number = 36; direction: "vertical" | "horizontal" = "vertical"; pointerAssist: boolean = true; height: number = 220
+- [Progress Ring](/r/progress-ring.json) — Precision SVG radial progress gauge with outer tick marks, eased sweep on view, and tabular percentage readout. Category: data. Tags: progress, ring, gauge, svg, data.
+  Props: value: number = 78; size: number = 156; strokeWidth: number = 11; label: string = "CHECKED"
+- [Reveal Mask](/r/reveal-mask.json) — Editorial clip-path curtain reveal with a sweeping accent hairline on viewport entry. Zero layout shift and instant under reduced motion. Category: scroll. Tags: scroll, reveal, mask, clip-path, transition.
+  Props: direction: "left" | "right" | "up" | "down" = "left"; duration: number = 780; delay: number = 0; repeat: boolean = false
+- [Ripple Button](/r/ripple-button.json) — Tactile CTA button launching a radial ripple from the exact click point or center on keyboard activation. Clean reduced-motion fallback. Category: buttons. Tags: button, ripple, click, cta, interactive.
+  Props: label: string = "Trigger ripple"; variant: "solid" | "outline" | "ghost" = "solid"; duration: number = 620; disabled: boolean = false
+- [Scramble Text](/r/scramble-text.json) — Characters decode left-to-right out of crisp mono glyphs on scroll into view or hover/focus. Static under reduced motion. Category: text. Tags: text, scramble, cipher, mono, hover.
+  Props: text: string = "KINELY // MOTION SYSTEM"; duration: number = 900; trigger: "view" | "hover" | "both" = "both"; charset: "mono" | "binary" | "alpha" = "mono"
+- [Scroll Progress Bar](/r/scroll-progress-bar.json) — GPU-composited reading progress bar tracking window or container scroll via passive listeners and rAF, with optional mono percentage readout. Category: scroll. Tags: scroll, progress, bar, reading, sticky.
+  Props: height: number = 4; position: "sticky" | "fixed" = "sticky"; showPercent: boolean = true; glow: boolean = true
+- [Scroll Reveal](/r/scroll-reveal.json) — Wraps any block and eases it up into place as it enters the viewport. Category: scroll. Tags: scroll, reveal, wrapper, transition, fade.
+  Props: offset: number = 28; delay: number = 0; repeat: boolean = false
+- [Sparkline Draw](/r/sparkline-draw.json) — SVG telemetry sparkline that draws itself on viewport entry with smooth curves, area wash, and pointer/arrow-key scrubbing. Category: data. Tags: sparkline, chart, svg, line, data.
+  Props: points: string = "18,26,22,38,34,52,48,64,59,78,72,91"; duration: number = 1100; smooth: boolean = true; showArea: boolean = true
+- [Spotlight Card](/r/spotlight-card.json) — A light follows the pointer across the card while it tilts toward the cursor. Focus lights it too. Category: cards. Tags: card, spotlight, tilt, hover, gallery.
+  Props: title: string = "Tuned, not generated"; tilt: number = 6; radius: number = 320
+- [Stacked Cards](/r/stacked-cards.json) — Layered card deck that cycles smoothly on click, arrow keys, or optional auto-play. Pauses offscreen and on hover/focus. Category: cards. Tags: cards, deck, stack, carousel, interactive.
+  Props: offset: number = 12; scaleStep: number = 0.05; autoPlay: boolean = false; interval: number = 3200
+- [Starfield Drift](/r/starfield-drift.json) — Multi-depth stardust canvas with drift, radial warp, or gentle upward rise. Pauses offscreen, serene static sky under reduced motion. Category: hero. Tags: background, canvas, stars, particles, hero.
+  Props: count: number = 90; speed: number = 1; direction: "drift" | "warp" | "rise" = "drift"; hue: number = 90
+- [Sticky Stack](/r/sticky-stack.json) — Scroll-driven sticky section stack pinning cards in a stepped cascade with subtle depth compression. Keyboard scrollable and offscreen-aware. Category: scroll. Tags: scroll, sticky, stack, cards, sections.
+  Props: stepOffset: number = 14; scaleStep: number = 0.04; viewportHeight: number = 220
+- [Tabs Pill](/r/tabs-pill.json) — WAI-ARIA tablist with a sliding acid-lime capsule indicator measured via ResizeObserver. Full arrow-key support and instant reduced-motion snap. Category: buttons. Tags: tabs, pill, indicator, nav, keyboard.
+  Props: tabs: string = "Overview|Motion|Tokens|Code"; defaultIndex: number = 0; size: "sm" | "md" = "md"; fullWidth: boolean = false
+- [Tilt Card 3D](/r/tilt-card-3d.json) — Layered 3D perspective card with spring-damped tilt and specular sheen. Idle rAF stops when settled; flat under reduced motion. Category: cards. Tags: card, 3d, tilt, parallax, glare.
+  Props: title: string = "Spatial Depth"; subtitle: string = "Layered 3D perspective with spring settle and directional specular sheen."; maxTilt: number = 14; glare: boolean = true
+- [Typewriter](/r/typewriter.json) — Tactile phrase typewriter with blinking lime caret and zero layout shift. Pauses offscreen, static under reduced motion. Category: text. Tags: text, typewriter, cursor, mono, headline.
+  Props: text: string = "Hand-tuned motion|Zero runtime bloat|Code you actually own"; speed: number = 65; pause: number = 1800; loop: boolean = true
+- [Underline Draw](/r/underline-draw.json) — Editorial text emphasis with an animated SVG stroke underline (arc, straight, or double) drawn on view or hover/focus. Category: text. Tags: text, underline, svg, link, stroke.
+  Props: text: string = "Read the motion spec"; variant: "arc" | "straight" | "double" = "arc"; trigger: "hover" | "view" | "always" = "view"; thickness: number = 3
+- [Word Rotate](/r/word-rotate.json) — Rotates highlighted words inside a headline with slide, flip, or fade motion and zero layout shift. Pauses offscreen. Category: text. Tags: text, rotate, headline, kinetic, transition.
+  Props: prefix: string = "Built to feel"; words: string = "tactile|weightless|crisp|yours"; interval: number = 2200; mode: "slide" | "flip" | "fade" = "slide"
+
+## Notes for AI agents
+
+- Component source is self-contained React + TypeScript; no Kinely runtime package is required.
+- Respect prefers-reduced-motion; every component ships a reduced-motion fallback.
+- Install one with: npx shadcn@latest add <site-base-url>/r/<slug>.json

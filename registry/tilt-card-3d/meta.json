@@ -1,0 +1,49 @@
+{
+  "slug": "tilt-card-3d",
+  "name": "Tilt Card 3D",
+  "category": "cards",
+  "tags": ["card", "3d", "tilt", "parallax", "glare"],
+  "description": {
+    "en": "Layered 3D perspective card with spring-damped tilt and specular sheen. Idle rAF stops when settled; flat under reduced motion.",
+    "zh": "多层景深 3D 倾斜卡片，带阻尼回弹与镜面高光；静止后自动停帧，减弱动效时保持平整。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Spatial Depth",
+      "description": "Card heading.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "Layered 3D perspective with spring settle and directional specular sheen.",
+      "description": "Supporting description text.",
+      "control": { "kind": "text" }
+    },
+    {
+      "name": "maxTilt",
+      "type": "number",
+      "default": 14,
+      "description": "Maximum tilt angle in degrees; 0 disables tilt.",
+      "control": { "kind": "range", "min": 0, "max": 28, "step": 1 }
+    },
+    {
+      "name": "glare",
+      "type": "boolean",
+      "default": true,
+      "description": "Show directional specular glare.",
+      "control": { "kind": "toggle" }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
