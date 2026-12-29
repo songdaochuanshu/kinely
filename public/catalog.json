@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T21:42:43.211Z",
+  "generatedAt": "2026-12-29T22:11:57.952Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 144,
+  "count": 156,
   "components": [
     {
       "slug": "accordion-card",
@@ -2083,6 +2083,53 @@
       "sourceBytes": 2490
     },
     {
+      "slug": "drag-scroll-strip",
+      "name": "Drag Scroll Strip",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "drag",
+        "strip"
+      ],
+      "description": {
+        "en": "A horizontal strip supports mouse dragging, native touch scrolling, and keyboard controls.",
+        "zh": "横向条带支持鼠标拖动、原生触摸滚动和键盘操作。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Routes along the coast",
+          "description": "Heading and accessible scroll region name prefix.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "itemWidth",
+          "type": "number",
+          "default": 134,
+          "description": "Preferred item width in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 88,
+            "max": 260,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5278
+    },
+    {
       "slug": "edge-fade-carousel",
       "name": "Edge Fade Carousel",
       "category": "scroll",
@@ -4109,6 +4156,50 @@
       "sourceBytes": 6326
     },
     {
+      "slug": "kanban-card",
+      "name": "Kanban Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "kanban",
+        "tasks"
+      ],
+      "description": {
+        "en": "A compact board summary with responsive lanes, task tags, and optional links.",
+        "zh": "紧凑的看板摘要，提供响应式泳道、任务标签和可选链接。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Studio board",
+          "description": "Board heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "showCounts",
+          "type": "boolean",
+          "default": true,
+          "description": "Show the task count in each lane.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2606
+    },
+    {
       "slug": "light-rays",
       "name": "Light Rays",
       "category": "hero",
@@ -4224,6 +4315,50 @@
         "keyboard": true
       },
       "sourceBytes": 9453
+    },
+    {
+      "slug": "lollipop-chart",
+      "name": "Lollipop Chart",
+      "category": "data",
+      "tags": [
+        "chart",
+        "lollipop",
+        "signed"
+      ],
+      "description": {
+        "en": "Plots signed values as horizontal stems from zero and shows every value alongside.",
+        "zh": "以零为基准，用水平棒棒糖图展示正负数值，并逐行显示数值。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Change by group",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "sortByValue",
+          "type": "boolean",
+          "default": false,
+          "description": "Sort values from highest to lowest.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3679
     },
     {
       "category": "buttons",
@@ -4504,6 +4639,56 @@
         "keyboard": true
       },
       "sourceBytes": 7340
+    },
+    {
+      "slug": "meteor-shower",
+      "name": "Meteor Shower",
+      "category": "hero",
+      "tags": [
+        "background",
+        "meteor",
+        "svg"
+      ],
+      "description": {
+        "en": "Diagonal light trails cross a dark or light hero backdrop at staggered speeds.",
+        "zh": "斜向光轨以不同速度穿过背景，适配深浅色主题。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": 18,
+          "description": "Number of trails.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 34,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 218,
+          "description": "Base trail hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2688
     },
     {
       "slug": "metric-spark-card",
@@ -5902,6 +6087,53 @@
       "sourceBytes": 3466
     },
     {
+      "slug": "reveal-lines-text",
+      "name": "Reveal Lines Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "reveal",
+        "mask"
+      ],
+      "description": {
+        "en": "Separate lines are revealed through a staggered wipe while retaining their layout.",
+        "zh": "多行文字依次经由遮罩揭开，始终保持原有占位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "A change of scene | in two lines",
+          "description": "Wording split at pipes or line breaks.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": 120,
+          "description": "Delay between lines, in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 350,
+            "step": 5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2059
+    },
+    {
       "slug": "reveal-mask",
       "name": "Reveal Mask",
       "category": "scroll",
@@ -6511,6 +6743,53 @@
       "sourceBytes": 3828
     },
     {
+      "slug": "scrollspy-nav",
+      "name": "Scrollspy Nav",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "navigation",
+        "progress"
+      ],
+      "description": {
+        "en": "Section buttons follow a scroll pane and stay in sync with reading progress.",
+        "zh": "章节按钮跟踪窗格中的当前段落，并同步显示阅读进度。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Trail handover",
+          "description": "Heading and accessible region name prefix.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 146,
+          "description": "Scroll pane height in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 98,
+            "max": 260,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4699
+    },
+    {
       "slug": "section-divider",
       "name": "Section Divider",
       "category": "scroll",
@@ -6651,6 +6930,65 @@
         "keyboard": true
       },
       "sourceBytes": 6095
+    },
+    {
+      "slug": "shimmer-sweep-text",
+      "name": "Shimmer Sweep Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "shimmer",
+        "gradient"
+      ],
+      "description": {
+        "en": "A narrow highlight sweeps through the text while its base remains readable.",
+        "zh": "狭窄的亮带扫过字形，正文始终保持可读。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Light across the type",
+          "description": "Visible text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 176,
+          "description": "Highlight hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 4.6,
+          "description": "Seconds per sweep.",
+          "control": {
+            "kind": "range",
+            "min": 2.5,
+            "max": 16,
+            "step": 0.1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2233
     },
     {
       "slug": "shine-button",
@@ -6954,6 +7292,50 @@
       "sourceBytes": 2606
     },
     {
+      "slug": "split-action-button",
+      "name": "Split Action Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "actions",
+        "disclosure"
+      ],
+      "description": {
+        "en": "Pairs a primary action with a separate keyboard-accessible disclosure of alternatives.",
+        "zh": "将主操作与可用键盘独立展开的备选操作组合在一起。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Save draft",
+          "description": "Primary action label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "alternativesLabel",
+          "type": "string",
+          "default": "Other save options",
+          "description": "Accessible alternatives trigger label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3069
+    },
+    {
       "slug": "split-flip-text",
       "name": "Split Flip Text",
       "category": "text",
@@ -7159,6 +7541,53 @@
         "keyboard": true
       },
       "sourceBytes": 8469
+    },
+    {
+      "slug": "stacked-area-chart",
+      "name": "Stacked Area Chart",
+      "category": "data",
+      "tags": [
+        "chart",
+        "area",
+        "composition"
+      ],
+      "description": {
+        "en": "Stacks nonnegative series over time, with values available as a chart description.",
+        "zh": "将非负时间序列堆叠成面积图，并提供可访问的数值说明。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Weekly activity mix",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 174,
+          "description": "Starting series hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3443
     },
     {
       "slug": "stacked-cards",
@@ -8055,6 +8484,62 @@
       "sourceBytes": 1867
     },
     {
+      "slug": "toast-trigger-button",
+      "name": "Toast Trigger Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "toast",
+        "status"
+      ],
+      "description": {
+        "en": "A trigger shows a dismissible status message in a reserved inline slot.",
+        "zh": "触发后在预留位置展示可关闭的状态通知。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Show notification",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": "Draft saved",
+          "description": "Visible and announced toast message.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 0,
+          "description": "Dismiss delay in milliseconds. Zero waits for dismissal.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 12000,
+            "step": 500
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3560
+    },
+    {
       "slug": "toggle-switch",
       "name": "Toggle Switch",
       "category": "buttons",
@@ -8497,6 +8982,56 @@
       "sourceBytes": 5103
     },
     {
+      "slug": "vortex-spiral",
+      "name": "Vortex Spiral",
+      "category": "hero",
+      "tags": [
+        "background",
+        "spiral",
+        "svg"
+      ],
+      "description": {
+        "en": "Long colored arms form a slowly turning spiral around the center.",
+        "zh": "多条彩色长臂围绕中心组成缓慢转动的螺旋。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "arms",
+          "type": "number",
+          "default": 8,
+          "description": "Number of spiral arms.",
+          "control": {
+            "kind": "range",
+            "min": 3,
+            "max": 16,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 266,
+          "description": "Base spiral hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2544
+    },
+    {
       "slug": "waterfall-chart",
       "name": "Waterfall Chart",
       "category": "data",
@@ -8688,6 +9223,92 @@
         "keyboard": true
       },
       "sourceBytes": 3931
+    },
+    {
+      "slug": "weather-card",
+      "name": "Weather Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "weather",
+        "temperature"
+      ],
+      "description": {
+        "en": "Displays a supplied weather snapshot with temperature units and a condition icon.",
+        "zh": "展示传入的天气快照，带温度单位和天气状态图标。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "location",
+          "type": "string",
+          "default": "North harbor",
+          "description": "Location heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "default": "cloudy",
+          "description": "Weather condition to display.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "sunny",
+              "cloudy",
+              "rain"
+            ]
+          }
+        },
+        {
+          "name": "temperature",
+          "type": "number",
+          "default": 18,
+          "description": "Input temperature in Celsius.",
+          "control": {
+            "kind": "range",
+            "min": -45,
+            "max": 50,
+            "step": 1
+          }
+        },
+        {
+          "name": "humidity",
+          "type": "number",
+          "default": 66,
+          "description": "Relative humidity percentage.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "C",
+          "description": "Displayed temperature unit.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "C",
+              "F"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2832
     },
     {
       "slug": "word-rotate",

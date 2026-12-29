@@ -1,0 +1,43 @@
+{
+  "slug": "lollipop-chart",
+  "name": "Lollipop Chart",
+  "category": "data",
+  "tags": [
+    "chart",
+    "lollipop",
+    "signed"
+  ],
+  "description": {
+    "en": "Plots signed values as horizontal stems from zero and shows every value alongside.",
+    "zh": "以零为基准，用水平棒棒糖图展示正负数值，并逐行显示数值。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Change by group",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "sortByValue",
+      "type": "boolean",
+      "default": false,
+      "description": "Sort values from highest to lowest.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-sweep-text",
+  "type": "registry:ui",
+  "title": "Shimmer Sweep Text",
+  "description": "A narrow highlight sweeps through the text while its base remains readable.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/shimmer-sweep-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface ShimmerSweepTextProps {\n  text?: string;\n  hue?: number;\n  duration?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ShimmerSweepText({\n  text = \"Light across the type\", hue = 176, duration = 4.6, className, style,\n}: ShimmerSweepTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const tint = Number.isFinite(hue) ? hue : 176;\n  const period = Number.isFinite(duration) ? Math.max(2.5, Math.min(18, duration)) : 4.6;\n\n  return (\n    <span ref={root} className={className} data-kinely-shimmer={visible ? \"active\" : \"paused\"} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n      \"--kinely-shimmer-color\": `color-mix(in srgb, CanvasText 59%, hsl(${tint} 67% 52%))`,\n      \"--kinely-shimmer-period\": `${period}s`,\n    } as CSSProperties}>\n      <style>{`\n        @supports (background-clip: text) {\n          .kinely-shimmer-label {\n            color: transparent;\n            background: linear-gradient(105deg, CanvasText 38%, var(--kinely-shimmer-color) 50%, CanvasText 62%) 125% 0 / 250% 100%;\n            background-clip: text;\n            animation: kinely-shimmer-sweep var(--kinely-shimmer-period) ease-in-out infinite;\n          }\n        }\n        [data-kinely-shimmer=\"paused\"] .kinely-shimmer-label { animation-play-state: paused; }\n        @keyframes kinely-shimmer-sweep { 65%, 100% { background-position-x: -25%; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-shimmer-label { animation: none; background-position-x: 50%; } }\n        @media (forced-colors: active) { .kinely-shimmer-label { color: CanvasText; background: none; animation: none; } }\n      `}</style>\n      <span className=\"kinely-shimmer-label\">{text}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "shimmer",
+      "gradient"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

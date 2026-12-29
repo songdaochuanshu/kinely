@@ -1,0 +1,46 @@
+{
+  "slug": "drag-scroll-strip",
+  "name": "Drag Scroll Strip",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "drag",
+    "strip"
+  ],
+  "description": {
+    "en": "A horizontal strip supports mouse dragging, native touch scrolling, and keyboard controls.",
+    "zh": "横向条带支持鼠标拖动、原生触摸滚动和键盘操作。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Routes along the coast",
+      "description": "Heading and accessible scroll region name prefix.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "itemWidth",
+      "type": "number",
+      "default": 134,
+      "description": "Preferred item width in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 88,
+        "max": 260,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "vortex-spiral",
+  "name": "Vortex Spiral",
+  "category": "hero",
+  "tags": [
+    "background",
+    "spiral",
+    "svg"
+  ],
+  "description": {
+    "en": "Long colored arms form a slowly turning spiral around the center.",
+    "zh": "多条彩色长臂围绕中心组成缓慢转动的螺旋。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "arms",
+      "type": "number",
+      "default": 8,
+      "description": "Number of spiral arms.",
+      "control": {
+        "kind": "range",
+        "min": 3,
+        "max": 16,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 266,
+      "description": "Base spiral hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

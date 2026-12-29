@@ -1,0 +1,55 @@
+{
+  "slug": "toast-trigger-button",
+  "name": "Toast Trigger Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "toast",
+    "status"
+  ],
+  "description": {
+    "en": "A trigger shows a dismissible status message in a reserved inline slot.",
+    "zh": "触发后在预留位置展示可关闭的状态通知。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Show notification",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "default": "Draft saved",
+      "description": "Visible and announced toast message.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 0,
+      "description": "Dismiss delay in milliseconds. Zero waits for dismissal.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 12000,
+        "step": 500
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

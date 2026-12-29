@@ -1,0 +1,85 @@
+{
+  "slug": "weather-card",
+  "name": "Weather Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "weather",
+    "temperature"
+  ],
+  "description": {
+    "en": "Displays a supplied weather snapshot with temperature units and a condition icon.",
+    "zh": "展示传入的天气快照，带温度单位和天气状态图标。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "location",
+      "type": "string",
+      "default": "North harbor",
+      "description": "Location heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "condition",
+      "type": "string",
+      "default": "cloudy",
+      "description": "Weather condition to display.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "sunny",
+          "cloudy",
+          "rain"
+        ]
+      }
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "default": 18,
+      "description": "Input temperature in Celsius.",
+      "control": {
+        "kind": "range",
+        "min": -45,
+        "max": 50,
+        "step": 1
+      }
+    },
+    {
+      "name": "humidity",
+      "type": "number",
+      "default": 66,
+      "description": "Relative humidity percentage.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "C",
+      "description": "Displayed temperature unit.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "C",
+          "F"
+        ]
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal-lines-text",
+  "type": "registry:ui",
+  "title": "Reveal Lines Text",
+  "description": "Separate lines are revealed through a staggered wipe while retaining their layout.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/reveal-lines-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface RevealLinesTextProps {\n  text?: string;\n  delay?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function RevealLinesText({\n  text = \"A change of scene | in two lines\", delay = 120, className, style,\n}: RevealLinesTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [motion, setMotion] = useState<\"still\" | \"paused\" | \"active\">(\"still\");\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    setMotion(\"paused\");\n    const observer = new IntersectionObserver(([entry]) => setMotion(entry.isIntersecting ? \"active\" : \"paused\"));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const interval = Number.isFinite(delay) ? Math.max(0, Math.min(350, delay)) : 120;\n  const lines = text.split(/[|\\r\\n]+/u).map(value => value.trim()).filter(Boolean);\n\n  return (\n    <span ref={root} className={className} data-kinely-reveal-lines={motion} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        [data-kinely-reveal-lines] .kinely-reveal-line { animation: kinely-reveal-line-wipe 610ms cubic-bezier(.2,.75,.31,1) backwards; }\n        [data-kinely-reveal-lines=\"paused\"] .kinely-reveal-line { animation-play-state: paused; }\n        [data-kinely-reveal-lines=\"still\"] .kinely-reveal-line { animation: none; }\n        @keyframes kinely-reveal-line-wipe { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(-.2em 0 -.2em 0); } }\n        @media (prefers-reduced-motion: reduce) { [data-kinely-reveal-lines] .kinely-reveal-line { animation: none; } }\n      `}</style>\n      {lines.map((line, index) => <span key={index} className=\"kinely-reveal-line\" style={{\n        display: \"block\", animationDelay: `${Math.min(index * interval, 1750)}ms`,\n      }}>{line}{index < lines.length - 1 && \" \"}</span>)}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "reveal",
+      "mask"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

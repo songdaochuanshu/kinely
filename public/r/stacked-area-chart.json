@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stacked-area-chart",
+  "type": "registry:ui",
+  "title": "Stacked Area Chart",
+  "description": "Stacks nonnegative series over time, with values available as a chart description.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/stacked-area-chart.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface StackedAreaSeries {\n  label: string;\n  values: readonly number[];\n}\nexport interface StackedAreaChartProps {\n  title?: string;\n  hue?: number;\n  series?: readonly StackedAreaSeries[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly StackedAreaSeries[] = [\n  { label: \"Direct\", values: [12, 18, 13, 23, 19, 27, 25] },\n  { label: \"Search\", values: [7, 11, 17, 16, 24, 23, 27] },\n  { label: \"Referral\", values: [5, 6, 5, 13, 9, 12, 16] },\n];\nconst positive = (value: number | undefined) => typeof value === \"number\" && Number.isFinite(value) && value > 0 ? value : 0;\n\nexport default function StackedAreaChart({\n  title = \"Weekly activity mix\", hue = 174, series = sample, className, style,\n}: StackedAreaChartProps) {\n  const tint = Number.isFinite(hue) ? hue : 174;\n  const count = series.reduce((max, item) => Math.max(max, item.values.length), 0);\n  const scale = series.reduce((max, item) => item.values.reduce(\n    (previous, value) => Math.max(previous, positive(value)), max,\n  ), 0) || 1;\n  const totals = Array.from({ length: count }, () => 0);\n  const bands = series.map(({ label, values }) => {\n    const lower = totals.slice();\n    for (let index = 0; index < count; index++) totals[index] += positive(values[index]) / scale;\n    return { label, values, lower, upper: totals.slice() };\n  });\n  const max = totals.reduce((previous, value) => Math.max(previous, value), 0) || 1;\n  const x = (index: number) => count === 1 ? 160 : 9 + 302 * index / (count - 1);\n  const y = (value: number) => 113 - 102 * value / max;\n  const color = (index: number) => `color-mix(in srgb, CanvasText 16%, hsl(${tint + index * 57} 61% 52%))`;\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {count ? <>\n        <svg width=\"100%\" viewBox=\"0 0 320 122\" role=\"img\"\n          aria-label={bands.map(({ label, values }) => `${label}: ${Array.from({ length: count }, (_, i) => positive(values[i])).join(\", \")}`).join(\". \")}\n          style={{ display: \"block\", maxHeight: 165 }}>\n          <path d=\"M9 11H311 M9 62H311 M9 113H311\" stroke=\"currentColor\" opacity={.19} />\n          {bands.map(({ lower, upper }, index) => {\n            const top = upper.map((value, i) => `${x(i)},${y(value)}`);\n            const bottom = lower.map((value, i) => `${x(i)},${y(value)}`).reverse();\n            return count === 1\n              ? <rect key={index} x={148} y={y(upper[0])} width={24} height={Math.max(0, y(lower[0]) - y(upper[0]))}\n                fill={color(index)} opacity={.77} />\n              : <g key={index}>\n                <polygon points={[...top, ...bottom].join(\" \")} fill={color(index)} opacity={.58} />\n                <polyline points={top.join(\" \")} fill=\"none\" stroke={color(index)} strokeWidth={1.5} />\n              </g>;\n          })}\n        </svg>\n        <ul aria-hidden=\"true\" style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"4px 8px\", padding: 0, margin: 0, listStyle: \"none\", fontSize: \".81em\" }}>\n          {bands.map(({ label }, index) => <li key={index} style={{ minWidth: 0 }}>\n            <span style={{ color: color(index) }}>■ </span>{label}\n          </li>)}\n        </ul>\n      </> : <p style={{ margin: \"4px 0 0\" }}>No samples to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "area",
+      "composition"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

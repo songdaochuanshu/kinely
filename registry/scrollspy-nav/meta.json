@@ -1,0 +1,46 @@
+{
+  "slug": "scrollspy-nav",
+  "name": "Scrollspy Nav",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "navigation",
+    "progress"
+  ],
+  "description": {
+    "en": "Section buttons follow a scroll pane and stay in sync with reading progress.",
+    "zh": "章节按钮跟踪窗格中的当前段落，并同步显示阅读进度。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Trail handover",
+      "description": "Heading and accessible region name prefix.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 146,
+      "description": "Scroll pane height in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 98,
+        "max": 260,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

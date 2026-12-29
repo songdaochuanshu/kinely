@@ -1,0 +1,43 @@
+{
+  "slug": "kanban-card",
+  "name": "Kanban Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "kanban",
+    "tasks"
+  ],
+  "description": {
+    "en": "A compact board summary with responsive lanes, task tags, and optional links.",
+    "zh": "紧凑的看板摘要，提供响应式泳道、任务标签和可选链接。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Studio board",
+      "description": "Board heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "showCounts",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the task count in each lane.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
