@@ -1,0 +1,46 @@
+{
+  "slug": "sticky-header-shrink",
+  "name": "Sticky Header Shrink",
+  "category": "scroll",
+  "tags": [
+    "header",
+    "sticky",
+    "scroll"
+  ],
+  "description": {
+    "en": "A sticky heading with a compact visual state after scrolling, using a stable layout footprint.",
+    "zh": "滚动后切换到紧凑样式的粘性页头，保持原有布局占位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Field guide",
+      "description": "Header title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": 56,
+      "description": "Scroll distance before compact mode.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 180,
+        "step": 4
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "download-progress-button",
+  "name": "Download Progress Button",
+  "category": "buttons",
+  "tags": [
+    "download",
+    "progress",
+    "async"
+  ],
+  "description": {
+    "en": "Pairs a download action with determinate or indeterminate progress and retry feedback.",
+    "zh": "为下载操作显示进度，支持未知进度、失败反馈和重试。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Download report",
+      "description": "Initial action label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

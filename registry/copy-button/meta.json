@@ -1,0 +1,43 @@
+{
+  "slug": "copy-button",
+  "name": "Copy Button",
+  "category": "buttons",
+  "tags": [
+    "clipboard",
+    "button",
+    "feedback"
+  ],
+  "description": {
+    "en": "Copies a text value and announces whether the clipboard write succeeded.",
+    "zh": "复制指定文字，并向辅助技术反馈复制成功或失败。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "npm run build",
+      "description": "Text sent to the clipboard.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Copy command",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

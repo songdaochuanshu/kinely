@@ -1,0 +1,46 @@
+{
+  "slug": "timeline-steps",
+  "name": "Timeline Steps",
+  "category": "data",
+  "tags": [
+    "timeline",
+    "steps",
+    "workflow"
+  ],
+  "description": {
+    "en": "An ordered workflow that marks completed, current, and upcoming steps.",
+    "zh": "按顺序展示工作流程，标出已完成、当前和后续步骤。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Release checklist",
+      "description": "Timeline heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "currentStep",
+      "type": "number",
+      "default": 2,
+      "description": "Current step, starting at one. Zero means pending.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 5,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

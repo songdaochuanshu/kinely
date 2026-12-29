@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waterfall-chart",
+  "type": "registry:ui",
+  "title": "Waterfall Chart",
+  "description": "Shows how signed changes build a running total, with a visible zero line.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/waterfall-chart.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface WaterfallChange {\n  label: string;\n  value: number;\n}\n\nexport interface WaterfallChartProps {\n  title?: string;\n  startingValue?: number;\n  changes?: readonly WaterfallChange[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly WaterfallChange[] = [\n  { label: \"Sales\", value: 34 },\n  { label: \"Refunds\", value: -13 },\n  { label: \"Fees\", value: -8 },\n];\nconst format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2, notation: \"compact\" });\n\nexport default function WaterfallChart({\n  title = \"Balance changes\", startingValue = 40, changes = sample, className, style,\n}: WaterfallChartProps) {\n  const finite = (value: number) => Number.isFinite(value) ? value : 0;\n  const start = finite(startingValue);\n  const scale = changes.reduce((max, change) => Math.max(max, Math.abs(finite(change.value))), Math.max(1, Math.abs(start)));\n  let running = start / scale;\n  const bars = [{ label: \"Opening\", from: 0, to: running }];\n  for (const change of changes) {\n    const next = running + finite(change.value) / scale;\n    bars.push({ label: change.label, from: running, to: next });\n    running = next;\n  }\n  bars.push({ label: \"Closing\", from: 0, to: running });\n\n  const high = bars.reduce((value, bar) => Math.max(value, bar.from, bar.to), 0);\n  const low = bars.reduce((value, bar) => Math.min(value, bar.from, bar.to), 0);\n  const y = (value: number) => 113 - (value - low) * 98 / (high - low || 1);\n  const step = 304 / bars.length;\n  const labels = [\n    `Opening ${format.format(start)}`,\n    ...changes.map(({ label, value }) => `${label} ${format.format(finite(value))}`),\n    `Closing ${format.format(running * scale)}`,\n  ];\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      <svg viewBox=\"0 0 320 125\" role=\"img\" aria-label={labels.join(\", \")} style={{ width: \"100%\", display: \"block\", maxHeight: 220 }}>\n        <line x1={8} x2={312} y1={y(0)} y2={y(0)} stroke=\"currentColor\" strokeDasharray=\"4 3\" opacity={0.55} />\n        {bars.map((bar, index) => {\n          const x = 8 + index * step;\n          return <g key={index}>\n            {index < bars.length - 1 && <path d={`M${x + step * 0.8} ${y(bar.to)} h${step * 0.4}`} stroke=\"currentColor\" opacity={0.4} />}\n            <rect x={x + step * 0.18} y={Math.min(y(bar.from), y(bar.to))} width={step * 0.64}\n              rx={Math.min(step * 0.12, 3)} height={Math.max(1, Math.abs(y(bar.to) - y(bar.from)))}\n              fill={index === 0 || index === bars.length - 1 ? \"currentColor\" : bar.to >= bar.from ? \"#40886d\" : \"#bc643f\"}>\n              <title>{labels[index]}</title>\n            </rect>\n          </g>;\n        })}\n      </svg>\n      <ul aria-hidden=\"true\" style={{\n        display: \"flex\", flexWrap: \"wrap\", gap: \"3px 10px\", margin: 0, padding: 0, listStyle: \"none\", fontSize: \".8em\",\n      }}>\n        {labels.map((label, index) => <li key={index}>{label}</li>)}\n      </ul>\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "waterfall",
+      "balance"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

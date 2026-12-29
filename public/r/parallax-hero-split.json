@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax-hero-split",
+  "type": "registry:ui",
+  "title": "Parallax Hero Split",
+  "description": "A two-column hero whose artwork moves subtly with scrolling and holds still under reduced motion.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/parallax-hero-split.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type CSSProperties, type ReactNode } from \"react\";\n\nexport interface ParallaxHeroSplitProps {\n  title?: string;\n  description?: string;\n  distance?: number;\n  artwork?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ParallaxHeroSplit({\n  title = \"After the rain\", description = \"A closer look at the colors that follow a storm.\",\n  distance = 22, artwork, className, style,\n}: ParallaxHeroSplitProps) {\n  const root = useRef<HTMLElement>(null);\n  const range = Number.isFinite(distance) ? Math.max(0, Math.min(80, distance)) : 22;\n  useEffect(() => {\n    const element = root.current;\n    if (!element || range === 0 || typeof IntersectionObserver === \"undefined\") return;\n    const motion = matchMedia(\"(prefers-reduced-motion: reduce)\");\n    let visible = false;\n    let frame: number | null = null;\n\n    const update = () => {\n      frame = null;\n      const bounds = element.getBoundingClientRect();\n      const viewport = Math.max(1, window.innerHeight);\n      const progress = 1 - 2 * (bounds.top + bounds.height / 2) / viewport;\n      element.style.setProperty(\"--kinely-split-offset\", `${range * Math.max(-1, Math.min(1, progress))}px`);\n    };\n    const cancel = () => {\n      if (frame !== null) cancelAnimationFrame(frame);\n      frame = null;\n    };\n    const schedule = () => {\n      if (visible && !motion.matches && !document.hidden && frame === null) frame = requestAnimationFrame(update);\n    };\n    const observer = new IntersectionObserver(([entry]) => {\n      visible = entry.isIntersecting;\n      if (visible) schedule();\n      else cancel();\n    });\n    const onMotion = () => {\n      if (motion.matches) {\n        cancel();\n        element.style.removeProperty(\"--kinely-split-offset\");\n      } else schedule();\n    };\n    const onVisibility = () => document.hidden ? cancel() : schedule();\n    observer.observe(element);\n    motion.addEventListener(\"change\", onMotion);\n    window.addEventListener(\"scroll\", schedule, { passive: true, capture: true });\n    window.addEventListener(\"resize\", schedule);\n    document.addEventListener(\"visibilitychange\", onVisibility);\n    return () => {\n      cancel();\n      observer.disconnect();\n      motion.removeEventListener(\"change\", onMotion);\n      window.removeEventListener(\"scroll\", schedule, true);\n      window.removeEventListener(\"resize\", schedule);\n      document.removeEventListener(\"visibilitychange\", onVisibility);\n      element.style.removeProperty(\"--kinely-split-offset\");\n    };\n  }, [range]);\n\n  return (\n    <section ref={root} className={className} style={{\n      display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(min(100%, 185px), 1fr))\",\n      alignItems: \"center\", gap: 14, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <div style={{ minWidth: 0 }}>\n        <h2 style={{ margin: \"0 0 6px\", fontSize: \"clamp(1.2rem, 4vw, 2rem)\", lineHeight: 1.15 }}>{title}</h2>\n        <p style={{ margin: 0, maxWidth: \"45ch\" }}>{description}</p>\n      </div>\n      <div style={{ position: \"relative\", minHeight: 146, borderRadius: 12, overflow: \"hidden\" }}>\n        <div style={{\n          position: \"absolute\", inset: `-${range}px 0`, transform: \"translateY(var(--kinely-split-offset, 0px))\",\n          display: \"grid\", placeItems: \"center\",\n          background: artwork ? undefined : \"radial-gradient(ellipse at 28% 24%, #559d92, transparent 54%), linear-gradient(145deg, #243c61, #8191ac 67%, #d7b089)\",\n        }}>{artwork}</div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "parallax",
+      "hero",
+      "split"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

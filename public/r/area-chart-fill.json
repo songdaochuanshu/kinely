@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart-fill",
+  "type": "registry:ui",
+  "title": "Area Chart Fill",
+  "description": "A responsive area chart whose fill meets a zero line for positive and negative values.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/area-chart-fill.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, type CSSProperties } from \"react\";\n\nexport interface AreaChartFillProps {\n  title?: string;\n  values?: readonly number[];\n  fillOpacity?: number;\n  accent?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [2, 6, -2, 4, 7, 5, 9];\n\nexport default function AreaChartFill({\n  title = \"Weekly change\", values = sample, fillOpacity = 0.3, accent = \"currentColor\", className, style,\n}: AreaChartFillProps) {\n  const gradient = useId();\n  const data = values.map((value) => Number.isFinite(value) ? value : 0);\n  const scale = data.reduce((max, value) => Math.max(max, Math.abs(value)), 1);\n  const ratios = data.map((value) => value / scale);\n  const low = ratios.reduce((min, value) => Math.min(min, value), 0);\n  const upper = ratios.reduce((max, value) => Math.max(max, value), 0);\n  const y = (value: number) => 110 - ((value - low) / (upper - low || 1)) * 96;\n  const points = ratios.map((value, index) => [12 + index * 296 / Math.max(1, data.length - 1), y(value)]);\n  const opacity = Number.isFinite(fillOpacity) ? Math.max(0, Math.min(1, fillOpacity)) : 0.3;\n  const line = points.map(([x, yy], index) => `${index ? \"L\" : \"M\"}${x} ${yy}`).join(\" \");\n  const fill = points.length > 1 ? `${line} L${points.at(-1)?.[0]} ${y(0)} L12 ${y(0)} Z` : \"\";\n\n  return (\n    <figure className={className} style={{ minWidth: 0, maxWidth: \"100%\", margin: 0, overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {points.length ? (\n        <svg viewBox=\"0 0 320 124\" role=\"img\" aria-label={`Values: ${data.join(\", \")}`}\n          style={{ display: \"block\", width: \"100%\", maxHeight: 220 }}>\n          <defs>\n            <linearGradient id={gradient} x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\">\n              <stop stopColor={accent} stopOpacity={opacity} />\n              <stop offset=\"1\" stopColor={accent} stopOpacity={opacity * 0.55} />\n            </linearGradient>\n          </defs>\n          <path d={`M12 ${y(0)} H308`} stroke=\"currentColor\" opacity={0.35} strokeDasharray=\"4 4\" />\n          {fill && <path d={fill} fill={`url(#${gradient})`} />}\n          <path d={line} fill=\"none\" stroke={accent} strokeWidth=\"2\" strokeLinejoin=\"round\" />\n          {points.length === 1 && <circle cx={points[0][0]} cy={points[0][1]} r={4} fill={accent} />}\n        </svg>\n      ) : <p>No values to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "area",
+      "trend"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

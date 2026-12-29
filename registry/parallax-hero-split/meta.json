@@ -1,0 +1,55 @@
+{
+  "slug": "parallax-hero-split",
+  "name": "Parallax Hero Split",
+  "category": "scroll",
+  "tags": [
+    "parallax",
+    "hero",
+    "split"
+  ],
+  "description": {
+    "en": "A two-column hero whose artwork moves subtly with scrolling and holds still under reduced motion.",
+    "zh": "双栏 Hero，配图随滚动轻微位移，减弱动效时保持静止。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "After the rain",
+      "description": "Hero headline.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "A closer look at the colors that follow a storm.",
+      "description": "Supporting copy.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": 22,
+      "description": "Maximum artwork offset in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 60,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

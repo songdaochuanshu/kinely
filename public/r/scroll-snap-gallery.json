@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-snap-gallery",
+  "type": "registry:ui",
+  "title": "Scroll Snap Gallery",
+  "description": "A swipeable, scroll-snapping gallery with keyboard-accessible previous and next buttons.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/scroll-snap-gallery.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface GallerySlide {\n  title: string;\n  description?: string;\n  image?: string;\n  imageAlt?: string;\n}\n\nexport interface ScrollSnapGalleryProps {\n  title?: string;\n  slides?: readonly GallerySlide[];\n  showControls?: boolean;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly GallerySlide[] = [\n  { title: \"Harbor\", description: \"Morning routes\" },\n  { title: \"Ridge\", description: \"A climb in low cloud\" },\n  { title: \"Estuary\", description: \"Where the rivers meet\" },\n];\nconst hues = [157, 232, 34, 307];\n\nexport default function ScrollSnapGallery({\n  title = \"Field notes\", slides = sample, showControls = true, className, style,\n}: ScrollSnapGalleryProps) {\n  const scroll = useRef<HTMLDivElement>(null);\n  const viewportId = useId();\n  const [active, setActive] = useState(0);\n  const index = Math.min(active, Math.max(0, slides.length - 1));\n\n  const offset = (viewport: HTMLElement, slide: Element) => {\n    const rtl = getComputedStyle(viewport).direction === \"rtl\";\n    const edge = rtl ? \"right\" : \"left\";\n    return slide.getBoundingClientRect()[edge] - viewport.getBoundingClientRect()[edge];\n  };\n  const navigate = (next: number) => {\n    const viewport = scroll.current;\n    const slide = viewport?.children[next];\n    if (!viewport || !slide) return;\n    viewport.scrollBy({\n      left: offset(viewport, slide),\n      behavior: matchMedia(\"(prefers-reduced-motion: reduce)\").matches ? \"instant\" : \"smooth\",\n    });\n  };\n\n  return (\n    <section aria-label={title} className={className} style={{ maxWidth: \"100%\", minWidth: 0, overflowWrap: \"anywhere\", ...style }}>\n      <h3 style={{ margin: \"0 0 8px\", fontSize: \"1em\" }}>{title}</h3>\n      {slides.length ? <>\n        <div id={viewportId} ref={scroll} role=\"region\" aria-label={`${title} slides`} tabIndex={0}\n          onScroll={(event) => {\n            const viewport = event.currentTarget;\n            let closest = 0;\n            let distance = Infinity;\n            Array.from(viewport.children).forEach((slide, position) => {\n              const next = Math.abs(offset(viewport, slide));\n              if (next < distance) {\n                distance = next;\n                closest = position;\n              }\n            });\n            setActive(closest);\n          }}\n          style={{ display: \"flex\", gap: 10, overflowX: \"auto\", scrollSnapType: \"x mandatory\", borderRadius: 10 }}>\n          {slides.map((slide, i) => (\n            <article key={i} style={{\n              minWidth: 0, flex: \"0 0 100%\", scrollSnapAlign: \"start\", overflow: \"hidden\",\n              background: `hsl(${hues[i % hues.length]} 66% 52% / .16)`, borderRadius: 10,\n            }}>\n              {slide.image && <img src={slide.image} alt={slide.imageAlt ?? \"\"} loading=\"lazy\"\n                style={{ width: \"100%\", height: 92, display: \"block\", objectFit: \"cover\" }} />}\n              <div style={{ padding: 14, minHeight: 80 }}>\n                <strong>{slide.title}</strong>\n                {slide.description && <p style={{ margin: 0, fontSize: \".85em\" }}>{slide.description}</p>}\n              </div>\n            </article>\n          ))}\n        </div>\n        {showControls && <div style={{ display: \"flex\", alignItems: \"center\", flexWrap: \"wrap\", marginTop: 10, gap: 8 }}>\n          <button type=\"button\" aria-controls={viewportId} aria-disabled={index === 0} onClick={() => navigate(index - 1)}>Previous slide</button>\n          <span role=\"status\" style={{ fontSize: \".85em\" }}>{index + 1} / {slides.length}</span>\n          <button type=\"button\" aria-controls={viewportId} aria-disabled={index === slides.length - 1} onClick={() => navigate(index + 1)}>Next slide</button>\n        </div>}\n      </> : <p>No slides yet.</p>}\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "gallery",
+      "snap",
+      "carousel"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

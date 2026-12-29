@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-bars",
+  "type": "registry:ui",
+  "title": "Radial Bars",
+  "description": "Concentric progress tracks with a labeled legend and exact percentages.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/radial-bars.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface RadialBar {\n  label: string;\n  value: number;\n  color?: string;\n}\n\nexport interface RadialBarsProps {\n  title?: string;\n  bars?: readonly RadialBar[];\n  max?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly RadialBar[] = [\n  { label: \"Design\", value: 82 },\n  { label: \"Build\", value: 59 },\n  { label: \"Review\", value: 31 },\n];\nconst palette = [\"#43886f\", \"#626dd5\", \"#b16e32\", \"#b25588\", \"#517d99\", \"#9861a8\"];\n\nexport default function RadialBars({\n  title = \"Sprint capacity\", bars = sample, max = 100, className, style,\n}: RadialBarsProps) {\n  const ceiling = Number.isFinite(max) && max > 0 ? max : 100;\n  const entries = bars.map((bar, index) => ({\n    ...bar,\n    color: bar.color ?? palette[index % palette.length],\n    fraction: Number.isFinite(bar.value) ? Math.max(0, Math.min(1, bar.value / ceiling)) : 0,\n  }));\n  const rings = entries.slice(0, 6);\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {entries.length ? (\n        <div style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: 12, marginTop: 8 }}>\n          <svg viewBox=\"0 0 128 128\" aria-hidden=\"true\" style={{ width: \"min(100%, 128px)\", flex: \"0 1 128px\" }}>\n            {rings.map((item, index) => (\n              <g key={index} transform=\"rotate(-90 64 64)\">\n                <circle cx=\"64\" cy=\"64\" r={55 - 8 * index} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"5\" opacity={0.13} />\n                {item.fraction > 0 && <circle cx=\"64\" cy=\"64\" r={55 - 8 * index} fill=\"none\" pathLength=\"100\"\n                  stroke={item.color} strokeWidth=\"5\" strokeLinecap=\"round\" strokeDasharray={`${100 * item.fraction} 100`} />}\n              </g>\n            ))}\n          </svg>\n          <ul style={{ display: \"grid\", gap: 5, flex: \"1 1 100px\", minWidth: 0, padding: 0, margin: 0, listStyle: \"none\", fontSize: \".84em\" }}>\n            {entries.map((item, index) => (\n              <li key={index} style={{ display: \"flex\", alignItems: \"baseline\", gap: 6 }}>\n                {index < rings.length && <span aria-hidden=\"true\" style={{\n                  background: item.color, width: 7, height: 7, borderRadius: \"50%\", flex: \"0 0 7px\",\n                }} />}\n                <span style={{ minWidth: 0 }}>{item.label}</span>\n                <strong style={{ marginInlineStart: \"auto\" }}>{(item.fraction * 100).toLocaleString(undefined, { maximumFractionDigits: 1 })}%</strong>\n              </li>\n            ))}\n          </ul>\n        </div>\n      ) : <p>No values to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "progress",
+      "radial"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

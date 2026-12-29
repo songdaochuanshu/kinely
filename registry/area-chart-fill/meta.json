@@ -1,0 +1,46 @@
+{
+  "slug": "area-chart-fill",
+  "name": "Area Chart Fill",
+  "category": "data",
+  "tags": [
+    "chart",
+    "area",
+    "trend"
+  ],
+  "description": {
+    "en": "A responsive area chart whose fill meets a zero line for positive and negative values.",
+    "zh": "响应式面积图，以零线为基准显示正值和负值。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Weekly change",
+      "description": "Chart title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "fillOpacity",
+      "type": "number",
+      "default": 0.3,
+      "description": "Opacity of the tinted area.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 0.8,
+        "step": 0.05
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

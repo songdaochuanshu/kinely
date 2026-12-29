@@ -1,0 +1,46 @@
+{
+  "slug": "waterfall-chart",
+  "name": "Waterfall Chart",
+  "category": "data",
+  "tags": [
+    "chart",
+    "waterfall",
+    "balance"
+  ],
+  "description": {
+    "en": "Shows how signed changes build a running total, with a visible zero line.",
+    "zh": "展示正负变动如何累积为余额，并标出零基线。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Balance changes",
+      "description": "Chart title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "startingValue",
+      "type": "number",
+      "default": 40,
+      "description": "Opening balance.",
+      "control": {
+        "kind": "range",
+        "min": -50,
+        "max": 100,
+        "step": 5
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

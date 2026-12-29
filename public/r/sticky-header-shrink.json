@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-header-shrink",
+  "type": "registry:ui",
+  "title": "Sticky Header Shrink",
+  "description": "A sticky heading with a compact visual state after scrolling, using a stable layout footprint.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/sticky-header-shrink.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from \"react\";\n\nexport interface StickyHeaderShrinkProps {\n  title?: string;\n  threshold?: number;\n  containerRef?: RefObject<HTMLElement | null>;\n  children?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function StickyHeaderShrink({\n  title = \"Field guide\", threshold = 56, containerRef, children, className, style,\n}: StickyHeaderShrinkProps) {\n  const root = useRef<HTMLElement>(null);\n  const [compact, setCompact] = useState(false);\n  const limit = Number.isFinite(threshold) ? Math.max(0, threshold) : 56;\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element) return;\n    const container = containerRef?.current;\n    const target = container ?? window;\n    let visible = typeof IntersectionObserver === \"undefined\";\n    const update = () => {\n      if (visible) setCompact((container ? container.scrollTop : window.scrollY) > limit);\n    };\n    const observer = typeof IntersectionObserver === \"undefined\" ? null : new IntersectionObserver(([entry]) => {\n      visible = entry.isIntersecting;\n      update();\n    });\n    observer?.observe(element);\n    target.addEventListener(\"scroll\", update, { passive: true });\n    update();\n    return () => {\n      observer?.disconnect();\n      target.removeEventListener(\"scroll\", update);\n    };\n  }, [containerRef, limit]);\n\n  return (\n    <header ref={root} className={className} data-kinely-sticky-shrink={compact ? \"compact\" : \"expanded\"} style={{\n      position: \"sticky\", top: 0, zIndex: 1, minWidth: 0, maxWidth: \"100%\", isolation: \"isolate\",\n      display: \"grid\", alignItems: \"center\", minHeight: 70, padding: \"6px 12px\", pointerEvents: \"none\", ...style,\n    }}>\n      <style>{`\n        .kinely-shrink-bg { transition: transform 220ms ease-out; transform-origin: top; }\n        .kinely-shrink-inner { transition: transform 220ms ease-out; }\n        [data-kinely-sticky-shrink=\"compact\"] > .kinely-shrink-bg { transform: scaleY(.7); }\n        [data-kinely-sticky-shrink=\"compact\"] > .kinely-shrink-inner { transform: translateY(-8px); }\n        @media (prefers-reduced-motion: reduce) {\n          .kinely-shrink-bg, .kinely-shrink-inner { transition: none; }\n        }\n      `}</style>\n      <span aria-hidden=\"true\" className=\"kinely-shrink-bg\" style={{\n        position: \"absolute\", zIndex: -1, inset: 0, borderRadius: \"0 0 10px 10px\",\n        background: \"color-mix(in srgb, Canvas 91%, CanvasText)\", borderBottom: \"1px solid color-mix(in srgb, currentColor 20%, transparent)\",\n      }} />\n      <div className=\"kinely-shrink-inner\" style={{\n        display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", justifyContent: \"space-between\",\n        gap: \"3px 9px\", minWidth: 0, overflowWrap: \"anywhere\", pointerEvents: \"auto\",\n      }}>\n        <strong style={{ minWidth: 0 }}>{title}</strong>\n        {children}\n      </div>\n    </header>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "header",
+      "sticky",
+      "scroll"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
