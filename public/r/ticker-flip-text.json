@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticker-flip-text",
+  "type": "registry:ui",
+  "title": "Ticker Flip Text",
+  "description": "Rotates short phrases with a flip and supplies pause and next-word controls.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/ticker-flip-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface TickerFlipTextProps {\n  words?: string;\n  interval?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst control: CSSProperties = {\n  font: \"inherit\", fontSize: \"max(.78rem, .46em)\", color: \"inherit\", cursor: \"pointer\", padding: \"4px 7px\",\n  borderRadius: 6, background: \"transparent\", border: \"1px solid currentColor\",\n};\n\nexport default function TickerFlipText({\n  words = \"Sketch | Prototype | Refine\", interval = 2400, className, style,\n}: TickerFlipTextProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n  const [enabled, setEnabled] = useState(false);\n  const [paused, setPaused] = useState(false);\n  const [step, setStep] = useState(0);\n  const values = words.split(\"|\").map(word => word.trim()).filter(Boolean).slice(0, 16);\n  const count = values.length;\n  const period = Number.isFinite(interval) ? Math.min(15000, Math.max(900, interval)) : 2400;\n  const index = count ? step % count : 0;\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    const preference = matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const update = () => setEnabled(!document.hidden && !preference.matches);\n    observer.observe(element);\n    update();\n    preference.addEventListener(\"change\", update);\n    document.addEventListener(\"visibilitychange\", update);\n    return () => {\n      observer.disconnect();\n      preference.removeEventListener(\"change\", update);\n      document.removeEventListener(\"visibilitychange\", update);\n    };\n  }, []);\n\n  useEffect(() => {\n    if (!visible || !enabled || paused || count < 2) return;\n    const timer = window.setInterval(() => setStep(value => (value + 1) % count), period);\n    return () => window.clearInterval(timer);\n  }, [visible, enabled, paused, count, period]);\n\n  return (\n    <div ref={root} className={className} data-kinely-ticker-flip=\"\" data-running={visible && enabled && !paused} style={{\n      display: \"grid\", justifyItems: \"center\", gap: \".27em\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        .kinely-ticker-flip-word { animation: kinely-ticker-flip-in 370ms ease-out both; transform-origin: center bottom; }\n        [data-kinely-ticker-flip][data-running=\"false\"] .kinely-ticker-flip-word { animation: none; }\n        @keyframes kinely-ticker-flip-in { from { opacity: .4; transform: perspective(320px) rotateX(-33deg) translateY(.16em); } }\n        @media (prefers-reduced-motion: reduce) { .kinely-ticker-flip-word { animation: none; } }\n      `}</style>\n      <div data-ticker-index={index} style={{ display: \"grid\", minWidth: 0, maxWidth: \"100%\" }}>\n        {values.map((value, slot) => <span key={slot} className={slot === index && step > 0 ? \"kinely-ticker-flip-word\" : undefined}\n          aria-hidden={slot !== index || undefined} style={{\n            gridArea: \"1 / 1\", minWidth: 0, visibility: slot === index ? \"visible\" : \"hidden\",\n          }}>{value}</span>)}\n      </div>\n      {count > 1 && <div style={{ display: \"flex\", justifyContent: \"center\", flexWrap: \"wrap\", gap: 5 }}>\n        <button type=\"button\" style={control} onClick={() => {\n          setPaused(true);\n          setStep(value => (value + 1) % count);\n        }}>Next word</button>\n        <button type=\"button\" style={control} disabled={!enabled} aria-pressed={paused} onClick={() => setPaused(value => !value)}>\n          Pause ticker\n        </button>\n      </div>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "ticker",
+      "rotation"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

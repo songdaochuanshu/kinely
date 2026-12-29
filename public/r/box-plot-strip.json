@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "box-plot-strip",
+  "type": "registry:ui",
+  "title": "Box Plot Strip",
+  "description": "Compact box plots compare quartiles and min-to-max ranges on a shared scale.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/box-plot-strip.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface BoxPlotGroup {\n  label: string;\n  values: readonly number[];\n}\n\nexport interface BoxPlotStripProps {\n  title?: string;\n  groups?: readonly BoxPlotGroup[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly BoxPlotGroup[] = [\n  { label: \"Morning\", values: [3, 6, 7, 9, 9, 12, 15] },\n  { label: \"Afternoon\", values: [5, 8, 11, 11, 13, 17, 21] },\n  { label: \"Evening\", values: [3, 4, 6, 6, 8, 11, 14] },\n];\nconst format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6, notation: \"compact\" });\n\nfunction quantile(sorted: readonly number[], fraction: number) {\n  const position = (sorted.length - 1) * fraction;\n  const index = Math.floor(position);\n  const mix = position - index;\n  return sorted[index] * (1 - mix) + (sorted[index + 1] ?? sorted[index]) * mix;\n}\n\nexport default function BoxPlotStrip({ title = \"Turnaround times\", groups = sample, className, style }: BoxPlotStripProps) {\n  const data = groups.flatMap(({ label, values }) => {\n    const finite = values.filter(Number.isFinite).sort((a, b) => a - b);\n    if (!finite.length) return [];\n    return [{\n      label, low: finite[0], first: quantile(finite, .25), median: quantile(finite, .5),\n      third: quantile(finite, .75), high: finite[finite.length - 1],\n    }];\n  });\n  const scale = data.reduce((max, { low, high }) => Math.max(max, Math.abs(low), Math.abs(high)), 1);\n  const min = data.reduce((previous, { low }) => Math.min(previous, low / scale), Infinity);\n  const max = data.reduce((previous, { high }) => Math.max(previous, high / scale), -Infinity);\n  const x = (value: number) => min === max ? 112 : 7 + 210 * ((value / scale - min) / (max - min));\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {data.length ? <>\n        <ul style={{ padding: 0, margin: \"6px 0\", display: \"grid\", gap: 5, listStyle: \"none\" }}>\n          {data.map(({ label, low, first, median, third, high }, index) => <li key={index} style={{\n            display: \"grid\", gridTemplateColumns: \"minmax(0, 32%) minmax(0, 1fr)\", gap: 5, alignItems: \"center\", fontSize: \".83em\",\n          }}>\n            <span>{label}</span>\n            <svg width=\"100%\" viewBox=\"0 0 224 24\" role=\"img\" aria-label={\n              `Min ${format.format(low)}, first quartile ${format.format(first)}, median ${format.format(median)}, third quartile ${format.format(third)}, max ${format.format(high)}`\n            } style={{ display: \"block\" }}>\n              <path d={`M${x(low)} 12H${x(high)} M${x(low)} 7V17 M${x(high)} 7V17`}\n                fill=\"none\" stroke=\"currentColor\" strokeWidth={1.2} />\n              <rect x={x(first)} y={5} width={Math.max(1, x(third) - x(first))} height={14} rx={2}\n                fill=\"color-mix(in srgb, Canvas 80%, CanvasText)\" stroke=\"currentColor\" />\n              <path d={`M${x(median)} 5V19`} stroke=\"currentColor\" strokeWidth={1.8} />\n            </svg>\n          </li>)}\n        </ul>\n        <p style={{ margin: 0, fontSize: \".78em\" }}>Whiskers show min and max. The line inside each box is the median.</p>\n      </> : <p style={{ margin: \"5px 0 0\" }}>No samples to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "quartiles",
+      "distribution"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "box-plot-strip",
+  "name": "Box Plot Strip",
+  "category": "data",
+  "tags": [
+    "chart",
+    "quartiles",
+    "distribution"
+  ],
+  "description": {
+    "en": "Compact box plots compare quartiles and min-to-max ranges on a shared scale.",
+    "zh": "在同一刻度上用紧凑箱线图比较四分位数与最小至最大范围。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Turnaround times",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "elastic-letters-text",
+  "name": "Elastic Letters Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "characters",
+    "motion"
+  ],
+  "description": {
+    "en": "Letters stretch and settle in sequence while keeping the text in place.",
+    "zh": "字形依次伸展并回弹，同时保持原有文字占位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Make it stretch",
+      "description": "Text to animate.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 34,
+      "description": "Delay between graphemes in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 90,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T20:48:44.120Z",
+  "generatedAt": "2026-12-29T21:11:31.417Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 120,
+  "count": 132,
   "components": [
     {
       "slug": "accordion-card",
@@ -795,6 +795,41 @@
       "sourceBytes": 4359
     },
     {
+      "slug": "box-plot-strip",
+      "name": "Box Plot Strip",
+      "category": "data",
+      "tags": [
+        "chart",
+        "quartiles",
+        "distribution"
+      ],
+      "description": {
+        "en": "Compact box plots compare quartiles and min-to-max ranges on a shared scale.",
+        "zh": "在同一刻度上用紧凑箱线图比较四分位数与最小至最大范围。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Turnaround times",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3345
+    },
+    {
       "slug": "breadcrumb-trail",
       "name": "Breadcrumb Trail",
       "category": "buttons",
@@ -947,6 +982,53 @@
         "keyboard": true
       },
       "sourceBytes": 3522
+    },
+    {
+      "slug": "chapter-nav-scroll",
+      "name": "Chapter Nav Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "chapter",
+        "navigation"
+      ],
+      "description": {
+        "en": "A chapter rail tracks the active section in a keyboard-scrollable pane.",
+        "zh": "章节导航随可用键盘滚动的窗格更新高亮，并支持直接跳转。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Walking route",
+          "description": "Heading and accessible name prefix.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 146,
+          "description": "Scroll pane height in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 96,
+            "max": 260,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3949
     },
     {
       "slug": "char-cascade",
@@ -1199,6 +1281,53 @@
       "sourceBytes": 1991
     },
     {
+      "slug": "confetti-burst-button",
+      "name": "Confetti Burst Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "confetti",
+        "feedback"
+      ],
+      "description": {
+        "en": "Fires a short decorative confetti burst from a native button.",
+        "zh": "通过原生按钮触发短暂的彩纸绽放。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Celebrate",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "pieces",
+          "type": "number",
+          "default": 18,
+          "description": "Maximum confetti pieces per activation.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 28,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3913
+    },
+    {
       "slug": "conic-glow",
       "name": "Conic Glow",
       "category": "hero",
@@ -1247,6 +1376,56 @@
         "keyboard": true
       },
       "sourceBytes": 2400
+    },
+    {
+      "slug": "contour-pulse",
+      "name": "Contour Pulse",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "contour",
+        "pulse"
+      ],
+      "description": {
+        "en": "Nested terrain contours breathe at staggered intervals.",
+        "zh": "层叠地形轮廓随不同节拍轻微起伏。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "contours",
+          "type": "number",
+          "default": 12,
+          "description": "Number of contour rings.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 22,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 151,
+          "description": "First contour hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2559
     },
     {
       "slug": "copy-button",
@@ -1793,6 +1972,53 @@
         "keyboard": true
       },
       "sourceBytes": 5523
+    },
+    {
+      "slug": "elastic-letters-text",
+      "name": "Elastic Letters Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "characters",
+        "motion"
+      ],
+      "description": {
+        "en": "Letters stretch and settle in sequence while keeping the text in place.",
+        "zh": "字形依次伸展并回弹，同时保持原有文字占位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Make it stretch",
+          "description": "Text to animate.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 34,
+          "description": "Delay between graphemes in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 90,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2793
     },
     {
       "slug": "expand-gallery",
@@ -3880,6 +4106,50 @@
       "sourceBytes": 7340
     },
     {
+      "slug": "metric-spark-card",
+      "name": "Metric Spark Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "metric",
+        "sparkline"
+      ],
+      "description": {
+        "en": "Pairs the latest metric with a compact trend and the change from the first sample.",
+        "zh": "把最新指标、紧凑趋势和相对起始样本的变化放在同一张卡片上。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Open workspaces",
+          "description": "Metric heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "workspaces",
+          "description": "Unit shown next to the current value.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2688
+    },
+    {
       "slug": "mini-calendar-heat",
       "name": "Mini Calendar Heat",
       "category": "data",
@@ -4828,6 +5098,56 @@
         "keyboard": true
       },
       "sourceBytes": 6834
+    },
+    {
+      "slug": "prism-split",
+      "name": "Prism Split",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "prism",
+        "svg"
+      ],
+      "description": {
+        "en": "A single beam crosses a geometric prism and separates into shifting color bands.",
+        "zh": "一束光穿过几何棱镜，分成缓慢错动的多色光带。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 201,
+          "description": "Base hue of the split rays.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "default": 14,
+          "description": "Vertical drift distance in SVG units.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 30,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2888
     },
     {
       "slug": "profile-card",
@@ -6720,6 +7040,109 @@
       "sourceBytes": 7228
     },
     {
+      "slug": "swipe-confirm-button",
+      "name": "Swipe Confirm Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "swipe",
+        "confirmation"
+      ],
+      "description": {
+        "en": "Offers a forward swipe or two deliberate activations to confirm.",
+        "zh": "可向前滑动确认，也可通过两次明确的按钮操作完成确认。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Confirm selection",
+          "description": "Initial button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": 65,
+          "description": "Swipe distance required as a percentage of track length.",
+          "control": {
+            "kind": "range",
+            "min": 35,
+            "max": 90,
+            "step": 1
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Disable confirmation.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4430
+    },
+    {
+      "slug": "swipe-deck-card",
+      "name": "Swipe Deck Card",
+      "category": "cards",
+      "tags": [
+        "cards",
+        "swipe",
+        "deck"
+      ],
+      "description": {
+        "en": "A stack of cards with sideways swipes, keyboard navigation, and an announced position.",
+        "zh": "支持左右滑动、键盘切换和位置播报的卡片堆。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Studio studies",
+          "description": "Deck heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "initialIndex",
+          "type": "number",
+          "default": 0,
+          "description": "Zero-based starting card index.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5084
+    },
+    {
       "slug": "tabs-pill",
       "name": "Tabs Pill",
       "category": "buttons",
@@ -6913,6 +7336,53 @@
         "keyboard": true
       },
       "sourceBytes": 5678
+    },
+    {
+      "slug": "ticker-flip-text",
+      "name": "Ticker Flip Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "ticker",
+        "rotation"
+      ],
+      "description": {
+        "en": "Rotates short phrases with a flip and supplies pause and next-word controls.",
+        "zh": "用翻转动效轮换短语，提供暂停与下一条按钮。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "words",
+          "type": "string",
+          "default": "Sketch | Prototype | Refine",
+          "description": "Up to 16 phrases separated by pipes.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 2400,
+          "description": "Time between phrases in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 900,
+            "max": 8000,
+            "step": 100
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3718
     },
     {
       "slug": "tilt-card-3d",
@@ -7146,6 +7616,53 @@
         "keyboard": true
       },
       "sourceBytes": 2793
+    },
+    {
+      "slug": "treemap-tiles",
+      "name": "Treemap Tiles",
+      "category": "data",
+      "tags": [
+        "chart",
+        "treemap",
+        "composition"
+      ],
+      "description": {
+        "en": "A nested rectangular partition shows each category’s share of the total.",
+        "zh": "用按比例分割的矩形显示各类别在总量中的占比。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Library composition",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maxTiles",
+          "type": "number",
+          "default": 8,
+          "description": "Maximum tiles, including a combined remainder tile.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 18,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3723
     },
     {
       "slug": "typewriter",
@@ -7628,6 +8145,65 @@
         "keyboard": true
       },
       "sourceBytes": 6705
+    },
+    {
+      "slug": "zoom-out-hero-scroll",
+      "name": "Zoom Out Hero Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "scale",
+        "hero"
+      ],
+      "description": {
+        "en": "The hero artwork gradually pulls back on scroll while its title stays in place.",
+        "zh": "向下滚动时 Hero 配图逐渐缩小，标题保持固定布局。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "An island in view",
+          "description": "Stationary heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "minScale",
+          "type": "number",
+          "default": 0.74,
+          "description": "Minimum artwork scale.",
+          "control": {
+            "kind": "range",
+            "min": 0.55,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 175,
+          "description": "Base artwork hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3542
     }
   ]
 }

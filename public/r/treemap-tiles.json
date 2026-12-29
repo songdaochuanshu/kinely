@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-tiles",
+  "type": "registry:ui",
+  "title": "Treemap Tiles",
+  "description": "A nested rectangular partition shows each category’s share of the total.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/treemap-tiles.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface TreemapValue {\n  label: string;\n  value: number;\n}\n\nexport interface TreemapTilesProps {\n  title?: string;\n  items?: readonly TreemapValue[];\n  maxTiles?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\ninterface TileRect {\n  x: number;\n  y: number;\n  width: number;\n  height: number;\n}\n\nconst sample: readonly TreemapValue[] = [\n  { label: \"Articles\", value: 42 }, { label: \"Notes\", value: 26 },\n  { label: \"Reference\", value: 18 }, { label: \"Interviews\", value: 10 }, { label: \"Other\", value: 4 },\n];\nconst format = new Intl.NumberFormat(undefined, { style: \"percent\", maximumFractionDigits: 1 });\n\nfunction layout(items: readonly TreemapValue[], rect: TileRect): (TreemapValue & TileRect)[] {\n  if (items.length < 2) return items.map(item => ({ ...item, ...rect }));\n  const total = items.reduce((sum, item) => sum + item.value, 0);\n  let index = 1;\n  let first = items[0].value;\n  while (index < items.length - 1 && first + items[index].value / 2 < total / 2) {\n    first += items[index++].value;\n  }\n  const fraction = first / total;\n  if (rect.width >= rect.height) {\n    const width = rect.width * fraction;\n    return [\n      ...layout(items.slice(0, index), { ...rect, width }),\n      ...layout(items.slice(index), { ...rect, x: rect.x + width, width: rect.width - width }),\n    ];\n  }\n  const height = rect.height * fraction;\n  return [\n    ...layout(items.slice(0, index), { ...rect, height }),\n    ...layout(items.slice(index), { ...rect, y: rect.y + height, height: rect.height - height }),\n  ];\n}\n\nexport default function TreemapTiles({\n  title = \"Library composition\", items = sample, maxTiles = 8, className, style,\n}: TreemapTilesProps) {\n  const limit = Number.isFinite(maxTiles) ? Math.max(2, Math.min(18, Math.round(maxTiles))) : 8;\n  const positive = items.filter(({ value }) => Number.isFinite(value) && value > 0).sort((a, b) => b.value - a.value);\n  const scale = positive[0]?.value ?? 1;\n  const visible = positive.slice(0, positive.length > limit ? limit - 1 : limit)\n    .map(({ label, value }) => ({ label, value: value / scale }));\n  if (positive.length > limit) visible.push({\n    label: \"Remaining items\",\n    value: positive.slice(limit - 1).reduce((total, item) => total + item.value / scale, 0),\n  });\n  const data = visible.filter(item => item.value > 0).sort((a, b) => b.value - a.value);\n  const total = data.reduce((sum, item) => sum + item.value, 0);\n  const tiles = layout(data, { x: 0, y: 0, width: 320, height: 136 });\n\n  const color = (index: number) => `color-mix(in srgb, CanvasText 14%, hsl(${151 + index * 47} 47% 57%))`;\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {tiles.length ? <>\n        <svg width=\"100%\" viewBox=\"0 0 320 136\" aria-hidden=\"true\" style={{ display: \"block\", maxHeight: 195, marginBlock: 7 }}>\n          {tiles.map(({ x, y, width, height }, index) => <rect key={index} x={x} y={y} width={width} height={height}\n            fill={color(index)} stroke=\"Canvas\" strokeWidth={1.2} />)}\n        </svg>\n        <ul style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"4px 10px\", padding: 0, margin: 0, listStyle: \"none\", fontSize: \".82em\" }}>\n          {tiles.map(({ label, value }, index) => <li key={index} style={{ minWidth: 0 }}>\n            <span aria-hidden=\"true\" style={{ color: color(index) }}>■ </span>\n            {label} <strong>{format.format(value / total)}</strong>\n          </li>)}\n        </ul>\n      </> : <p style={{ margin: \"5px 0 0\" }}>No positive values to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "treemap",
+      "composition"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

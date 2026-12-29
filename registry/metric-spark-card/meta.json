@@ -1,0 +1,43 @@
+{
+  "slug": "metric-spark-card",
+  "name": "Metric Spark Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "metric",
+    "sparkline"
+  ],
+  "description": {
+    "en": "Pairs the latest metric with a compact trend and the change from the first sample.",
+    "zh": "把最新指标、紧凑趋势和相对起始样本的变化放在同一张卡片上。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Open workspaces",
+      "description": "Metric heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "workspaces",
+      "description": "Unit shown next to the current value.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -271,6 +271,8 @@ function DemoContent({
           </Component>
         </div>
       );
+    case "prism-split":
+    case "contour-pulse":
     case "checkerboard-fade":
     case "ribbon-flow":
     case "conic-glow":
@@ -320,6 +322,8 @@ function DemoContent({
           />
         </div>
       );
+    case "elastic-letters-text":
+    case "ticker-flip-text":
     case "gradient-text-flow":
     case "word-rotate":
     case "underline-draw":
@@ -348,6 +352,12 @@ function DemoContent({
           />
         </div>
       );
+    case "swipe-deck-card":
+      return (
+        <div className="demo-stage demo-stage--pad">
+          <Component key={String(values.initialIndex)} {...values} />
+        </div>
+      );
     case "price-toggle-card":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0 }}>
@@ -365,6 +375,7 @@ function DemoContent({
     case "testimonial-card":
     case "feature-card":
     case "accordion-card":
+    case "metric-spark-card":
     case "avatar-stack-card":
     case "bento-grid-card":
     case "profile-card":
@@ -394,6 +405,8 @@ function DemoContent({
     case "segmented-control":
     case "breadcrumb-trail":
     case "pagination-dots":
+    case "confetti-burst-button":
+    case "swipe-confirm-button":
     case "arrow-slide-button":
     case "copy-button":
     case "icon-morph-button":
@@ -415,6 +428,10 @@ function DemoContent({
     case "reading-progress-ring":
     case "sticky-header-shrink":
       return <ReadingStage Component={Component} values={values} sticky={meta.slug === "sticky-header-shrink"} />;
+    case "box-plot-strip":
+    case "treemap-tiles":
+    case "zoom-out-hero-scroll":
+    case "chapter-nav-scroll":
     case "bubble-scatter":
     case "candlestick-mini":
     case "pinned-step-scroll":

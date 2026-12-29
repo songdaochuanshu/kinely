@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti-burst-button",
+  "type": "registry:ui",
+  "title": "Confetti Burst Button",
+  "description": "Fires a short decorative confetti burst from a native button.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/confetti-burst-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface ConfettiBurstButtonProps {\n  label?: string;\n  pieces?: number;\n  onBurst?: () => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst colors = [\"#c95f8e\", \"#589c83\", \"#b78836\", \"#6c84cb\"];\n\nexport default function ConfettiBurstButton({\n  label = \"Celebrate\", pieces = 18, onBurst, className, style,\n}: ConfettiBurstButtonProps) {\n  const root = useRef<HTMLButtonElement>(null);\n  const serial = useRef(0);\n  const [burst, setBurst] = useState(0);\n  const [activations, setActivations] = useState(0);\n  const count = Number.isFinite(pieces) ? Math.max(4, Math.min(28, Math.round(pieces))) : 18;\n\n  useEffect(() => {\n    const button = root.current;\n    if (!button || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => {\n      if (!entry.isIntersecting) setBurst(0);\n    });\n    const preference = matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const clear = () => { if (preference.matches || document.hidden) setBurst(0); };\n    observer.observe(button);\n    preference.addEventListener(\"change\", clear);\n    document.addEventListener(\"visibilitychange\", clear);\n    return () => {\n      observer.disconnect();\n      preference.removeEventListener(\"change\", clear);\n      document.removeEventListener(\"visibilitychange\", clear);\n    };\n  }, []);\n\n  return (\n    <span style={{ display: \"inline-grid\", maxWidth: \"100%\", minWidth: 0 }}>\n      <button ref={root} type=\"button\" className={className} onClick={() => {\n        setActivations(value => value + 1);\n        if (!matchMedia(\"(prefers-reduced-motion: reduce)\").matches) setBurst(++serial.current);\n        onBurst?.();\n      }} style={{\n        position: \"relative\", isolation: \"isolate\", color: \"inherit\", background: \"transparent\",\n        border: \"1px solid currentColor\", borderRadius: 9, font: \"inherit\", cursor: \"pointer\",\n        maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: \"7px 10px\", ...style,\n      }}>\n        <style>{`\n          .kinely-confetti-piece { animation: kinely-confetti-fly 610ms cubic-bezier(.18,.68,.37,1) both; }\n          @keyframes kinely-confetti-fly {\n            0% { opacity: 0; transform: translate(0,0) scale(.5); }\n            14% { opacity: 1; }\n            100% { opacity: 0; transform: translate(var(--kinely-confetti-x), var(--kinely-confetti-y)) rotate(155deg); }\n          }\n          @media (prefers-reduced-motion: reduce) { .kinely-confetti-piece { display: none; } }\n        `}</style>\n        {label} <span aria-hidden=\"true\" style={{ visibility: activations ? \"visible\" : \"hidden\" }}>✓</span>\n        {burst > 0 && <span key={burst} aria-hidden=\"true\" style={{ position: \"absolute\", inset: 0, pointerEvents: \"none\", overflow: \"clip\", overflowClipMargin: 23 }}>\n          {Array.from({ length: count }, (_, index) => {\n            const angle = index * Math.PI * 2 / count;\n            const radius = 34 + (index % 4) * 8;\n            return <span key={index} className=\"kinely-confetti-piece\" onAnimationEnd={index === count - 1 ? () => setBurst(active => active === burst ? 0 : active) : undefined}\n              style={{\n                position: \"absolute\", insetInlineStart: \"50%\", top: \"50%\", width: 5, height: index % 2 ? 8 : 5,\n                background: colors[index % colors.length], borderRadius: index % 2 ? 1 : 3,\n                \"--kinely-confetti-x\": `${Math.cos(angle) * radius}px`, \"--kinely-confetti-y\": `${Math.sin(angle) * radius}px`,\n              } as CSSProperties} />;\n          })}\n        </span>}\n      </button>\n      <span role=\"status\" style={{\n        position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\",\n      }}>{activations ? `Celebrated ${activations} ${activations === 1 ? \"time\" : \"times\"}.` : \"\"}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "confetti",
+      "feedback"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
