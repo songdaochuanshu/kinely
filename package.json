@@ -8,6 +8,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.0",
+    "playwright": "^1.66.1",
     "typescript": "^5.8.0",
     "vite": "^6.3.0"
   },
@@ -20,7 +21,8 @@
     "prebuild": "node scripts/generate-registry.mjs",
     "predev": "node scripts/generate-registry.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p workers/analytics/tsconfig.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p workers/analytics/tsconfig.json",
+    "test:patrol": "node scripts/ci-patrol.mjs"
   },
   "type": "module",
   "version": "0.1.0"

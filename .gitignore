@@ -8,3 +8,5 @@ dist/
 .admin-token.local
 screenshots/
 TASK-antigravity-36.md
+test-results/
+playwright-report/
