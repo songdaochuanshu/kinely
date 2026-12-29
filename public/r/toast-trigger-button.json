@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-trigger-button",
+  "type": "registry:ui",
+  "title": "Toast Trigger Button",
+  "description": "A trigger shows a dismissible status message in a reserved inline slot.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/toast-trigger-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface ToastTriggerButtonProps {\n  label?: string;\n  message?: string;\n  duration?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst button: CSSProperties = {\n  color: \"inherit\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", cursor: \"pointer\",\n  font: \"inherit\", padding: \"5px 7px\", borderRadius: 7, background: \"transparent\",\n  border: \"1px solid color-mix(in srgb, currentColor 36%, transparent)\",\n};\n\nexport default function ToastTriggerButton({\n  label = \"Show notification\", message = \"Draft saved\", duration = 0, className, style,\n}: ToastTriggerButtonProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const trigger = useRef<HTMLButtonElement>(null);\n  const sequence = useRef(0);\n  const [toast, setToast] = useState(0);\n  const [visible, setVisible] = useState(false);\n  const [busy, setBusy] = useState(false);\n  const [hovered, setHovered] = useState(false);\n  const [foreground, setForeground] = useState(true);\n  const timeout = Number.isFinite(duration) && duration > 0 ? Math.min(30000, Math.max(2000, duration)) : 0;\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element) return;\n    const observer = typeof IntersectionObserver === \"undefined\" ? null : new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    if (observer) observer.observe(element);\n    else setVisible(true);\n    const update = () => setForeground(!document.hidden);\n    update();\n    document.addEventListener(\"visibilitychange\", update);\n    return () => {\n      observer?.disconnect();\n      document.removeEventListener(\"visibilitychange\", update);\n    };\n  }, []);\n\n  useEffect(() => {\n    if (!toast || !visible || !foreground || busy || hovered || !timeout) return;\n    const id = window.setTimeout(() => setToast(0), timeout);\n    return () => window.clearTimeout(id);\n  }, [toast, visible, foreground, busy, hovered, timeout]);\n\n  return (\n    <div ref={root} className={className} onFocus={() => setBusy(true)} onBlur={event => {\n      if (!event.currentTarget.contains(event.relatedTarget)) setBusy(false);\n    }} onPointerEnter={event => { if (event.pointerType !== \"touch\") setHovered(true); }} onPointerLeave={() => setHovered(false)}\n      style={{ display: \"grid\", justifyItems: \"start\", gap: 6, minWidth: 0, maxWidth: \"min(100%, 20rem)\", ...style }}>\n      <button ref={trigger} type=\"button\" style={button} onClick={() => setToast(++sequence.current)}>{label}</button>\n      <div aria-hidden={!toast || undefined} style={{\n        visibility: toast ? \"visible\" : \"hidden\", display: \"flex\", alignItems: \"center\", gap: 5, width: \"100%\", minWidth: 0,\n        padding: 6, borderRadius: 8, border: \"1px solid color-mix(in srgb, currentColor 31%, transparent)\",\n        color: \"CanvasText\", background: \"color-mix(in srgb, Canvas 88%, #5f9b87)\",\n      }}>\n        <span aria-hidden=\"true\" style={{ fontWeight: 800 }}>✓</span>\n        <span style={{ minWidth: 0, flex: 1, overflowWrap: \"anywhere\", fontSize: \".84em\" }}>{message}</span>\n        <button type=\"button\" aria-label=\"Dismiss notification\" tabIndex={toast ? 0 : -1}\n          style={{ ...button, lineHeight: 1 }} onClick={() => { trigger.current?.focus(); setToast(0); }}>×</button>\n      </div>\n      <span role=\"status\" style={{\n        position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\",\n      }}>{toast > 0 && <span key={toast}>{message}</span>}</span>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "toast",
+      "status"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

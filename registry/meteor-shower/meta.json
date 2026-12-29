@@ -1,0 +1,49 @@
+{
+  "slug": "meteor-shower",
+  "name": "Meteor Shower",
+  "category": "hero",
+  "tags": [
+    "background",
+    "meteor",
+    "svg"
+  ],
+  "description": {
+    "en": "Diagonal light trails cross a dark or light hero backdrop at staggered speeds.",
+    "zh": "斜向光轨以不同速度穿过背景，适配深浅色主题。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": 18,
+      "description": "Number of trails.",
+      "control": {
+        "kind": "range",
+        "min": 4,
+        "max": 34,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 218,
+      "description": "Base trail hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

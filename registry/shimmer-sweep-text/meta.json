@@ -1,0 +1,58 @@
+{
+  "slug": "shimmer-sweep-text",
+  "name": "Shimmer Sweep Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "shimmer",
+    "gradient"
+  ],
+  "description": {
+    "en": "A narrow highlight sweeps through the text while its base remains readable.",
+    "zh": "狭窄的亮带扫过字形，正文始终保持可读。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Light across the type",
+      "description": "Visible text.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 176,
+      "description": "Highlight hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 4.6,
+      "description": "Seconds per sweep.",
+      "control": {
+        "kind": "range",
+        "min": 2.5,
+        "max": 16,
+        "step": 0.1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

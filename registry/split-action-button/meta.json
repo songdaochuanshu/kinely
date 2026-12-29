@@ -1,0 +1,43 @@
+{
+  "slug": "split-action-button",
+  "name": "Split Action Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "actions",
+    "disclosure"
+  ],
+  "description": {
+    "en": "Pairs a primary action with a separate keyboard-accessible disclosure of alternatives.",
+    "zh": "将主操作与可用键盘独立展开的备选操作组合在一起。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Save draft",
+      "description": "Primary action label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "alternativesLabel",
+      "type": "string",
+      "default": "Other save options",
+      "description": "Accessible alternatives trigger label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

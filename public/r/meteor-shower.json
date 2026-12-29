@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meteor-shower",
+  "type": "registry:ui",
+  "title": "Meteor Shower",
+  "description": "Diagonal light trails cross a dark or light hero backdrop at staggered speeds.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/meteor-shower.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface MeteorShowerProps {\n  count?: number;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function MeteorShower({ count = 18, hue = 218, className, style }: MeteorShowerProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const gradient = useId();\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const total = Number.isFinite(count) ? Math.max(4, Math.min(34, Math.round(count))) : 18;\n  const tint = Number.isFinite(hue) ? hue : 218;\n\n  return (\n    <div ref={root} className={className} aria-hidden=\"true\" data-kinely-meteors={visible ? \"active\" : \"paused\"} style={{\n      position: \"absolute\", inset: 0, pointerEvents: \"none\", overflow: \"hidden\",\n      background: `radial-gradient(ellipse at 65% 26%, hsl(${tint} 64% 51% / .16), transparent 68%)`, ...style,\n    }}>\n      <style>{`\n        .kinely-meteor-trail { animation: kinely-meteor-flight 4.8s linear infinite; }\n        [data-kinely-meteors=\"paused\"] .kinely-meteor-trail { animation-play-state: paused; }\n        @keyframes kinely-meteor-flight {\n          0%, 73%, 100% { opacity: 0; transform: translate(-68px, -38px); }\n          15% { opacity: .88; }\n          61% { opacity: 0; transform: translate(92px, 53px); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-meteor-trail { animation: none; opacity: .56; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 720 320\" preserveAspectRatio=\"xMidYMid slice\">\n        <defs>\n          <linearGradient id={gradient}>\n            <stop stopColor={`hsl(${tint} 68% 53%)`} stopOpacity=\"0\" />\n            <stop offset=\"1\" stopColor={`color-mix(in srgb, CanvasText 42%, hsl(${tint} 69% 57%))`} />\n          </linearGradient>\n        </defs>\n        {Array.from({ length: total }, (_, i) => {\n          const x = (i * 163 + 39) % 765 - 24;\n          const y = (i * 69 + 34) % 299;\n          const span = 24 + (i * 11 % 71);\n          return <path key={i} className=\"kinely-meteor-trail\" d={`M${x} ${y} l${span} ${span * .57}`}\n            fill=\"none\" stroke={`url(#${gradient})`} strokeWidth={i % 5 === 0 ? 2.3 : 1.2} strokeLinecap=\"round\"\n            style={{ animationDelay: `${-.37 * i}s`, animationDuration: `${3.65 + (i % 7) * .43}s` }} />;\n        })}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "meteor",
+      "svg"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

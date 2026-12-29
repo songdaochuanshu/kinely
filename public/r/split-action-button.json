@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-action-button",
+  "type": "registry:ui",
+  "title": "Split Action Button",
+  "description": "Pairs a primary action with a separate keyboard-accessible disclosure of alternatives.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/split-action-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface SplitAction {\n  id: string;\n  label: string;\n  onSelect?: () => void;\n}\nexport interface SplitActionButtonProps {\n  label?: string;\n  alternativesLabel?: string;\n  actions?: readonly SplitAction[];\n  onPrimary?: () => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly SplitAction[] = [\n  { id: \"text\", label: \"Save as text\" }, { id: \"archive\", label: \"Save as archive\" },\n];\nconst button: CSSProperties = {\n  color: \"inherit\", font: \"inherit\", cursor: \"pointer\", background: \"transparent\", borderRadius: 7,\n  border: \"1px solid color-mix(in srgb, currentColor 42%, transparent)\", padding: \"5px 7px\",\n  minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n};\n\nexport default function SplitActionButton({\n  label = \"Save draft\", alternativesLabel = \"Other save options\", actions = sample, onPrimary, className, style,\n}: SplitActionButtonProps) {\n  const id = useId();\n  const trigger = useRef<HTMLButtonElement>(null);\n  const [open, setOpen] = useState(false);\n  const [status, setStatus] = useState(\"\");\n  const expanded = open && actions.length > 0;\n\n  const choose = (name: string, action?: () => void) => {\n    try {\n      action?.();\n      setStatus(`Selected: ${name}`);\n    } catch {\n      setStatus(`Action failed: ${name}`);\n    }\n  };\n\n  return (\n    <div className={className} onBlur={event => {\n      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);\n    }} onKeyDown={event => {\n      if (event.key === \"Escape\" && expanded) {\n        event.stopPropagation();\n        setOpen(false);\n        trigger.current?.focus();\n      }\n    }} style={{ display: \"grid\", minWidth: 0, maxWidth: \"100%\", gap: 4, ...style }}>\n      <div style={{ display: \"flex\", alignItems: \"stretch\", gap: 3, justifyContent: \"center\" }}>\n        <button type=\"button\" onClick={() => { setOpen(false); choose(label, onPrimary); }} style={button}>{label}</button>\n        <button ref={trigger} type=\"button\" disabled={!actions.length} aria-label={alternativesLabel}\n          aria-expanded={expanded} aria-controls={id} onClick={() => setOpen(!open)} style={button}>\n          <span aria-hidden=\"true\">{expanded ? \"▴\" : \"▾\"}</span>\n        </button>\n      </div>\n      <ul id={id} aria-hidden={!expanded || undefined} style={{\n        display: \"flex\", flexWrap: \"wrap\", gap: 4, listStyle: \"none\", margin: 0, padding: 0, justifyContent: \"center\",\n        visibility: expanded ? \"visible\" : \"hidden\",\n      }}>\n        {actions.map(action => <li key={action.id} style={{ minWidth: 0 }}>\n          <button type=\"button\" tabIndex={expanded ? 0 : -1} style={{ ...button, fontSize: \".82em\" }} onClick={() => {\n            setOpen(false);\n            trigger.current?.focus();\n            choose(action.label, action.onSelect);\n          }}>{action.label}</button>\n        </li>)}\n      </ul>\n      <p role=\"status\" style={{ margin: 0, minHeight: \"1.45em\", overflowWrap: \"anywhere\", fontSize: \".8em\" }}>{status}</p>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "actions",
+      "disclosure"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

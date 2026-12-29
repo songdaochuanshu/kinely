@@ -1,0 +1,46 @@
+{
+  "slug": "stacked-area-chart",
+  "name": "Stacked Area Chart",
+  "category": "data",
+  "tags": [
+    "chart",
+    "area",
+    "composition"
+  ],
+  "description": {
+    "en": "Stacks nonnegative series over time, with values available as a chart description.",
+    "zh": "将非负时间序列堆叠成面积图，并提供可访问的数值说明。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Weekly activity mix",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 174,
+      "description": "Starting series hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

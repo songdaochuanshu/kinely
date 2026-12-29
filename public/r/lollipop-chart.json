@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lollipop-chart",
+  "type": "registry:ui",
+  "title": "Lollipop Chart",
+  "description": "Plots signed values as horizontal stems from zero and shows every value alongside.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/lollipop-chart.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface LollipopChartValue {\n  label: string;\n  value: number;\n}\nexport interface LollipopChartProps {\n  title?: string;\n  values?: readonly LollipopChartValue[];\n  sortByValue?: boolean;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly LollipopChartValue[] = [\n  { label: \"Alpha\", value: 62 }, { label: \"Beta\", value: -19 }, { label: \"Gamma\", value: 35 }, { label: \"Delta\", value: 48 },\n];\nconst format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 5, notation: \"compact\" });\n\nexport default function LollipopChart({\n  title = \"Change by group\", values = sample, sortByValue = false, className, style,\n}: LollipopChartProps) {\n  const root = useRef<HTMLElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const data = values.filter(({ value }) => Number.isFinite(value));\n  if (sortByValue) data.sort((a, b) => b.value - a.value);\n  const scale = data.reduce((max, entry) => Math.max(max, Math.abs(entry.value)), 1);\n  const min = data.reduce((min, entry) => Math.min(min, entry.value / scale), 0);\n  const max = data.reduce((max, entry) => Math.max(max, entry.value / scale), 0);\n  const x = (value: number) => max === min ? 90 : 7 + 166 * (value / scale - min) / (max - min);\n\n  return (\n    <figure ref={root} className={className} data-kinely-lollipop-chart={visible ? \"active\" : \"paused\"} style={{\n      margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        .kinely-lollipop-chart-stem { animation: kinely-lollipop-chart-draw 600ms ease-out both; }\n        [data-kinely-lollipop-chart=\"paused\"] .kinely-lollipop-chart-stem { animation-play-state: paused; }\n        @keyframes kinely-lollipop-chart-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-lollipop-chart-stem { animation: none; } }\n      `}</style>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {data.length ? <ul style={{\n        display: \"grid\", gap: 4, padding: 0, margin: \"5px 0 0\", listStyle: \"none\", fontSize: \".82em\",\n      }}>\n        {data.map(({ label, value }, index) => {\n          const color = value < 0 ? \"#a96852\" : \"#468d77\";\n          return <li key={index} style={{\n            display: \"grid\", gridTemplateColumns: \"minmax(0, 30%) minmax(0, 1fr) minmax(0, 4ch)\", gap: 5, alignItems: \"center\",\n          }}>\n            <span>{label}</span>\n            <svg aria-hidden=\"true\" width=\"100%\" viewBox=\"0 0 180 14\" style={{ display: \"block\" }}>\n              <path d={`M7 7H173 M${x(0)} 1V13`} stroke=\"currentColor\" opacity={.24} fill=\"none\" />\n              <path className=\"kinely-lollipop-chart-stem\" pathLength={1} d={`M${x(0)} 7H${x(value)}`} stroke={color}\n                strokeWidth={1.75} style={{ animationDelay: `${Math.min(420, 55 * index)}ms` }} />\n              <circle cx={x(value)} cy={7} r={4} fill={value < 0 ? \"Canvas\" : color} stroke={color} strokeWidth={1.4} />\n            </svg>\n            <strong style={{ textAlign: \"end\", fontVariantNumeric: \"tabular-nums\" }}>{format.format(value)}</strong>\n          </li>;\n        })}\n      </ul> : <p style={{ margin: \"4px 0 0\" }}>No values to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "lollipop",
+      "signed"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

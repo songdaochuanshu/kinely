@@ -1,0 +1,46 @@
+{
+  "slug": "reveal-lines-text",
+  "name": "Reveal Lines Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "reveal",
+    "mask"
+  ],
+  "description": {
+    "en": "Separate lines are revealed through a staggered wipe while retaining their layout.",
+    "zh": "多行文字依次经由遮罩揭开，始终保持原有占位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "A change of scene | in two lines",
+      "description": "Wording split at pipes or line breaks.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": 120,
+      "description": "Delay between lines, in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 350,
+        "step": 5
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

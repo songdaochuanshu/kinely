@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban-card",
+  "type": "registry:ui",
+  "title": "Kanban Card",
+  "description": "A compact board summary with responsive lanes, task tags, and optional links.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/kanban-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface KanbanItem {\n  id: string;\n  title: string;\n  tag?: string;\n  href?: string;\n}\nexport interface KanbanLane {\n  id: string;\n  title: string;\n  items: readonly KanbanItem[];\n}\nexport interface KanbanCardProps {\n  title?: string;\n  showCounts?: boolean;\n  lanes?: readonly KanbanLane[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly KanbanLane[] = [\n  { id: \"planned\", title: \"Planned\", items: [{ id: \"icons\", title: \"Audit icons\", tag: \"Design\" }] },\n  { id: \"working\", title: \"In progress\", items: [{ id: \"layout\", title: \"Review layout\", tag: \"Web\" }] },\n  { id: \"done\", title: \"Done\", items: [{ id: \"copy\", title: \"Check labels\", tag: \"Content\" }] },\n];\n\nexport default function KanbanCard({\n  title = \"Studio board\", showCounts = true, lanes = sample, className, style,\n}: KanbanCardProps) {\n  return (\n    <article className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: 11, borderRadius: 12,\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\", ...style,\n    }}>\n      <h3 style={{ margin: \"0 0 7px\", fontSize: \"1em\" }}>{title}</h3>\n      {lanes.length ? <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(min(100%, 77px), 1fr))\", gap: 5 }}>\n        {lanes.map(({ id, title: name, items }) => <section key={id} aria-label={name} style={{\n          minWidth: 0, padding: 5, borderRadius: 7, background: \"color-mix(in srgb, currentColor 7%, transparent)\",\n        }}>\n          <h4 style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"baseline\", justifyContent: \"space-between\",\n            gap: \"2px 4px\", fontSize: \".78em\", margin: \"0 0 5px\" }}>\n            <span>{name}</span>{showCounts && <span style={{ fontVariantNumeric: \"tabular-nums\" }}>{items.length}</span>}\n          </h4>\n          {items.length ? <ul style={{ listStyle: \"none\", padding: 0, margin: 0, display: \"grid\", gap: 3 }}>\n            {items.map(item => <li key={item.id} style={{\n              minWidth: 0, padding: \"4px 5px\", fontSize: \".78em\", borderRadius: 5, background: \"Canvas\", color: \"CanvasText\",\n            }}>\n              {item.href ? <a href={item.href} style={{ color: \"inherit\" }}>{item.title}</a> : <strong>{item.title}</strong>}\n              {item.tag && <div style={{ fontSize: \".83em\" }}>{item.tag}</div>}\n            </li>)}\n          </ul> : <p style={{ margin: 0, fontSize: \".76em\" }}>No cards</p>}\n        </section>)}\n      </div> : <p style={{ margin: 0 }}>No lanes yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "kanban",
+      "tasks"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
