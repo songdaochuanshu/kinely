@@ -1,0 +1,66 @@
+{
+  "slug": "hold-to-confirm-button",
+  "name": "Hold to Confirm Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "hold",
+    "confirm",
+    "progress",
+    "accessible"
+  ],
+  "description": {
+    "en": "A deliberate press-and-hold confirmation button with a clear progress ring, early-release cancellation, accessible status feedback, and keyboard support.",
+    "zh": "需要持续按住才会确认的按钮，带清晰进度环、提前松开取消、无障碍状态提示与键盘支持。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Hold to confirm",
+      "description": "Button label shown before and during the hold.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "default": "Confirmed",
+      "description": "Button label and live status shown after the hold completes.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "default": 900,
+      "description": "Continuous hold time required, in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 300,
+        "max": 3000,
+        "step": 100
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable pointer and keyboard interaction.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

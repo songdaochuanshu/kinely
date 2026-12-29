@@ -1,0 +1,69 @@
+{
+  "slug": "vertical-text-marquee",
+  "name": "Vertical Text Marquee",
+  "category": "text",
+  "tags": [
+    "text",
+    "marquee",
+    "vertical",
+    "motion",
+    "accessible"
+  ],
+  "description": {
+    "en": "A clipped vertical phrase rail that scrolls upward in a seamless loop, pauses when not visible, and becomes still for reduced motion.",
+    "zh": "在裁切轨道中循环向上滚动的短句文字条；离开视口时暂停，并在减少动态效果偏好下显示静态文字。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Make room for what matters",
+      "description": "Short phrase in the rail; empty text falls back to a readable generic phrase.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": 8,
+      "description": "Loop duration in seconds; runtime values are limited to 1–120 seconds.",
+      "control": {
+        "kind": "range",
+        "min": 2,
+        "max": 30,
+        "step": 1
+      }
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": false,
+      "description": "Reverse direction so the phrase moves downward.",
+      "control": {
+        "kind": "toggle"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 56,
+      "description": "Rail height in pixels; runtime values are limited to 24–512 pixels.",
+      "control": {
+        "kind": "range",
+        "min": 32,
+        "max": 128,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

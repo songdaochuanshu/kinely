@@ -1,0 +1,70 @@
+{
+  "slug": "mini-calendar-heat",
+  "name": "Mini Calendar Heat",
+  "category": "data",
+  "tags": [
+    "calendar",
+    "heatmap",
+    "contributions",
+    "data",
+    "responsive",
+    "accessible"
+  ],
+  "description": {
+    "en": "A compact contribution-style calendar with deterministic seeded pseudo-activity, quiet weekday markers, and a clear five-step intensity legend.",
+    "zh": "紧凑的贡献日历热度网格，以固定种子生成确定性伪数据，配有轻量星期标记和清晰的五级强度图例。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "weeks",
+      "type": "number",
+      "default": 12,
+      "description": "Number of displayed weeks, rounded and clamped from 1 to 52.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 52,
+        "step": 1
+      }
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": 17,
+      "description": "Integer seed for the stable pseudo-activity pattern.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 9999,
+        "step": 1
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Activity",
+      "description": "Short visible label and accessible calendar name.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the less-to-more five-level intensity legend.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "neon-sign-text",
+  "name": "Neon Sign Text",
+  "category": "text",
+  "tags": [
+    "neon",
+    "text",
+    "glow",
+    "flicker",
+    "typography"
+  ],
+  "description": {
+    "en": "Semantic text styled as a neon sign with a restrained multi-ring glow and optional slow, gentle flicker that pauses offscreen.",
+    "zh": "将语义化文本呈现为霓虹灯牌效果，带克制的多层光晕与可选的缓慢轻微闪烁，并在离屏时暂停。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "NEON SIGN",
+      "description": "Text content rendered as ordinary accessible HTML text.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#7df9ff",
+      "description": "CSS color for the neon tube and layered glow.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "flicker",
+      "type": "boolean",
+      "default": false,
+      "description": "Enable a subtle, slow glow variation; reduced-motion users always see a stable glow.",
+      "control": {
+        "kind": "toggle"
+      }
+    },
+    {
+      "name": "weight",
+      "type": "number",
+      "default": 700,
+      "description": "Font weight, clamped to the CSS range 100–900.",
+      "control": {
+        "kind": "range",
+        "min": 100,
+        "max": 900,
+        "step": 100
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

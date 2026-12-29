@@ -1,0 +1,75 @@
+{
+  "slug": "image-parallax-card",
+  "name": "Image Parallax Card",
+  "category": "scroll",
+  "tags": [
+    "image",
+    "parallax",
+    "card",
+    "editorial",
+    "reduced-motion"
+  ],
+  "description": {
+    "en": "An image-led editorial card with a CSS/SVG fallback illustration and gentle, image-only pointer and scroll parallax.",
+    "zh": "以图像为主的编辑式卡片，带 CSS/SVG 备用插画与轻柔的纯图像指针、滚动视差效果。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "imageUrl",
+      "type": "string",
+      "default": "",
+      "description": "Optional image URL; the procedural illustration is shown when empty or when loading fails.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "A quieter horizon",
+      "description": "Card heading rendered below the artwork.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "default": "A little room to look, linger, and let the details come forward.",
+      "description": "Supporting caption rendered below the heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": 12,
+      "description": "Maximum pointer-driven image travel in pixels (clamped from 0 to 32).",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 32,
+        "step": 1
+      }
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": 280,
+      "description": "Artwork height in pixels when numeric, or a valid CSS length such as 18rem.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

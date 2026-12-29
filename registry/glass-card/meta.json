@@ -1,0 +1,63 @@
+{
+  "slug": "glass-card",
+  "name": "Glass Card",
+  "category": "cards",
+  "tags": [
+    "glass",
+    "category",
+    "card",
+    "translucent",
+    "theme-aware"
+  ],
+  "description": {
+    "en": "A theme-adaptive glass-effect content card with a luminous edge, compact eyebrow, heading, supporting copy, and optional static action label.",
+    "zh": "主题自适应的玻璃质感内容卡片，带微光边缘、眉题、标题、说明文字和可选的静态操作标签。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "default": "FEATURED CATEGORY",
+      "description": "Small category label shown above the title; an empty string hides it.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Thoughtful by design",
+      "description": "Primary card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "A clear, considered space for the ideas and details that matter.",
+      "description": "Supporting card copy.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "default": "",
+      "description": "Optional static action label; it is visual text, not a button and needs no callback.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

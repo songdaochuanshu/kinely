@@ -1,0 +1,58 @@
+{
+  "slug": "fade-edge-list",
+  "name": "Fade Edge List",
+  "category": "scroll",
+  "tags": [
+    "list",
+    "scroll",
+    "fade",
+    "overflow",
+    "keyboard",
+    "accessible"
+  ],
+  "description": {
+    "en": "A contained, keyboard-scrollable list with top and bottom fade edges shown only while more content remains in that direction.",
+    "zh": "带有上下渐隐边缘的独立滚动列表，仅在对应方向仍有更多内容时显示渐隐提示，并支持键盘滚动。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": "Understand the essentials,Keep important details close,Make room for the next idea,Return to what matters,Share a clear direction,Build a thoughtful finish",
+      "description": "Comma-separated text labels for the list rows.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": 240,
+      "description": "Scroll viewport height in pixels, or a valid CSS height string.",
+      "control": {
+        "kind": "range",
+        "min": 120,
+        "max": 480,
+        "step": 20
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Scrollable list",
+      "description": "Accessible name announced for the scrollable region.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
