@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-matrix-wave",
+  "type": "registry:ui",
+  "title": "Dot Matrix Wave",
+  "description": "A stepped brightness wave crosses an LED-like dot matrix.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/dot-matrix-wave.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface DotMatrixWaveProps {\n  columns?: number;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function DotMatrixWave({ columns = 16, hue = 189, className, style }: DotMatrixWaveProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const count = Number.isFinite(columns) ? Math.min(24, Math.max(7, Math.round(columns))) : 16;\n  const tone = Number.isFinite(hue) ? hue : 189;\n\n  return (\n    <div ref={root} aria-hidden=\"true\" className={className} data-kinely-dot-matrix={visible ? \"active\" : \"paused\"} style={{\n      position: \"absolute\", inset: 0, overflow: \"hidden\", pointerEvents: \"none\", ...style,\n    }}>\n      <style>{`\n        .kinely-matrix-wave-dot { animation: kinely-matrix-wave-scan 6.8s steps(4, end) infinite; }\n        [data-kinely-dot-matrix=\"paused\"] .kinely-matrix-wave-dot { animation-play-state: paused; }\n        @keyframes kinely-matrix-wave-scan { 0%, 65%, 100% { opacity: .24; } 28% { opacity: .91; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-matrix-wave-dot { animation: none; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 720 320\" preserveAspectRatio=\"xMidYMid slice\">\n        {Array.from({ length: count * 8 }, (_, index) => {\n          const row = Math.floor(index / count);\n          const column = index % count;\n          const crest = Math.sin(column * .43) * 1.5 + 3.5;\n          const distance = Math.abs(row - crest);\n          return <circle key={index} className=\"kinely-matrix-wave-dot\" cx={(column + .5) * 720 / count}\n            cy={(row + .5) * 40} r={Math.max(2, 7 - distance * 1.4)} opacity={Math.max(.2, .85 - distance * .18)}\n            fill={`color-mix(in srgb, CanvasText 29%, hsl(${tone + row * 9} 67% 52%))`}\n            style={{ animationDelay: `${-(.24 * column + distance * .68)}s` }} />;\n        })}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "hero",
+      "dots",
+      "matrix"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "expandable-list-card",
+  "name": "Expandable List Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "details",
+    "list"
+  ],
+  "description": {
+    "en": "Native disclosures expand independently inside a fixed-height list pane.",
+    "zh": "各条原生折叠项可独立展开，外层列表窗格保持固定高度。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Studio visit",
+      "description": "Card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 151,
+      "description": "List pane height in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 96,
+        "max": 240,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

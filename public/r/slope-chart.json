@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slope-chart",
+  "type": "registry:ui",
+  "title": "Slope Chart",
+  "description": "Slope lines show changes between two observations, alongside a readable value table.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/slope-chart.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface SlopeSeries {\n  label: string;\n  before: number;\n  after: number;\n}\nexport interface SlopeChartProps {\n  title?: string;\n  beforeLabel?: string;\n  afterLabel?: string;\n  series?: readonly SlopeSeries[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly SlopeSeries[] = [\n  { label: \"Search\", before: 41, after: 68 },\n  { label: \"Browse\", before: 56, after: 59 },\n  { label: \"Export\", before: 73, after: 46 },\n  { label: \"Share\", before: 28, after: 37 },\n];\nconst format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6, notation: \"compact\" });\nconst colors = [\"#418b72\", \"#626fb0\", \"#a85d45\", \"#98648b\"];\nconst cell: CSSProperties = {\n  padding: \"3px 5px\", textAlign: \"start\", borderBlockEnd: \"1px solid color-mix(in srgb, currentColor 17%, transparent)\",\n};\n\nexport default function SlopeChart({\n  title = \"Changes across a release\", beforeLabel = \"Before\", afterLabel = \"After\", series = sample, className, style,\n}: SlopeChartProps) {\n  const data = series.filter(({ before, after }) => Number.isFinite(before) && Number.isFinite(after));\n  const scale = data.reduce((max, entry) => Math.max(max, Math.abs(entry.before), Math.abs(entry.after)), 1);\n  const low = data.reduce((min, entry) => Math.min(min, entry.before / scale, entry.after / scale), Infinity);\n  const high = data.reduce((max, entry) => Math.max(max, entry.before / scale, entry.after / scale), -Infinity);\n  const y = (value: number) => low === high ? 52 : 94 - 82 * (value / scale - low) / (high - low);\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {data.length ? <>\n        <svg width=\"100%\" viewBox=\"0 0 320 106\" aria-hidden=\"true\" style={{ display: \"block\", maxHeight: 170 }}>\n          <path d=\"M24 6V100 M296 6V100\" stroke=\"currentColor\" strokeOpacity={.21} />\n          {data.map(({ before, after }, index) => <g key={index} stroke={colors[index % colors.length]} fill=\"Canvas\">\n            <path d={`M24 ${y(before)} L296 ${y(after)}`} fill=\"none\" strokeWidth={2}\n              strokeDasharray={after < before ? \"5 3\" : undefined} />\n            <circle cx={24} cy={y(before)} r={3.4} strokeWidth={1.7} />\n            <circle cx={296} cy={y(after)} r={3.4} strokeWidth={1.7} />\n          </g>)}\n        </svg>\n        <table style={{ width: \"100%\", tableLayout: \"fixed\", borderCollapse: \"collapse\", fontSize: \".8em\" }}>\n          <colgroup><col style={{ width: \"42%\" }} /><col /><col /></colgroup>\n          <thead><tr><th scope=\"col\" style={cell}>Series</th><th scope=\"col\" style={cell}>{beforeLabel}</th>\n            <th scope=\"col\" style={cell}>{afterLabel}</th></tr></thead>\n          <tbody>{data.map(({ label, before, after }, index) => (\n            <tr key={index}>\n              <th scope=\"row\" style={cell}><span aria-hidden=\"true\" style={{ color: colors[index % colors.length] }}>● </span>{label}</th>\n              <td style={cell}>{format.format(before)}</td><td style={cell}>{format.format(after)}</td>\n            </tr>\n          ))}</tbody>\n        </table>\n      </> : <p style={{ margin: \"5px 0 0\" }}>No pairs to compare.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "before-after",
+      "comparison"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

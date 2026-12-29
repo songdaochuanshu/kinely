@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variable-weight-text",
+  "type": "registry:ui",
+  "title": "Variable Weight Text",
+  "description": "Words shift between font weights inside a reserved reading line.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/variable-weight-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface VariableWeightTextProps {\n  text?: string;\n  baseWeight?: number;\n  peakWeight?: number;\n  fontFamily?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nfunction weight(value: number, fallback: number) {\n  return Number.isFinite(value) ? Math.min(950, Math.max(100, value)) : fallback;\n}\n\nexport default function VariableWeightText({\n  text = \"Weight in motion\", baseWeight = 360, peakWeight = 860, fontFamily, className, style,\n}: VariableWeightTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const low = weight(baseWeight, 360);\n  const high = Math.max(low, weight(peakWeight, 860));\n\n  return (\n    <span ref={root} className={className} data-kinely-weight={visible ? \"active\" : \"paused\"} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      \"--kinely-weight-low\": low, \"--kinely-weight-high\": high, ...style,\n      fontFamily: fontFamily || style?.fontFamily || \"Bahnschrift, 'Segoe UI Variable', system-ui, sans-serif\",\n      fontWeight: low,\n    } as CSSProperties}>\n      <style>{`\n        .kinely-variable-word { animation: kinely-variable-weight 4.8s ease-in-out infinite; }\n        [data-kinely-weight=\"paused\"] .kinely-variable-word { animation-play-state: paused; }\n        @keyframes kinely-variable-weight {\n          0%, 100% { font-weight: var(--kinely-weight-low); }\n          49% { font-weight: var(--kinely-weight-high); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-variable-word { animation: none; } }\n      `}</style>\n      {text.match(/\\s+|\\S+/gu)?.map((part, index) => /^\\s/u.test(part) ? part : (\n        <span key={index} style={{\n          display: \"inline-grid\", gridTemplateColumns: \"minmax(0, 1fr)\", verticalAlign: \"baseline\", maxWidth: \"100%\",\n        }}>\n          <span aria-hidden=\"true\" style={{ gridArea: \"1 / 1\", visibility: \"hidden\", fontWeight: high, minWidth: 0 }}>{part}</span>\n          <span className={low < high ? \"kinely-variable-word\" : undefined} style={{\n            gridArea: \"1 / 1\", minWidth: 0, animationDelay: `${Math.max(-2.9, -index * .32)}s`,\n          }}>{part}</span>\n        </span>\n      ))}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "weight",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

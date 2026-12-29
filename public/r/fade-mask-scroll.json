@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fade-mask-scroll",
+  "type": "registry:ui",
+  "title": "Fade Mask Scroll",
+  "description": "A scroll pane masks only the edges that have more content beyond them.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/fade-mask-scroll.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type ReactNode } from \"react\";\n\nexport interface FadeMaskScrollProps {\n  label?: string;\n  height?: number;\n  fade?: number;\n  children?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = <>\n  <p>Start at the south entrance and follow the shaded path along the wall.</p>\n  <p>At the fountain, the path splits. Take the stone steps on the left.</p>\n  <p>Look for the metal sign at the end of the terrace.</p>\n  <p>The workshop door is on your right, just beyond the bench.</p>\n</>;\n\nexport default function FadeMaskScroll({\n  label = \"Workshop directions\", height = 151, fade = 18, children = sample, className, style,\n}: FadeMaskScrollProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const content = useRef<HTMLDivElement>(null);\n  const [edges, setEdges] = useState({ top: false, bottom: false });\n  const size = Number.isFinite(height) ? Math.max(90, Math.min(560, height)) : 151;\n  const depth = Number.isFinite(fade) ? Math.max(0, Math.min(44, fade)) : 18;\n  const measure = () => {\n    const pane = root.current;\n    if (!pane) return;\n    const top = pane.scrollTop > 1;\n    const bottom = pane.scrollHeight - pane.clientHeight - pane.scrollTop > 1;\n    setEdges(previous => previous.top === top && previous.bottom === bottom ? previous : { top, bottom });\n  };\n\n  useEffect(() => {\n    const pane = root.current;\n    if (!pane) return;\n    measure();\n    if (typeof ResizeObserver === \"undefined\") return;\n    const observer = new ResizeObserver(measure);\n    observer.observe(pane);\n    if (content.current) observer.observe(content.current);\n    return () => observer.disconnect();\n  }, [children, size]);\n\n  const mask = depth && (edges.top || edges.bottom) ? `linear-gradient(to bottom, ${edges.top ? \"transparent\" : \"black\"} 0px, black ${depth}px, black calc(100% - ${depth}px), ${edges.bottom ? \"transparent\" : \"black\"} 100%)` : \"none\";\n\n  return (\n    <div className={className} data-kinely-fade-shell=\"\" style={{\n      minWidth: 0, maxWidth: \"100%\", borderRadius: 10,\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\", ...style,\n    }}>\n      <style>{`\n        [data-kinely-fade-shell]:has([data-kinely-fade-mask]:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }\n        @media (forced-colors: active) { [data-kinely-fade-mask] { mask-image: none !important; } }\n      `}</style>\n      <div ref={root} role=\"region\" tabIndex={0} aria-label={label} onScroll={measure} data-kinely-fade-mask=\"\"\n        data-fade-top={edges.top} data-fade-bottom={edges.bottom} style={{\n          height: size, overflowY: \"auto\", overscrollBehaviorY: \"contain\", borderRadius: \"inherit\", maskImage: mask, overflowWrap: \"anywhere\",\n        }}>\n        <div ref={content} style={{ display: \"flow-root\", paddingInline: 10 }}>{children}</div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "scroll",
+      "mask",
+      "overflow"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

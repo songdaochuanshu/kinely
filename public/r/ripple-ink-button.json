@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-ink-button",
+  "type": "registry:ui",
+  "title": "Ripple Ink Button",
+  "description": "A soft ink stain spreads from the pointer or from the center for keyboard activation.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/ripple-ink-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from \"react\";\n\nexport interface RippleInkButtonProps {\n  label?: string;\n  hue?: number;\n  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\ninterface InkSpot {\n  id: number;\n  x: number;\n  y: number;\n  size: number;\n}\n\nexport default function RippleInkButton({ label = \"Place stamp\", hue = 209, onClick, className, style }: RippleInkButtonProps) {\n  const element = useRef<HTMLButtonElement>(null);\n  const sequence = useRef(0);\n  const [ink, setInk] = useState<InkSpot | null>(null);\n\n  useEffect(() => {\n    const button = element.current;\n    if (!button) return;\n    const observer = typeof IntersectionObserver === \"undefined\" ? null : new IntersectionObserver(([entry]) => {\n      if (!entry.isIntersecting) setInk(null);\n    });\n    const preference = matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const clear = () => { if (preference.matches || document.hidden) setInk(null); };\n    observer?.observe(button);\n    preference.addEventListener(\"change\", clear);\n    document.addEventListener(\"visibilitychange\", clear);\n    return () => {\n      observer?.disconnect();\n      preference.removeEventListener(\"change\", clear);\n      document.removeEventListener(\"visibilitychange\", clear);\n    };\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 209;\n\n  return (\n    <button ref={element} type=\"button\" className={className} data-kinely-ripple-ink=\"\" onClick={event => {\n      if (!matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n        const box = event.currentTarget.getBoundingClientRect();\n        const x = event.detail ? event.clientX - box.left : box.width / 2;\n        const y = event.detail ? event.clientY - box.top : box.height / 2;\n        const radius = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));\n        setInk({ id: ++sequence.current, x, y, size: Math.ceil(radius * 2.3) });\n      }\n      onClick?.(event);\n    }} style={{\n      position: \"relative\", isolation: \"isolate\", overflow: \"hidden\", color: \"inherit\", font: \"inherit\",\n      maxWidth: \"100%\", overflowWrap: \"anywhere\", cursor: \"pointer\", padding: \"7px 11px\",\n      borderRadius: 9, border: \"1px solid currentColor\", ...style,\n    }}>\n      <style>{`\n        [data-kinely-ripple-ink] { background: transparent; }\n        [data-kinely-ripple-ink]:active { background: color-mix(in srgb, CanvasText 12%, transparent); }\n        .kinely-ripple-ink-stain { animation: kinely-ink-bloom 530ms cubic-bezier(.2,.55,.38,1) both; }\n        @keyframes kinely-ink-bloom {\n          from { opacity: .88; transform: translate(-50%,-50%) rotate(-13deg) scale(.08,.05); }\n          43% { opacity: .69; }\n          to { opacity: 0; transform: translate(-50%,-50%) rotate(8deg) scale(1); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-ripple-ink-stain { display: none; } }\n      `}</style>\n      {ink && <span key={ink.id} aria-hidden=\"true\" className=\"kinely-ripple-ink-stain\"\n        onAnimationEnd={() => setInk(current => current?.id === ink.id ? null : current)} style={{\n          position: \"absolute\", left: ink.x, top: ink.y, width: ink.size, height: ink.size,\n          zIndex: -1, pointerEvents: \"none\", borderRadius: \"41% 55% 43% 57%\",\n          background: `radial-gradient(ellipse at 42% 46%, hsl(${color} 67% 48% / .49), transparent 65%), radial-gradient(ellipse at 54% 58%, hsl(${color + 38} 70% 53% / .39), transparent 70%)`,\n        }} />}\n      {label}\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "ink",
+      "feedback"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

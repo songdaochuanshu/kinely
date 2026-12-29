@@ -1,0 +1,46 @@
+{
+  "slug": "glitch-slice-text",
+  "name": "Glitch Slice Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "slices",
+    "hover"
+  ],
+  "description": {
+    "en": "Two narrow color slices slip sideways briefly behind readable text.",
+    "zh": "可读正文后方的两道窄色片在悬停时短暂横移。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Signal interrupted",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": 7,
+      "description": "Maximum slice offset in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 18,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

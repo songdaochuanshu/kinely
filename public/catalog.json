@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T21:11:31.417Z",
+  "generatedAt": "2026-12-29T21:42:43.211Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 132,
+  "count": 144,
   "components": [
     {
       "slug": "accordion-card",
@@ -215,6 +215,56 @@
         "hero"
       ],
       "sourceBytes": 4163
+    },
+    {
+      "slug": "aurora-ribbon",
+      "name": "Aurora Ribbon",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "ribbon",
+        "svg"
+      ],
+      "description": {
+        "en": "A single folded ribbon with a bright seam drifts across the hero.",
+        "zh": "带有发光折线的单条折叠丝带缓慢掠过 Hero 背景。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 153,
+          "description": "Starting ribbon hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 0.73,
+          "description": "Ribbon opacity.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3327
     },
     {
       "slug": "aurora-ribbons",
@@ -935,6 +985,62 @@
         "keyboard": true
       },
       "sourceBytes": 4210
+    },
+    {
+      "slug": "calendar-heatmap",
+      "name": "Calendar Heatmap",
+      "category": "data",
+      "tags": [
+        "calendar",
+        "heatmap",
+        "time-series"
+      ],
+      "description": {
+        "en": "A weekday-by-week calendar maps daily values and distinguishes zero from missing data.",
+        "zh": "按周和星期呈现每日数值，区分零值与缺失数据。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Practice calendar",
+          "description": "Chart title.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "default": "2026-06-01",
+          "description": "ISO date within the first visible week.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "weeks",
+          "type": "number",
+          "default": 10,
+          "description": "Number of calendar weeks to show.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 22,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3970
     },
     {
       "slug": "candlestick-mini",
@@ -1892,6 +1998,56 @@
       "sourceBytes": 7133
     },
     {
+      "slug": "dot-matrix-wave",
+      "name": "Dot Matrix Wave",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "dots",
+        "matrix"
+      ],
+      "description": {
+        "en": "A stepped brightness wave crosses an LED-like dot matrix.",
+        "zh": "阶梯式亮度波穿过 LED 风格的点阵。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "default": 16,
+          "description": "Number of dot columns.",
+          "control": {
+            "kind": "range",
+            "min": 7,
+            "max": 24,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 189,
+          "description": "Base dot hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2318
+    },
+    {
       "slug": "download-progress-button",
       "name": "Download Progress Button",
       "category": "buttons",
@@ -2158,6 +2314,53 @@
       "sourceBytes": 7130
     },
     {
+      "slug": "expandable-list-card",
+      "name": "Expandable List Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "details",
+        "list"
+      ],
+      "description": {
+        "en": "Native disclosures expand independently inside a fixed-height list pane.",
+        "zh": "各条原生折叠项可独立展开，外层列表窗格保持固定高度。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Studio visit",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 151,
+          "description": "List pane height in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 96,
+            "max": 240,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2064
+    },
+    {
       "slug": "fade-edge-list",
       "name": "Fade Edge List",
       "category": "scroll",
@@ -2288,6 +2491,65 @@
         "keyboard": true
       },
       "sourceBytes": 4673
+    },
+    {
+      "slug": "fade-mask-scroll",
+      "name": "Fade Mask Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "mask",
+        "overflow"
+      ],
+      "description": {
+        "en": "A scroll pane masks only the edges that have more content beyond them.",
+        "zh": "滚动窗格只在对应方向仍有内容时淡出边缘。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Workshop directions",
+          "description": "Accessible scroll region name.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 151,
+          "description": "Pane height in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 90,
+            "max": 260,
+            "step": 1
+          }
+        },
+        {
+          "name": "fade",
+          "type": "number",
+          "default": 18,
+          "description": "Fade depth in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 44,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2920
     },
     {
       "slug": "fade-words",
@@ -2750,6 +3012,53 @@
         "keyboard": true
       },
       "sourceBytes": 7036
+    },
+    {
+      "slug": "glitch-slice-text",
+      "name": "Glitch Slice Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "slices",
+        "hover"
+      ],
+      "description": {
+        "en": "Two narrow color slices slip sideways briefly behind readable text.",
+        "zh": "可读正文后方的两道窄色片在悬停时短暂横移。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Signal interrupted",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "default": 7,
+          "description": "Maximum slice offset in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 18,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1958
     },
     {
       "slug": "glitch-text",
@@ -3380,6 +3689,62 @@
       "sourceBytes": 9495
     },
     {
+      "slug": "hold-to-delete-button",
+      "name": "Hold to Delete Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "hold",
+        "confirmation"
+      ],
+      "description": {
+        "en": "A held pointer confirms deletion, with a separate two-activation keyboard path.",
+        "zh": "持续按住指针可确认删除，也可用两次明确的键盘激活完成确认。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Delete draft",
+          "description": "Initial label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "holdDuration",
+          "type": "number",
+          "default": 1100,
+          "description": "Pointer hold duration in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 500,
+            "max": 3000,
+            "step": 50
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Disable deletion.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5458
+    },
+    {
       "slug": "horizontal-scroll",
       "name": "Horizontal Scroll",
       "category": "scroll",
@@ -3448,6 +3813,41 @@
         "keyboard": true
       },
       "sourceBytes": 8899
+    },
+    {
+      "slug": "horizontal-scroll-panels",
+      "name": "Horizontal Scroll Panels",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "panels",
+        "snap"
+      ],
+      "description": {
+        "en": "A full-width snap rail shows one panel at a time with previous and next controls.",
+        "zh": "支持滚动吸附的全宽面板轨道，每次呈现一块面板，可用按钮切换。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Working with cut paper",
+          "description": "Heading and accessible region name prefix.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4360
     },
     {
       "slug": "hover-lift-card",
@@ -5700,6 +6100,53 @@
       "sourceBytes": 5060
     },
     {
+      "slug": "ripple-ink-button",
+      "name": "Ripple Ink Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "ink",
+        "feedback"
+      ],
+      "description": {
+        "en": "A soft ink stain spreads from the pointer or from the center for keyboard activation.",
+        "zh": "柔和墨迹从指针位置扩开，用键盘触发时从中心扩开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Place stamp",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 209,
+          "description": "First ink hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3574
+    },
+    {
       "slug": "rotating-badge-text",
       "name": "Rotating Badge Text",
       "category": "text",
@@ -6350,6 +6797,59 @@
         "keyboard": true
       },
       "sourceBytes": 6022
+    },
+    {
+      "slug": "slope-chart",
+      "name": "Slope Chart",
+      "category": "data",
+      "tags": [
+        "chart",
+        "before-after",
+        "comparison"
+      ],
+      "description": {
+        "en": "Slope lines show changes between two observations, alongside a readable value table.",
+        "zh": "用斜线展示两次观测之间的变化，辅以可读的数值表。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Changes across a release",
+          "description": "Chart heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "beforeLabel",
+          "type": "string",
+          "default": "Before",
+          "description": "First observation heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "afterLabel",
+          "type": "string",
+          "default": "After",
+          "description": "Second observation heading.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3326
     },
     {
       "slug": "sparkline-draw",
@@ -7452,6 +7952,62 @@
       "sourceBytes": 8878
     },
     {
+      "slug": "tilt-glare-card",
+      "name": "Tilt Glare Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "tilt",
+        "reflection"
+      ],
+      "description": {
+        "en": "A card tilts slightly while a broad reflection tracks the pointer.",
+        "zh": "卡片随指针轻微倾斜，宽幅反光沿指针移动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Window light",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "default": "A brushed surface gathers light as you move across it.",
+          "description": "Supporting line.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "tilt",
+          "type": "number",
+          "default": 11,
+          "description": "Maximum tilt in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 18,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3272
+    },
+    {
       "slug": "timeline-steps",
       "name": "Timeline Steps",
       "category": "data",
@@ -7810,6 +8366,65 @@
         "keyboard": true
       },
       "sourceBytes": 5627
+    },
+    {
+      "slug": "variable-weight-text",
+      "name": "Variable Weight Text",
+      "category": "text",
+      "tags": [
+        "typography",
+        "weight",
+        "motion"
+      ],
+      "description": {
+        "en": "Words shift between font weights inside a reserved reading line.",
+        "zh": "词语在预留占位内逐步改变字重。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Weight in motion",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "baseWeight",
+          "type": "number",
+          "default": 360,
+          "description": "Resting font weight.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 950,
+            "step": 10
+          }
+        },
+        {
+          "name": "peakWeight",
+          "type": "number",
+          "default": 860,
+          "description": "Maximum font weight.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 950,
+            "step": 10
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2626
     },
     {
       "slug": "vertical-text-marquee",

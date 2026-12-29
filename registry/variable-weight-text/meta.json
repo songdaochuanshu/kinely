@@ -1,0 +1,58 @@
+{
+  "slug": "variable-weight-text",
+  "name": "Variable Weight Text",
+  "category": "text",
+  "tags": [
+    "typography",
+    "weight",
+    "motion"
+  ],
+  "description": {
+    "en": "Words shift between font weights inside a reserved reading line.",
+    "zh": "词语在预留占位内逐步改变字重。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Weight in motion",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "baseWeight",
+      "type": "number",
+      "default": 360,
+      "description": "Resting font weight.",
+      "control": {
+        "kind": "range",
+        "min": 100,
+        "max": 950,
+        "step": 10
+      }
+    },
+    {
+      "name": "peakWeight",
+      "type": "number",
+      "default": 860,
+      "description": "Maximum font weight.",
+      "control": {
+        "kind": "range",
+        "min": 100,
+        "max": 950,
+        "step": 10
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

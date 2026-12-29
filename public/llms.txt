@@ -14,6 +14,8 @@
   Props: label: string = "View details"
 - [Aurora Field](/r/aurora-field.json) — A slow, breathing aurora hero background on canvas. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, gradient, aurora, hero.
   Props: speed: number = 1; intensity: number = 0.8; hue: number = 140
+- [Aurora Ribbon](/r/aurora-ribbon.json) — A single folded ribbon with a bright seam drifts across the hero. Category: hero. Tags: hero, ribbon, svg.
+  Props: hue: number = 153; intensity: number = 0.73
 - [Aurora Ribbons](/r/aurora-ribbons.json) — Crisp silk-like aurora curtains with luminous bottom spines and vertical veil gradients swaying across canvas. Pauses offscreen. Category: hero. Tags: background, aurora, ribbons, canvas, hero.
   Props: ribbons: number = 4; speed: number = 1; hue: number = 118; curtainHeight: number = 74
 - [Avatar Stack Card](/r/avatar-stack-card.json) — A compact team card with stacked avatars, initials fallback, and an accessible overflow count. Category: cards. Tags: avatar, team, people.
@@ -38,6 +40,8 @@
   Props: items: string = "Registry|Buttons|Navigation|Breadcrumb"; separator: "slash" | "chevron" | "dot" = "slash"; collapse: boolean = false
 - [Bubble Scatter](/r/bubble-scatter.json) — An x–y scatter plot with an additional size dimension and a text legend. Category: data. Tags: scatter, size, chart.
   Props: title: string = "Regional activity"; maxRadius: number = 19
+- [Calendar Heatmap](/r/calendar-heatmap.json) — A weekday-by-week calendar maps daily values and distinguishes zero from missing data. Category: data. Tags: calendar, heatmap, time-series.
+  Props: title: string = "Practice calendar"; startDate: string = "2026-06-01"; weeks: number = 10
 - [Candlestick Mini](/r/candlestick-mini.json) — A compact OHLC chart with a readable price range and distinct candle fills. Category: data. Tags: candlestick, ohlc, chart.
   Props: title: string = "Daily price range"; visibleCount: number = 8
 - [Chapter Nav Scroll](/r/chapter-nav-scroll.json) — A chapter rail tracks the active section in a keyboard-scrollable pane. Category: scroll. Tags: scroll, chapter, navigation.
@@ -72,6 +76,8 @@
   Props: values: string = "44,28,18,10"; labels: string = "Core,Motion,Tokens,Utils"; thickness: number = 22; gap: number = 2.5
 - [Dot Grid Wave](/r/dot-grid-wave.json) — A harmonic dot lattice rippling across canvas with subtle pointer disturbance. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, dots, wave, hero.
   Props: spacing: number = 26; amplitude: number = 14; speed: number = 1; hue: number = 92
+- [Dot Matrix Wave](/r/dot-matrix-wave.json) — A stepped brightness wave crosses an LED-like dot matrix. Category: hero. Tags: hero, dots, matrix.
+  Props: columns: number = 16; hue: number = 189
 - [Download Progress Button](/r/download-progress-button.json) — Pairs a download action with determinate or indeterminate progress and retry feedback. Category: buttons. Tags: download, progress, async.
   Props: label: string = "Download report"
 - [Edge Fade Carousel](/r/edge-fade-carousel.json) — A horizontal carousel whose fades indicate where more slides are available. Category: scroll. Tags: carousel, fade, scroll.
@@ -82,10 +88,14 @@
   Props: defaultActive: number = 0; expandRatio: number = 3.2; height: number = 220; hoverExpand: boolean = true
 - [Expandable Card](/r/expandable-card.json) — A compact category disclosure card with an always-visible summary, a user-controlled details panel, and a quick checklist. Category: cards. Tags: category, disclosure, expandable, card, accessible.
   Props: title: string = "Explore this category"; summary: string = "Open this card for a little more detail."; detail: string = "Use this space to share the information that matters."; initiallyOpen: boolean = false
+- [Expandable List Card](/r/expandable-list-card.json) — Native disclosures expand independently inside a fixed-height list pane. Category: cards. Tags: card, details, list.
+  Props: title: string = "Studio visit"; height: number = 151
 - [Fade Edge List](/r/fade-edge-list.json) — A contained, keyboard-scrollable list with top and bottom fade edges shown only while more content remains in that direction. Category: scroll. Tags: list, scroll, fade, overflow, keyboard, accessible.
   Props: items: string = "Understand the essentials,Keep important details close,Make room for the next idea,Return to what matters,Share a clear direction,Build a thoughtful finish"; height: number | string = 240; label: string = "Scrollable list"
 - [Fade In Up](/r/fade-in-up.json) — Staggered scroll-entrance container that eases child items upward sequentially on viewport entry. Instant under reduced motion. Category: scroll. Tags: scroll, fade, stagger, entrance, container.
   Props: distance: number = 22; stagger: number = 90; duration: number = 650; repeat: boolean = false
+- [Fade Mask Scroll](/r/fade-mask-scroll.json) — A scroll pane masks only the edges that have more content beyond them. Category: scroll. Tags: scroll, mask, overflow.
+  Props: label: string = "Workshop directions"; height: number = 151; fade: number = 18
 - [Fade Words](/r/fade-words.json) — Baseline-masked word-by-word rise and fade entrance with zero blur filter overhead. Instant under prefers-reduced-motion. Category: text. Tags: text, words, fade, rise, headline.
   Props: text: string = "Every frame earns its place on screen"; stagger: number = 65; duration: number = 580; repeat: boolean = false
 - [Feature Card](/r/feature-card.json) — Capability card with a geometric SVG icon tile and a pointer-tracking glowing border rim. Illuminates on keyboard focus too. Category: cards. Tags: card, feature, icon, border, glow.
@@ -100,6 +110,8 @@
   Props: value: number = 74; label: string = "FRAME BUDGET"; unit: string = "fps"; duration: number = 1100
 - [Glass Card](/r/glass-card.json) — A theme-adaptive glass-effect content card with a luminous edge, compact eyebrow, heading, supporting copy, and optional static action label. Category: cards. Tags: glass, category, card, translucent, theme-aware.
   Props: eyebrow: string = "FEATURED CATEGORY"; title: string = "Thoughtful by design"; description: string = "A clear, considered space for the ideas and details that matter."; action: string = ""
+- [Glitch Slice Text](/r/glitch-slice-text.json) — Two narrow color slices slip sideways briefly behind readable text. Category: text. Tags: text, slices, hover.
+  Props: text: string = "Signal interrupted"; distance: number = 7
 - [Glitch Text](/r/glitch-text.json) — Precision dual-channel chromatic slice glitch text (lime + teal bands) supporting periodic pulse, hover, or continuous modes. Pauses offscreen. Category: text. Tags: text, glitch, cyber, mono, headline.
   Props: text: string = "SIGNAL // LOCKED"; intensity: number = 4; mode: "pulse" | "hover" | "continuous" = "pulse"; speed: number = 2.8
 - [Glow Button](/r/glow-button.json) — Pill button framed by an orbiting luminous border aura and pointer-tracking sheen. Pauses offscreen, static glow under reduced motion. Category: buttons. Tags: button, glow, aura, cta, hover.
@@ -118,8 +130,12 @@
   Props: before: string = "Ship motion that feels "; highlight: string = "hand-tuned"; after: string = ", never canned."; duration: number = 680
 - [Hold to Confirm Button](/r/hold-to-confirm-button.json) — A deliberate press-and-hold confirmation button with a clear progress ring, early-release cancellation, accessible status feedback, and keyboard support. Category: buttons. Tags: button, hold, confirm, progress, accessible.
   Props: label: string = "Hold to confirm"; confirmLabel: string = "Confirmed"; holdDuration: number = 900; disabled: boolean = false
+- [Hold to Delete Button](/r/hold-to-delete-button.json) — A held pointer confirms deletion, with a separate two-activation keyboard path. Category: buttons. Tags: button, hold, confirmation.
+  Props: label: string = "Delete draft"; holdDuration: number = 1100; disabled: boolean = false
 - [Horizontal Scroll](/r/horizontal-scroll.json) — Horizontal showcase rail supporting pointer drag, mouse-wheel translation, optional scroll snap, and keyboard/button controls. Category: scroll. Tags: scroll, horizontal, drag, carousel, wheel.
   Props: cardCount: number = 6; wheelTranslate: boolean = true; snap: boolean = false; gap: number = 12
+- [Horizontal Scroll Panels](/r/horizontal-scroll-panels.json) — A full-width snap rail shows one panel at a time with previous and next controls. Category: scroll. Tags: scroll, panels, snap.
+  Props: title: string = "Working with cut paper"
 - [Hover Lift Card](/r/hover-lift-card.json) — Tactile surface card rising smoothly on hover or focus with layered ambient shadow and a sweeping top accent rule. Category: cards. Tags: card, hover, elevation, shadow, surface.
   Props: title: string = "Weighted Elevation"; description: string = "Pure transform lift paired with layered ambient shadow and an animated top accent bar."; lift: number = 8; tag: string = "SURFACE // 01"
 - [Icon Morph Button](/r/icon-morph-button.json) — A playback toggle that morphs between play and pause while keeping one accessible name. Category: buttons. Tags: toggle, icon, playback.
@@ -190,6 +206,8 @@
   Props: hue: number = 173; period: number = 13
 - [Ripple Button](/r/ripple-button.json) — Tactile CTA button launching a radial ripple from the exact click point or center on keyboard activation. Clean reduced-motion fallback. Category: buttons. Tags: button, ripple, click, cta, interactive.
   Props: label: string = "Trigger ripple"; variant: "solid" | "outline" | "ghost" = "solid"; duration: number = 620; disabled: boolean = false
+- [Ripple Ink Button](/r/ripple-ink-button.json) — A soft ink stain spreads from the pointer or from the center for keyboard activation. Category: buttons. Tags: button, ink, feedback.
+  Props: label: string = "Place stamp"; hue: number = 209
 - [Rotating Badge Text](/r/rotating-badge-text.json) — An angled stamp turns beside a steady text label. Category: text. Tags: typography, text, motion.
   Props: text: string = "Spring collection"; badge: string = "NEW"
 - [Scale On Scroll](/r/scale-on-scroll.json) — Continuously scales a card or media block up to full size as it approaches viewport center. Detaches scroll listeners offscreen. Category: scroll. Tags: scroll, scale, zoom, viewport, card.
@@ -210,6 +228,8 @@
   Props: label: string = "Copy component"; autoShine: boolean = true; interval: number = 3400; variant: "accent" | "dark" = "accent"
 - [Skeleton Loader](/r/skeleton-loader.json) — GPU-composited loading skeleton (card, list, or profile) with botanical shimmer sweep and loaded-state transition. Pauses offscreen. Category: scroll. Tags: skeleton, loading, shimmer, placeholder, transition.
   Props: layout: "card" | "list" | "profile" = "card"; lines: number = 3; speed: number = 1.6; loaded: boolean = false
+- [Slope Chart](/r/slope-chart.json) — Slope lines show changes between two observations, alongside a readable value table. Category: data. Tags: chart, before-after, comparison.
+  Props: title: string = "Changes across a release"; beforeLabel: string = "Before"; afterLabel: string = "After"
 - [Sparkline Draw](/r/sparkline-draw.json) — SVG telemetry sparkline that draws itself on viewport entry with smooth curves, area wash, and pointer/arrow-key scrubbing. Category: data. Tags: sparkline, chart, svg, line, data.
   Props: points: string = "18,26,22,38,34,52,48,64,59,78,72,91"; duration: number = 1100; smooth: boolean = true; showArea: boolean = true
 - [Speed Dial](/r/speed-dial.json) — A compact action disclosure with a regular tab order and Escape to return to its trigger. Category: buttons. Tags: actions, disclosure, keyboard.
@@ -246,6 +266,8 @@
   Props: words: string = "Sketch | Prototype | Refine"; interval: number = 2400
 - [Tilt Card 3D](/r/tilt-card-3d.json) — Layered 3D perspective card with spring-damped tilt and specular sheen. Idle rAF stops when settled; flat under reduced motion. Category: cards. Tags: card, 3d, tilt, parallax, glare.
   Props: title: string = "Spatial Depth"; subtitle: string = "Layered 3D perspective with spring settle and directional specular sheen."; maxTilt: number = 14; glare: boolean = true
+- [Tilt Glare Card](/r/tilt-glare-card.json) — A card tilts slightly while a broad reflection tracks the pointer. Category: cards. Tags: card, tilt, reflection.
+  Props: title: string = "Window light"; detail: string = "A brushed surface gathers light as you move across it."; tilt: number = 11
 - [Timeline Steps](/r/timeline-steps.json) — An ordered workflow that marks completed, current, and upcoming steps. Category: data. Tags: timeline, steps, workflow.
   Props: title: string = "Release checklist"; currentStep: number = 2
 - [Toggle Switch](/r/toggle-switch.json) — WAI-ARIA switch control with spring-overshoot thumb travel, press stretch feedback, and live mono state indicator. Category: buttons. Tags: switch, toggle, control, form, accessible.
@@ -258,6 +280,8 @@
   Props: text: string = "Hand-tuned motion|Zero runtime bloat|Code you actually own"; speed: number = 65; pause: number = 1800; loop: boolean = true
 - [Underline Draw](/r/underline-draw.json) — Editorial text emphasis with an animated SVG stroke underline (arc, straight, or double) drawn on view or hover/focus. Category: text. Tags: text, underline, svg, link, stroke.
   Props: text: string = "Read the motion spec"; variant: "arc" | "straight" | "double" = "arc"; trigger: "hover" | "view" | "always" = "view"; thickness: number = 3
+- [Variable Weight Text](/r/variable-weight-text.json) — Words shift between font weights inside a reserved reading line. Category: text. Tags: typography, weight, motion.
+  Props: text: string = "Weight in motion"; baseWeight: number = 360; peakWeight: number = 860
 - [Vertical Text Marquee](/r/vertical-text-marquee.json) — A clipped vertical phrase rail that scrolls upward in a seamless loop, pauses when not visible, and becomes still for reduced motion. Category: text. Tags: text, marquee, vertical, motion, accessible.
   Props: text: string = "Make room for what matters"; duration: number = 8; reverse: boolean = false; height: number = 56
 - [Waterfall Chart](/r/waterfall-chart.json) — Shows how signed changes build a running total, with a visible zero line. Category: data. Tags: chart, waterfall, balance.

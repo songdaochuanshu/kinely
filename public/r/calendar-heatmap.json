@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-heatmap",
+  "type": "registry:ui",
+  "title": "Calendar Heatmap",
+  "description": "A weekday-by-week calendar maps daily values and distinguishes zero from missing data.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/calendar-heatmap.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface CalendarHeatmapProps {\n  title?: string;\n  startDate?: string;\n  weeks?: number;\n  values?: Readonly<Record<string, number>>;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst day = 86400000;\nconst initial = \"2026-06-01\";\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"];\nconst label = new Intl.DateTimeFormat(\"en\", { month: \"short\", day: \"numeric\", year: \"numeric\", timeZone: \"UTC\" });\nconst hidden: CSSProperties = {\n  position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\",\n};\nconst asISO = (millis: number) => new Date(millis).toISOString().split(\"T\")[0];\nconst sample = Object.fromEntries(Array.from({ length: 84 }, (_, index) => [\n  asISO(Date.parse(initial) + index * day), (index * 11 + Math.floor(index / 7) * 3) % 13,\n]));\n\nexport default function CalendarHeatmap({\n  title = \"Practice calendar\", startDate = initial, weeks = 10, values = sample, className, style,\n}: CalendarHeatmapProps) {\n  const parsed = /^\\d{4}-\\d{2}-\\d{2}$/u.test(startDate) ? Date.parse(`${startDate}T00:00:00Z`) : NaN;\n  const start = Number.isFinite(parsed) && asISO(parsed) === startDate ? parsed : Date.parse(initial);\n  const monday = start - ((new Date(start).getUTCDay() + 6) % 7) * day;\n  const count = Number.isFinite(weeks) ? Math.max(1, Math.min(22, Math.round(weeks))) : 10;\n  const columns = Array.from({ length: count }, (_, index) => monday + 7 * index * day);\n  const read = (date: number) => {\n    const value = values[asISO(date)];\n    return Number.isFinite(value) && value >= 0 ? value : undefined;\n  };\n  let max = 0;\n  let hasSamples = false;\n  for (const week of columns) {\n    for (let i = 0; i < 7; i++) {\n      const value = read(week + i * day);\n      if (value === undefined) continue;\n      hasSamples = true;\n      max = Math.max(max, value);\n    }\n  }\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      <p style={{ margin: \"2px 0\", fontSize: \".8em\" }}>{label.format(monday)} – {label.format(monday + (count * 7 - 1) * day)}</p>\n      <table style={{ tableLayout: \"fixed\", width: \"100%\", borderCollapse: \"separate\", borderSpacing: \"2px\", fontSize: \".73em\" }}>\n        <caption style={hidden}>{title} by weekday and week</caption>\n        <colgroup><col style={{ width: \"3.2ch\" }} />{columns.map(week => <col key={week} />)}</colgroup>\n        <thead><tr><th scope=\"col\"><span style={hidden}>Weekday</span></th>\n          {columns.map(week => <th key={week} scope=\"col\"><span style={hidden}>Week of {label.format(week)}</span></th>)}\n        </tr></thead>\n        <tbody>{days.map((name, row) => <tr key={name}>\n          <th scope=\"row\" style={{ textAlign: \"start\", fontWeight: 625, padding: 0 }}>{name}</th>\n          {columns.map(week => {\n            const date = week + row * day;\n            const value = read(date);\n            const description = `${label.format(date)}: ${value ?? \"no sample\"}`;\n            const background = value === undefined ? \"transparent\" : value === 0\n              ? \"color-mix(in srgb, currentColor 13%, transparent)\"\n              : `color-mix(in srgb, #448e77 ${18 + 74 * value / max}%, Canvas)`;\n            return <td key={week} title={description} style={{\n              height: 12, padding: 0, borderRadius: 2, background,\n              outline: value === undefined ? \"1px dashed color-mix(in srgb, currentColor 20%, transparent)\" : undefined,\n              outlineOffset: -1,\n            }}><span style={hidden}>{description}</span></td>;\n          })}\n        </tr>)}</tbody>\n      </table>\n      <p style={{ margin: \"4px 0 0\", fontSize: \".76em\" }}>{hasSamples\n        ? `Dashed cells have no sample. Colored cells run from 0 to ${max}.`\n        : \"No samples in this range.\"}</p>\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "calendar",
+      "heatmap",
+      "time-series"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

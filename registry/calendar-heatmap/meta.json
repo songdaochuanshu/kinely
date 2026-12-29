@@ -1,0 +1,55 @@
+{
+  "slug": "calendar-heatmap",
+  "name": "Calendar Heatmap",
+  "category": "data",
+  "tags": [
+    "calendar",
+    "heatmap",
+    "time-series"
+  ],
+  "description": {
+    "en": "A weekday-by-week calendar maps daily values and distinguishes zero from missing data.",
+    "zh": "按周和星期呈现每日数值，区分零值与缺失数据。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Practice calendar",
+      "description": "Chart title.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "startDate",
+      "type": "string",
+      "default": "2026-06-01",
+      "description": "ISO date within the first visible week.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "weeks",
+      "type": "number",
+      "default": 10,
+      "description": "Number of calendar weeks to show.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 22,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

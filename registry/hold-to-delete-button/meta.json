@@ -1,0 +1,55 @@
+{
+  "slug": "hold-to-delete-button",
+  "name": "Hold to Delete Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "hold",
+    "confirmation"
+  ],
+  "description": {
+    "en": "A held pointer confirms deletion, with a separate two-activation keyboard path.",
+    "zh": "持续按住指针可确认删除，也可用两次明确的键盘激活完成确认。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Delete draft",
+      "description": "Initial label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "default": 1100,
+      "description": "Pointer hold duration in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 500,
+        "max": 3000,
+        "step": 50
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable deletion.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

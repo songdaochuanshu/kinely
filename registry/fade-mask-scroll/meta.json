@@ -1,0 +1,58 @@
+{
+  "slug": "fade-mask-scroll",
+  "name": "Fade Mask Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "mask",
+    "overflow"
+  ],
+  "description": {
+    "en": "A scroll pane masks only the edges that have more content beyond them.",
+    "zh": "滚动窗格只在对应方向仍有内容时淡出边缘。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Workshop directions",
+      "description": "Accessible scroll region name.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 151,
+      "description": "Pane height in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 90,
+        "max": 260,
+        "step": 1
+      }
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "default": 18,
+      "description": "Fade depth in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 44,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora-ribbon",
+  "type": "registry:ui",
+  "title": "Aurora Ribbon",
+  "description": "A single folded ribbon with a bright seam drifts across the hero.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/aurora-ribbon.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface AuroraRibbonProps {\n  hue?: number;\n  intensity?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst length = 32;\nconst edge = Array.from({ length: length + 1 }, (_, index) => {\n  const x = -90 + index * 900 / length;\n  const y = 155 + 39 * Math.sin(index * .22) + 19 * Math.cos(index * .47);\n  const fold = 28 + 22 * (1 + Math.sin(index * .37));\n  return { x, lower: y + fold, upper: y - fold * .72 };\n});\n\nexport default function AuroraRibbon({ hue = 153, intensity = .73, className, style }: AuroraRibbonProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const glow = useId();\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 153;\n  const opacity = Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : .73;\n  return (\n    <div ref={root} aria-hidden=\"true\" className={className} data-kinely-aurora-ribbon={visible ? \"active\" : \"paused\"} style={{\n      position: \"absolute\", inset: 0, overflow: \"hidden\", pointerEvents: \"none\", ...style,\n    }}>\n      <style>{`\n        .kinely-aurora-ribbon-mesh { animation: kinely-aurora-ribbon-drift 11s ease-in-out infinite alternate; }\n        [data-kinely-aurora-ribbon=\"paused\"] .kinely-aurora-ribbon-mesh { animation-play-state: paused; }\n        @keyframes kinely-aurora-ribbon-drift {\n          from { transform: translateY(-12px) skewY(-3deg); }\n          to { transform: translateY(14px) skewY(3deg); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-aurora-ribbon-mesh { animation: none; } }\n      `}</style>\n      <svg viewBox=\"0 0 720 320\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid slice\">\n        <defs>\n          <linearGradient id={glow} x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n            <stop offset=\"0\" stopColor=\"white\" stopOpacity={.04} />\n            <stop offset=\".45\" stopColor=\"white\" stopOpacity={.94} />\n            <stop offset=\".68\" stopColor=\"white\" stopOpacity={.65} />\n            <stop offset=\"1\" stopColor=\"white\" stopOpacity={.06} />\n          </linearGradient>\n          <mask id={`${glow}-veil`}><rect x=\"-100\" y=\"0\" width=\"920\" height=\"320\" fill={`url(#${glow})`} /></mask>\n        </defs>\n        <g className=\"kinely-aurora-ribbon-mesh\" mask={`url(#${glow}-veil)`} opacity={opacity}>\n          {edge.slice(0, -1).map((left, index) => {\n            const right = edge[index + 1];\n            const points = `${left.x},${left.upper} ${right.x + .4},${right.upper} ${right.x + .4},${right.lower} ${left.x},${left.lower}`;\n            return <polygon key={index} points={points}\n              fill={`hsl(${color + index * 3.4} 73% ${49 + 11 * Math.sin(index * .46)}% / .72)`} />;\n          })}\n          <polyline points={edge.map(({x, upper, lower}) => `${x},${upper * .43 + lower * .57}`).join(\" \")}\n            stroke={`hsl(${color + 48} 84% 78% / .56)`} strokeWidth={1.7} fill=\"none\" />\n        </g>\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "hero",
+      "ribbon",
+      "svg"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
