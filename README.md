@@ -104,10 +104,18 @@ waitlist form shows an offline state with a mailto fallback, and
 `#/admin` shows "backend not connected" plus a clearly-labelled
 demo-data toggle (12 months of mock data) to preview the dashboard.
 
-### Deploy checklist (owner approval required — not done yet)
+### Deployment status — LIVE (2026-12-29)
 
-> ⚠️ Creating the D1 database uses **1 of the remaining ~3 D1 slots**
-> on the account. Decide before running this.
+- Site: https://kinely.openserve.cloud (Cloudflare Pages, Git-connected
+  to this repo; push to `main` auto-deploys)
+- Admin dashboard: https://kinely.openserve.cloud/#/admin
+  (ADMIN_TOKEN is a Worker secret; the owner keeps a local copy)
+- Analytics Worker `kinely-analytics` on route
+  `kinely.openserve.cloud/api/*`, D1 database `kinely-analytics`
+
+Original deploy checklist (done):
+
+> The D1 database uses 1 slot on the account (approved by the owner).
 
 ```bash
 cd workers/analytics
@@ -121,5 +129,5 @@ wrangler deploy
 # so the site's relative /api/* endpoints work same-origin.
 ```
 
-Until the route exists, the site must not be described as collecting
-analytics — it only will once the Worker is live.
+The Worker is live, so the site is collecting the analytics described
+above.

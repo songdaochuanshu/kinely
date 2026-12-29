@@ -1,4 +1,4 @@
-# Kinely analytics Worker — NOT deployed yet. See README "Admin backend"
+# Kinely analytics Worker — deployed; route kinely.openserve.cloud/api/*
 # for the deploy checklist. Do not run `wrangler deploy` until the owner
 # approves creating the D1 database (it uses 1 D1 slot).
 name = "kinely-analytics"
@@ -12,7 +12,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "kinely-analytics"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "d87239e1-0ea3-4eeb-9716-af5ba4362323"
 
 # Secrets (set with `wrangler secret put <NAME>`, never commit values):
 #   ADMIN_TOKEN  — long random string; the /admin page asks for it
@@ -24,3 +24,5 @@ database_id = "REPLACE_WITH_D1_DATABASE_ID"
 # or bind the Worker to the Pages project. Until then workers_dev gives
 # a *.workers.dev URL for testing, and the site's API endpoints in
 # src/config.ts would need to point at it (CORS allows localhost dev).
+
+routes = [{ pattern = "kinely.openserve.cloud/api/*", zone_name = "openserve.cloud" }]
