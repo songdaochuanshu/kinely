@@ -19,25 +19,13 @@ export function Mcp() {
       </p>
 
       <div className="notice">
-        <strong>{zh ? "状态：规划中，尚未上线。" : "Status: planned, not live yet."}</strong>{" "}
+        <strong>{zh ? "MCP 服务即将推出。" : "MCP is coming soon."}</strong>{" "}
         {zh
-          ? "只读 MCP 服务是 1.5 期能力，验证通过后才会部署。现在没有可用的 MCP 端点——下面是它将提供的工具，以及今天就能用的替代方式。"
-          : "The read-only MCP server is a phase-1.5 item and ships only if validation passes. There is no live MCP endpoint today — below is what it will offer, and what already works instead."}
+          ? "现在就可以复制 AI 提示词、读取 llms.txt 和 catalog.json，或用 shadcn 安装组件。"
+          : "Use Kinely today: copy AI prompts, read llms.txt and catalog.json, or install components with shadcn."}
       </div>
 
-      <h2>{zh ? "计划中的 MCP 工具（只读）" : "Planned MCP tools (read-only)"}</h2>
-      <ul className="tool-list">
-        <li><code>search</code> — {zh ? "按用途、分类、标签搜组件" : "find components by purpose, category, or tag"}</li>
-        <li><code>get_docs</code> — {zh ? "拿一个组件的参数、许可和质量标记" : "props, license, and quality flags for one component"}</li>
-        <li><code>get_source</code> — {zh ? "拿完整的 TSX 源码，直接写进项目" : "the full TSX source, ready to write into a project"}</li>
-      </ul>
-      <p>
-        {zh
-          ? "免费、限流、无需账号。付费鉴权只会在验证通过、真的有 Pro 组件之后才考虑。"
-          : "Free, rate-limited, no account. Paid auth is only on the table after validation passes and a Pro set exists."}
-      </p>
-
-      <h2>{zh ? "今天就能用的" : "What works today"}</h2>
+      <h2>{zh ? "现在就能用" : "Ready to use today"}</h2>
       <ul className="tool-list">
         <li>
           <code>llms.txt</code> — {zh ? "AI 可读的组件索引：" : "AI-readable component index:"}{" "}
@@ -51,7 +39,14 @@ export function Mcp() {
           {zh ? "shadcn 安装（每个组件一条命令），例如：" : "shadcn install, one command per component, e.g."}
           <span className="install-line"><code>{installCommand(catalog[0]?.meta.slug ?? "aurora-field")}</code></span>
         </li>
-        <li>{zh ? "每个组件详情页的「复制 AI 提示词」按钮——把提示词粘给你的 AI 工具即可。" : "The “Copy AI prompt” button on every component page — paste it to your AI tool and it installs the component for you."}</li>
+        <li>{zh ? "每个组件详情页都可以复制 AI 提示词，再粘贴到你的编程助手。" : "Copy the AI prompt on any component page and paste it into your coding assistant."}</li>
+      </ul>
+
+      <h2>{zh ? "即将推出的只读 MCP 工具" : "Read-only MCP tools coming soon"}</h2>
+      <ul className="tool-list">
+        <li><code>search</code> — {zh ? "按用途、分类、标签搜索组件" : "find components by purpose, category, or tag"}</li>
+        <li><code>get_docs</code> — {zh ? "查看组件参数、许可和质量标记" : "view component props, license, and quality flags"}</li>
+        <li><code>get_source</code> — {zh ? "获取完整 TSX 源码" : "get the full TSX source"}</li>
       </ul>
     </main>
   );
@@ -79,11 +74,11 @@ export function Pricing() {
   return (
     <main className="page prose">
       <p className="kicker"><span className="kicker__bar" aria-hidden="true" />{zh ? "定价" : "Pricing"}</p>
-      <h1>{zh ? "现在免费，Pro 还不存在" : "Free now. Pro doesn't exist yet."}</h1>
+      <h1>{zh ? "72 个组件免费开放" : "All 72 components, free to use. Pro is coming soon."}</h1>
       <p className="lede">
         {zh
-          ? "验证期所有组件免费，MIT + Commons Clause：可商用、不可转卖组件本身。我们先看有没有人真的用，再决定要不要做付费版。"
-          : "During validation everything is free under MIT + Commons Clause: use it commercially, don't resell the components themselves. First we find out if anyone actually uses this — then we talk about a paid tier."}
+          ? "免费版包含全部 72 个组件，可用于商业项目。许可为 MIT + Commons Clause；组件本身不可打包转卖。"
+          : "The free plan includes all 72 components for commercial use under MIT + Commons Clause. You may not resell the components themselves as a bundle."}
       </p>
 
       <div className="price-grid">
@@ -91,7 +86,7 @@ export function Pricing() {
           <h2>{zh ? "免费版" : "Free"}</h2>
           <p className="price-card__amount">$0</p>
           <ul>
-            <li>{zh ? "全部验证版组件" : "Every validation component"}</li>
+            <li>{zh ? "全部 72 个组件，完整开放" : "All 72 components, fully available"}</li>
             <li>{zh ? "复制源码 / AI 提示词 / shadcn 安装" : "Copy source, AI prompt, or shadcn install"}</li>
             <li>{zh ? "可商用（MIT + Commons Clause）" : "Commercial use (MIT + Commons Clause)"}</li>
           </ul>
@@ -99,14 +94,9 @@ export function Pricing() {
         </article>
         <article className="price-card">
           <h2>Pro</h2>
-          <p className="price-card__amount">{zh ? "待定" : "TBD"}</p>
-          <ul>
-            <li>{zh ? "更复杂的闭源组件（如果做的话）" : "Heavier, closed components — if we build them"}</li>
-            <li>{zh ? "MCP 鉴权与更高限流" : "MCP auth and higher rate limits"}</li>
-            <li>{zh ? "价格、收款方式都还没定" : "Price and payment method not decided"}</li>
-          </ul>
+          <p className="price-card__amount">{zh ? "敬请期待" : "Coming soon"}</p>
           <p className="price-card__note">
-            {zh ? "不接支付、不收卡。想第一时间知道，留个邮箱进候补名单：" : "No checkout, no cards. Want first word if it happens? Leave an email for the waitlist:"}
+            {zh ? "留下邮箱，获取 Pro 上线消息并加入候补名单：" : "Leave your email for Pro launch updates and join the waitlist:"}
           </p>
           <form className="waitlist" onSubmit={onSubmit}>
             <label htmlFor="waitlist-email">{zh ? "邮箱" : "Email"}</label>
@@ -125,10 +115,10 @@ export function Pricing() {
               </button>
             </div>
             <p className="waitlist-status" role="status" aria-live="polite">
-              {status === "ok" && (zh ? "✓ 已加入。Pro 有消息时第一个通知你。" : "✓ You're on the list. We'll email you first if Pro happens.")}
+              {status === "ok" && (zh ? "✓ 已加入候补。Pro 有更新时我们会通知你。" : "✓ You're on the list. We'll email you when Pro updates are available.")}
               {status === "duplicate" && (zh ? "这个邮箱已经在候补名单里了。" : "That email is already on the waitlist.")}
               {status === "invalid" && (zh ? "邮箱格式看起来不对，再检查一下。" : "That email doesn't look right — check it and retry.")}
-              {status === "offline" && (zh ? "后端还没接上（本地预览时正常）。可以改用邮件加入：" : "Backend not reachable (normal in local preview). Join by email instead:")}
+              {status === "offline" && (zh ? "候补表单暂时不可用，也可以通过邮件加入：" : "The waitlist form is temporarily unavailable. You can join by email instead:")}
             </p>
           </form>
           {status === "offline" && (

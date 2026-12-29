@@ -63,6 +63,10 @@ const pages = [
   { id: "home", hash: "#/", expectText: "Kinely" },
   { id: "admin-demo-en", hash: "#/admin?demo", expectText: "Recent visits" },
   { id: "admin-demo-zh", hash: "?lang=zh#/admin?demo", expectText: "最近访问" },
+  { id: "pricing-en", hash: "?lang=en#/pricing", expectText: "All 72 components, free to use.", forbidText: ["validation", "Pro doesn't exist yet", "TBD"] },
+  { id: "pricing-zh", hash: "?lang=zh#/pricing", expectText: "72 个组件免费开放", forbidText: ["验证期", "验证版组件", "Pro 还不存在", "待定"] },
+  { id: "mcp-en", hash: "?lang=en#/mcp", expectText: "Ready to use today", forbidText: ["planned, not live yet", "validation passes", "phase-1.5"] },
+  { id: "mcp-zh", hash: "?lang=zh#/mcp", expectText: "现在就能用", forbidText: ["规划中", "尚未上线", "验证通过", "1.5 期"] },
   { id: "library", hash: "#/library", expectText: components[0].name },
   ...components.map((c) => ({
     id: `c-${c.slug}`,
@@ -129,6 +133,10 @@ for (const vp of viewports) {
           ) - window.innerWidth,
         text: document.body?.innerText ?? "",
         hasHeading: Boolean(document.querySelector("h1, h2")),
+        recentVisitRows: Array.from(document.querySelectorAll(".recent-visit"), (row) => ({
+          width: row.clientWidth,
+          scrollWidth: row.scrollWidth,
+        })),
       }));
       if (!check.title.trim()) problems.push("empty <title>");
       if (check.overflow > 1)
@@ -136,6 +144,17 @@ for (const vp of viewports) {
       if (!check.hasHeading) problems.push("no h1/h2 heading");
       if (!check.text.includes(target.expectText))
         problems.push(`missing expected text "${target.expectText}"`);
+      for (const forbidden of target.forbidText ?? []) {
+        if (check.text.toLowerCase().includes(forbidden.toLowerCase()))
+          problems.push(`contains forbidden copy "${forbidden}"`);
+      }
+      if (target.id.startsWith("admin-demo") && vp.width === 390) {
+        if (check.recentVisitRows.length === 0) problems.push("no recent visit rows rendered");
+        for (const [index, row] of check.recentVisitRows.entries()) {
+          if (row.scrollWidth > row.width + 1)
+            problems.push(`recent visit row ${index + 1} overflows by ${row.scrollWidth - row.width}px`);
+        }
+      }
     } catch (err) {
       problems.push(`navigation failed: ${err.message.split("\n")[0]}`);
     }
