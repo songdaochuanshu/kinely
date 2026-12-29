@@ -1,0 +1,52 @@
+{
+  "slug": "checkbox-pop-button",
+  "name": "Checkbox Pop Button",
+  "category": "buttons",
+  "tags": [
+    "checkbox",
+    "selection",
+    "form"
+  ],
+  "description": {
+    "en": "A native checkbox in a button-shaped label with a short checkmark pop.",
+    "zh": "按钮样式的原生复选框，选中时勾号短暂弹出。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Include source files",
+      "description": "Checkbox label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": false,
+      "description": "Initial checked state.",
+      "control": {
+        "kind": "toggle"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the checkbox.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

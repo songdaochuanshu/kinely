@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-mini",
+  "type": "registry:ui",
+  "title": "Candlestick Mini",
+  "description": "A compact OHLC chart with a readable price range and distinct candle fills.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/candlestick-mini.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface CandleSample {\n  label: string;\n  open: number;\n  high: number;\n  low: number;\n  close: number;\n}\n\nexport interface CandlestickMiniProps {\n  title?: string;\n  candles?: readonly CandleSample[];\n  visibleCount?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly CandleSample[] = [\n  { label: \"Mon\", open: 41, high: 45, low: 37, close: 44 },\n  { label: \"Tue\", open: 44, high: 46, low: 38, close: 40 },\n  { label: \"Wed\", open: 40, high: 49, low: 39, close: 48 },\n  { label: \"Thu\", open: 48, high: 51, low: 45, close: 46 },\n  { label: \"Fri\", open: 46, high: 54, low: 45, close: 52 },\n];\nconst number = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6, notation: \"compact\" });\n\nexport default function CandlestickMini({\n  title = \"Daily price range\", candles = sample, visibleCount = 8, className, style,\n}: CandlestickMiniProps) {\n  const limit = Number.isFinite(visibleCount) ? Math.max(1, Math.min(24, Math.round(visibleCount))) : 8;\n  const data = candles.filter(({ open, close, low, high }) => [open, close, low, high].every(Number.isFinite))\n    .slice(-limit).map(({ label, open, close, low, high }) => ({\n      label, open, close, low: Math.min(low, open, close, high), high: Math.max(high, open, close, low),\n    }));\n  const scale = data.reduce((max, { low, high }) => Math.max(max, Math.abs(low), Math.abs(high)), 1);\n  const min = data.reduce((previous, { low }) => Math.min(previous, low / scale), Infinity);\n  const max = data.reduce((previous, { high }) => Math.max(previous, high / scale), -Infinity);\n  const y = (value: number) => max === min ? 58 : 105 - 94 * ((value / scale - min) / (max - min));\n  const spacing = 300 / Math.max(1, data.length);\n  const width = Math.min(17, spacing * .56);\n\n  return (\n    <figure className={className} style={{ margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {data.length ? <>\n        <svg viewBox=\"0 0 320 116\" width=\"100%\" role=\"img\" aria-label={data.map(({ label, open, high, low, close }) =>\n          `${label}: open ${open}, high ${high}, low ${low}, close ${close}`\n        ).join(\". \")} style={{ display: \"block\", maxHeight: 205 }}>\n          <path d=\"M10 11H310 M10 58H310 M10 105H310\" fill=\"none\" stroke=\"currentColor\" opacity={.2} />\n          {data.map(({ label, open, high, low, close }, index) => {\n            const rise = close >= open;\n            const x = 10 + (index + .5) * spacing;\n            const color = rise ? \"currentColor\" : \"color-mix(in srgb, #a75a47 65%, currentColor)\";\n            return <g key={index} stroke={color}>\n              <title>{`${label}: open ${open}, high ${high}, low ${low}, close ${close}`}</title>\n              <path d={`M${x} ${y(high)}V${y(low)}`} strokeWidth={1.4} />\n              <rect x={x - width / 2} y={Math.min(y(open), y(close))} width={width}\n                height={Math.max(1.4, Math.abs(y(open) - y(close)))} rx={1}\n                fill={rise ? \"Canvas\" : color} strokeWidth={1.4} />\n            </g>;\n          })}\n        </svg>\n        <p style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"4px 10px\", margin: 0, fontSize: \".8em\" }}>\n          <span>Range {number.format(min * scale)}–{number.format(max * scale)}</span>\n          <span>Hollow up · solid down</span>\n        </p>\n      </> : <p style={{ margin: \"6px 0 0\" }}>No price samples.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "candlestick",
+      "ohlc",
+      "chart"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

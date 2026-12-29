@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-stack-card",
+  "type": "registry:ui",
+  "title": "Avatar Stack Card",
+  "description": "A compact team card with stacked avatars, initials fallback, and an accessible overflow count.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/avatar-stack-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties } from \"react\";\n\nexport interface AvatarStackMember {\n  name: string;\n  image?: string;\n}\n\nexport interface AvatarStackCardProps {\n  title?: string;\n  maxVisible?: number;\n  members?: readonly AvatarStackMember[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly AvatarStackMember[] = [\n  { name: \"Ari Chen\" }, { name: \"Mina Hassan\" }, { name: \"Leo Park\" },\n  { name: \"Jules Costa\" }, { name: \"Noor Ali\" }, { name: \"Ellis Kim\" },\n];\n\nconst hidden: CSSProperties = {\n  position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\",\n  whiteSpace: \"nowrap\",\n};\n\nfunction Avatar({ name, image, index }: AvatarStackMember & { index: number }) {\n  const [failed, setFailed] = useState<string>();\n  const initials = name.trim().split(/\\s+/u).slice(0, 2).map(word => Array.from(word)[0] ?? \"\").join(\"\").toLocaleUpperCase();\n  return (\n    <span aria-hidden=\"true\" style={{\n      display: \"grid\", placeItems: \"center\", position: \"relative\", width: 38, height: 38, borderRadius: \"50%\",\n      overflow: \"hidden\", border: \"2px solid Canvas\", color: \"CanvasText\", fontSize: \".73em\", fontWeight: 700,\n      background: `color-mix(in srgb, Canvas 72%, hsl(${165 + 48 * index} 55% 55%))`,\n    }}>\n      <span>{initials || \"?\"}</span>\n      {image && failed !== image && <img alt=\"\" src={image} loading=\"lazy\" onError={() => setFailed(image)}\n        style={{ position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", objectFit: \"cover\" }} />}\n    </span>\n  );\n}\n\nexport default function AvatarStackCard({\n  title = \"Review team\", maxVisible = 4, members = sample, className, style,\n}: AvatarStackCardProps) {\n  const limit = Number.isFinite(maxVisible) ? Math.max(1, Math.min(8, Math.round(maxVisible))) : 4;\n  const shown = members.slice(0, limit);\n  const remaining = members.length - shown.length;\n\n  return (\n    <article className={className} style={{\n      padding: 14, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\", borderRadius: 14, ...style,\n    }}>\n      <h3 style={{ fontSize: \"1em\", margin: \"0 0 5px\" }}>{title}</h3>\n      {members.length ? <>\n        <p style={{ fontSize: \".83em\", margin: \"0 0 8px\" }}>{members.length} {members.length === 1 ? \"member\" : \"members\"}</p>\n        <ul style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", rowGap: 4, padding: 0, margin: 0, listStyle: \"none\" }}>\n          {shown.map((member, index) => <li key={index} title={member.name} style={{ marginInlineEnd: -6 }}>\n            <Avatar {...member} index={index} /><span style={hidden}>{member.name}</span>\n          </li>)}\n          {remaining > 0 && <li style={{ marginInlineStart: 10, fontSize: \".83em\", fontWeight: 650 }}>\n            <span aria-hidden=\"true\">+{remaining}</span>\n            <span style={hidden}>{remaining} more: {members.slice(limit).map(member => member.name).join(\", \")}</span>\n          </li>}\n        </ul>\n      </> : <p style={{ margin: 0 }}>No members yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "avatar",
+      "team",
+      "people"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

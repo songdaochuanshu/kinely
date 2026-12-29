@@ -1,0 +1,46 @@
+{
+  "slug": "edge-fade-carousel",
+  "name": "Edge Fade Carousel",
+  "category": "scroll",
+  "tags": [
+    "carousel",
+    "fade",
+    "scroll"
+  ],
+  "description": {
+    "en": "A horizontal carousel whose fades indicate where more slides are available.",
+    "zh": "横向轮播在仍有内容可滑动的方向显示边缘淡出。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Field guide",
+      "description": "Carousel heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "slideWidth",
+      "type": "number",
+      "default": 69,
+      "description": "Slide width as a percentage of the viewport.",
+      "control": {
+        "kind": "range",
+        "min": 47,
+        "max": 95,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

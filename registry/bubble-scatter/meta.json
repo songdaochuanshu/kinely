@@ -1,0 +1,46 @@
+{
+  "slug": "bubble-scatter",
+  "name": "Bubble Scatter",
+  "category": "data",
+  "tags": [
+    "scatter",
+    "size",
+    "chart"
+  ],
+  "description": {
+    "en": "An x–y scatter plot with an additional size dimension and a text legend.",
+    "zh": "用气泡大小表示第三维数值的散点图，配有文字图例。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Regional activity",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "maxRadius",
+      "type": "number",
+      "default": 19,
+      "description": "Largest bubble radius in chart units.",
+      "control": {
+        "kind": "range",
+        "min": 7,
+        "max": 24,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

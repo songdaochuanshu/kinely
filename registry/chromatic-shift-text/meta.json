@@ -1,0 +1,46 @@
+{
+  "slug": "chromatic-shift-text",
+  "name": "Chromatic Shift Text",
+  "category": "text",
+  "tags": [
+    "typography",
+    "chromatic",
+    "hover"
+  ],
+  "description": {
+    "en": "Small cyan and rose fringes move apart behind the text on hover.",
+    "zh": "悬停时，文字后的青色和玫红色边缘向两侧错开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Into the color fringe",
+      "description": "Visible wording.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": 5,
+      "description": "Maximum fringe offset in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 16,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
