@@ -7,7 +7,8 @@
  * GET  /api/admin/stats  Bearer ADMIN_TOKEN; totals for today / 7d / 30d /
  *                        12 months / all time, daily + monthly series,
  *                        yearly totals, top components/referrers/countries,
- *                        waitlist. Optional ?range= for the top lists.
+ *                        recent page views, and waitlist. Optional ?range=
+ *                        for the top lists.
  *
  * Privacy: raw IPs are never stored. visitor_hash is
  * SHA-256(HASH_SALT + IP + User-Agent). No cookies, no fingerprinting.
@@ -35,7 +36,7 @@ interface Env {
   HASH_SALT?: string;
 }
 interface CfRequest extends Request {
-  cf?: { country?: string };
+  cf?: { country?: string; region?: string; city?: string };
 }
 
 const EVENT_TYPES = new Set([
@@ -137,6 +138,12 @@ function cleanReferrer(value: unknown): string | null {
   }
 }
 
+function cleanLocation(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const cleaned = value.trim();
+  return cleaned ? cleaned.slice(0, 100) : null;
+}
+
 /* ---------------- endpoints ---------------- */
 
 async function handleTrack(req: CfRequest, env: Env): Promise<Response> {
@@ -159,11 +166,13 @@ async function handleTrack(req: CfRequest, env: Env): Promise<Response> {
     return json(req, { error: "rate limited" }, 429);
   }
   const country = req.cf?.country ?? req.headers.get("cf-ipcountry") ?? null;
+  const region = cleanLocation(req.cf?.region);
+  const city = cleanLocation(req.cf?.city);
 
   await env.DB.prepare(
-    "INSERT INTO events (ts, type, slug, path, referrer, country, visitor_hash, is_new) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO events (ts, type, slug, path, referrer, country, region, city, visitor_hash, is_new) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
   )
-    .bind(Date.now(), type, slug, path, cleanReferrer(body.referrer), country, hash, isNew)
+    .bind(Date.now(), type, slug, path, cleanReferrer(body.referrer), country, region, city, hash, isNew)
     .run();
   return json(req, { ok: true }, 201);
 }
@@ -324,6 +333,23 @@ async function handleStats(req: Request, env: Env): Promise<Response> {
   const waitlistLatest = (
     await env.DB.prepare("SELECT email, ts FROM waitlist ORDER BY ts DESC LIMIT 20").all()
   ).results;
+  const recentVisits = (
+    await env.DB.prepare(
+      `SELECT ts, country, region, city, path, referrer, is_new AS isNew
+       FROM events WHERE type = 'page_view' ORDER BY ts DESC, id DESC LIMIT 50`,
+    ).all<{
+      ts: number;
+      country: string | null;
+      region: string | null;
+      city: string | null;
+      path: string | null;
+      referrer: string | null;
+      isNew: number;
+    }>()
+  ).results.map((visit) => ({
+    ...visit,
+    isNew: visit.isNew === 1,
+  }));
 
   return json(req, {
     generatedAt: new Date(now).toISOString(),
@@ -335,6 +361,7 @@ async function handleStats(req: Request, env: Env): Promise<Response> {
     topComponents,
     topReferrers,
     topCountries,
+    recentVisits,
     waitlist: { count: all.waitlist, latest: waitlistLatest },
   });
 }

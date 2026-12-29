@@ -76,8 +76,8 @@ MIT + Commons Clause：可免费商用，不可把组件本身作为
 组件浏览、复制、安装、候补加入。后台在 `#/admin`（导航里没有链接）。
 
 **存什么**（`workers/analytics/`，Cloudflare Worker + D1）：
-事件类型、时间、组件 slug、路径、来源页（去掉 query）、国家
-（Cloudflare 边缘提供）、是否首次访问，以及
+事件类型、时间、组件 slug、路径、来源页（去掉 query）、国家、
+省/州和城市（由 Cloudflare 边缘提供）、是否首次访问，以及
 `visitor_hash` = IP + UA 的加盐 SHA-256。**从不存原始 IP**，
 无 cookie、无指纹。候补邮箱小写存储、唯一。
 **保留策略：事件永久保留**（行很小），保证 12 个月与逐年统计
@@ -85,7 +85,8 @@ MIT + Commons Clause：可免费商用，不可把组件本身作为
 
 **统计范围：** 今天 / 7 天 / 30 天 / 12 个月 / 全部，含日序列
 （30 天）、月序列（全历史）、逐年汇总。热门组件/来源/国家
-跟随所选范围。
+跟随所选范围；后台另显示最近 50 条页面访问的时间、地点、页面、
+来源和新/回访状态。
 
 **安全：** `GET /api/admin/stats` 需要 `Authorization: Bearer
 <ADMIN_TOKEN>`（Worker secret，常量时间比较）。后台页面只把
@@ -98,21 +99,14 @@ token 放在 `sessionStorage`。CORS 锁定同源 + 本地开发。输入
 离线状态并提供邮件兜底，`#/admin` 显示“后端未连接”，并有
 明确标注的演示数据开关（12 个月模拟数据）预览后台长相。
 
-### 部署清单（需站长批准 — 尚未执行）
+### 现有 D1 升级（需审查后由 miku 执行）
 
-> ⚠️ 创建 D1 数据库会占用账号**剩余约 3 个 D1 名额中的 1 个**，
-> 执行前先想清楚。
+现有数据库先运行一次迁移，再部署 Worker；旧事件会保留，新增的
+地点列对旧行保持 `NULL`。若是从更新后的 `schema.sql` 新建数据库，
+已包含这两列，不要再运行此迁移。
 
 ```bash
 cd workers/analytics
-wrangler d1 create kinely-analytics          # 记下 database_id
-# 把 database_id 填进 wrangler.toml（替换占位符）
-wrangler d1 execute kinely-analytics --remote --file=schema.sql
-wrangler secret put ADMIN_TOKEN              # 长随机串
-wrangler secret put HASH_SALT                # 长随机串
+wrangler d1 execute kinely-analytics --remote --file=migrations/0001_add_city_region.sql
 wrangler deploy
-# 然后把 <站点域名>/api/* 路由到这个 Worker（见 wrangler.toml），
-# 站点的相对 /api/* 端点即可同源工作。
 ```
-
-路由没建好之前，不要对外说站点已经在收集统计——Worker 上线后才算。

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { API } from "../config";
-import type { AdminStats, SeriesPoint, StatsRange } from "../lib/stats";
+import type { AdminStats, RecentVisit, SeriesPoint, StatsRange } from "../lib/stats";
 import { mockStats } from "../lib/mockStats";
 import { useShell, type StringKey } from "../i18n";
 
@@ -19,6 +19,70 @@ type LoadState =
   | { kind: "ok"; stats: AdminStats }
   | { kind: "wrong-token" }
   | { kind: "offline" };
+
+function visitTime(ts: number, lang: "en" | "zh") {
+  const date = new Date(ts);
+  if (!Number.isFinite(date.getTime())) return { label: "—", dateTime: undefined };
+  return {
+    label: date.toLocaleString(lang === "zh" ? "zh-CN" : "en-US"),
+    dateTime: date.toISOString(),
+  };
+}
+
+function visitLocation(visit: RecentVisit): string {
+  const parts = [visit.country, visit.region, visit.city]
+    .filter((part): part is string => typeof part === "string" && part.trim().length > 0)
+    .map((part) => part.trim());
+  return parts.join(" · ") || "—";
+}
+
+function RecentVisits({ visits, lang }: { visits: RecentVisit[]; lang: "en" | "zh" }) {
+  const { t } = useShell();
+  return (
+    <section className="recent-visits-section" aria-labelledby="recent-visits-title">
+      <h2 id="recent-visits-title">{t("adminRecentVisits")}</h2>
+      {visits.length === 0 ? (
+        <p className="empty">{t("adminNoRecentVisits")}</p>
+      ) : (
+        <ol className="recent-visits">
+          {visits.map((visit, index) => {
+            const time = visitTime(visit.ts, lang);
+            return (
+              <li className="recent-visit" key={`${visit.ts}-${index}`}>
+                <div className="recent-visit__head">
+                  <time
+                    className="recent-visit__time"
+                    dateTime={time.dateTime}
+                    aria-label={`${t("adminVisitTime")}: ${time.label}`}
+                  >
+                    {time.label}
+                  </time>
+                  <span className={`recent-visit__status${visit.isNew ? " is-new" : ""}`}>
+                    {visit.isNew ? t("adminVisitNew") : t("adminVisitReturning")}
+                  </span>
+                </div>
+                <p className="recent-visit__field">
+                  <span className="recent-visit__label">{t("adminVisitLocation")}</span>
+                  <span className="recent-visit__value">{visitLocation(visit)}</span>
+                </p>
+                <p className="recent-visit__field">
+                  <span className="recent-visit__label">{t("adminVisitPage")}</span>
+                  <code className="recent-visit__value">{visit.path?.trim() || "—"}</code>
+                </p>
+                {visit.referrer && (
+                  <p className="recent-visit__field">
+                    <span className="recent-visit__label">{t("adminReferrer")}</span>
+                    <span className="recent-visit__value">{visit.referrer}</span>
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}
 
 function BarChart({ points, label }: { points: SeriesPoint[]; label: string }) {
   const { t } = useShell();
@@ -229,6 +293,10 @@ export function Admin() {
             points={chartPoints}
             label={monthly ? t("adminPerMonth") : t("adminPerDay")}
           />
+
+          {Array.isArray(stats.recentVisits) && (
+            <RecentVisits visits={stats.recentVisits} lang={lang} />
+          )}
 
           {stats.yearly.length > 0 && (
             <section aria-labelledby="yearly-title">
