@@ -3,12 +3,6 @@ import { useShell } from "../i18n";
 import { ComponentCard } from "../components/ComponentCard";
 import { Demo, defaultValues } from "../components/Demo";
 
-const TICKER = [
-  "390px checked", "dark + light", "reduced motion", "pauses offscreen",
-  "keyboard focus", "copy the TSX", "copy an AI prompt", "shadcn install",
-  "no runtime package", "hand-tuned, not generated",
-];
-
 export function Home() {
   const { t, lang } = useShell();
   const aurora = bySlug("aurora-field");
@@ -52,14 +46,6 @@ export function Home() {
         </div>
         <div className="hero__word" aria-hidden="true">KINELY</div>
       </section>
-
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker__track">
-          {[...TICKER, ...TICKER].map((item, i) => (
-            <span key={i}>{item}<i>◆</i></span>
-          ))}
-        </div>
-      </div>
 
       <section className="wall" aria-labelledby="wall-title">
         <div className="section-head">

@@ -22,20 +22,32 @@ export function Detail({ slug }: { slug: string }) {
   const [values, setValues] = useState(() => (entry ? defaultValues(entry) : {}));
   const [replayKey, setReplayKey] = useState(0);
   const [source, setSource] = useState<string | null>(null);
+  const [sourceFailed, setSourceFailed] = useState(false);
+  const [sourceAttempt, setSourceAttempt] = useState(0);
 
   useEffect(() => {
     if (!entry) return;
     track("component_view", { slug: entry.meta.slug });
+  }, [entry]);
+
+  useEffect(() => {
+    if (!entry) return;
     let cancelled = false;
-    setSource(null);
-    void entry.loadSource().then((code) => {
-      if (!cancelled) setSource(code);
-    });
+    void entry.loadSource().then(
+      (code) => {
+        if (!cancelled) {
+          setSource(code);
+          setSourceFailed(false);
+        }
+      },
+      () => {
+        if (!cancelled) setSourceFailed(true);
+      },
+    );
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slug]);
+  }, [entry, sourceAttempt]);
 
   const aiPrompt = useMemo(() => {
     if (!entry) return "";
@@ -64,7 +76,8 @@ export function Detail({ slug }: { slug: string }) {
   if (!entry) {
     return (
       <main className="page">
-        <p className="empty">No component called “{slug}”. <a href="#/library">{t("backToLibrary")}</a></p>
+        <h1>{t("componentMissing")}</h1>
+        <p className="empty"><a href="#/library">{t("backToLibrary")}</a></p>
       </main>
     );
   }
@@ -114,7 +127,12 @@ export function Detail({ slug }: { slug: string }) {
       <section className="detail__actions" aria-label="Get this component">
         <CopyButton
           text={source ?? ""}
-          loadText={loadSource}
+          loadText={async () => {
+            const code = await loadSource();
+            setSource(code);
+            setSourceFailed(false);
+            return code;
+          }}
           label={t("copySource")}
           primary
           onCopied={() => track("copy_source", { slug: meta.slug })}
@@ -147,9 +165,24 @@ export function Detail({ slug }: { slug: string }) {
 
       <section aria-labelledby="source-title">
         <h2 id="source-title">{lang === "zh" ? "源码" : "Source"}</h2>
-        <pre className="code-block" tabIndex={0}>
-          <code>{source ?? (lang === "zh" ? "正在加载源码…" : "Loading source…")}</code>
-        </pre>
+        {source ? (
+          <pre className="code-block" tabIndex={0}><code>{source}</code></pre>
+        ) : (
+          <>
+            <p role="status">{sourceFailed ? t("sourceFailed") : t("sourceLoading")}</p>
+            <button
+              type="button"
+              className="tool-btn"
+              disabled={!sourceFailed}
+              onClick={() => {
+                setSourceFailed(false);
+                setSourceAttempt((attempt) => attempt + 1);
+              }}
+            >
+              {t("retry")}
+            </button>
+          </>
+        )}
       </section>
     </main>
   );

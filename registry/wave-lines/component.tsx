@@ -50,7 +50,7 @@ export function WaveLines({
     let light = isLightSurface(canvas);
     let raf = 0;
     let running = false;
-    let visible = true;
+    let visible = false;
     let w = 0;
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -153,7 +153,6 @@ export function WaveLines({
     mq.addEventListener("change", onMotion);
 
     resize();
-    start();
 
     return () => {
       stop();

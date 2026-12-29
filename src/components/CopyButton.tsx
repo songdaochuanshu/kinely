@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useCopy } from "../hooks/useCopy";
 import { useShell } from "../i18n";
 
@@ -16,12 +17,20 @@ export function CopyButton({
 }) {
   const { copied, copy } = useCopy();
   const { t } = useShell();
+  const [failed, setFailed] = useState(false);
 
   const onClick = async () => {
-    const value = text || (loadText ? await loadText() : "");
-    if (!value) return;
-    const ok = await copy(value);
-    if (ok) onCopied?.();
+    setFailed(false);
+    try {
+      const value = text || (loadText ? await loadText() : "");
+      if (value && await copy(value)) {
+        onCopied?.();
+        return;
+      }
+    } catch {
+      // Source loading and clipboard failures both leave the button available.
+    }
+    setFailed(true);
   };
 
   return (
@@ -32,7 +41,7 @@ export function CopyButton({
       aria-live="polite"
     >
       <span aria-hidden="true">{copied ? "✓" : "⧉"}</span>
-      {copied ? t("copied") : label}
+      {failed ? t("copyFailed") : copied ? t("copied") : label}
     </button>
   );
 }

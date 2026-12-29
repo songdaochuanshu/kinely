@@ -14,6 +14,7 @@ export function useCopy(resetMs = 1800) {
         await navigator.clipboard.writeText(text);
         ok = true;
       } catch {
+        const focused = document.activeElement;
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
@@ -26,6 +27,7 @@ export function useCopy(resetMs = 1800) {
           ok = false;
         }
         ta.remove();
+        if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
       }
       if (ok) {
         setCopied(true);

@@ -40,7 +40,7 @@ export function Library() {
             aria-label={t("searchPlaceholder")}
           />
         </label>
-        <div className="filter-row" role="group" aria-label="Category">
+        <div className="filter-row" role="group" aria-label={lang === "zh" ? "分类" : "Category"}>
           <button
             type="button"
             className={cat === "all" ? "chip is-on" : "chip"}
@@ -66,8 +66,11 @@ export function Library() {
         </div>
       </div>
 
+      <p role="status" className="sr-only">
+        {results.length > 0 && (lang === "zh" ? `${results.length} 个组件` : `${results.length} components`)}
+      </p>
       {results.length === 0 ? (
-        <p className="empty">{t("noResults")}</p>
+        <p className="empty" role="status">{t("noResults")}</p>
       ) : (
         <div className="wall-grid">
           {results.map((entry) => (

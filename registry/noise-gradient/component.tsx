@@ -81,7 +81,7 @@ export function NoiseGradient({
     let noisePattern = ctx.createPattern(createNoiseTile(light), "repeat");
     let raf = 0;
     let running = false;
-    let visible = true;
+    let visible = false;
     let w = 0;
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -210,7 +210,6 @@ export function NoiseGradient({
     mq.addEventListener("change", onMotion);
 
     resize();
-    start();
 
     return () => {
       stop();
