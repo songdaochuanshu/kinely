@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "char-cascade",
+  "type": "registry:ui",
+  "title": "Char Cascade",
+  "description": "Characters settle into place in sequence, with stable wrapping and a single accessible text label.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/char-cascade.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface CharCascadeProps {\n  text?: string;\n  stagger?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst graphemes = typeof Intl.Segmenter === \"function\"\n  ? new Intl.Segmenter(undefined, { granularity: \"grapheme\" })\n  : null;\nconst screenReaderOnly: CSSProperties = {\n  position: \"absolute\", width: 1, height: 1, padding: 0, margin: -1,\n  overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\",\n};\n\nexport default function CharCascade({ text = \"Make room for motion\", stagger = 28, className, style }: CharCascadeProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  let index = 0;\n  const delay = Number.isFinite(stagger) ? Math.max(0, stagger) : 28;\n  return (\n    <span ref={root} className={className} data-kinely-cascade=\"\" data-visible={visible}\n      style={{ display: \"inline-block\", maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <style>{`\n        [data-kinely-cascade] .kinely-cascade-char { animation: kinely-char-settle 460ms cubic-bezier(.2,.75,.3,1) backwards; }\n        [data-kinely-cascade][data-visible=\"false\"] .kinely-cascade-char { animation-play-state: paused; }\n        @keyframes kinely-char-settle { from { opacity: 0; transform: translateY(.45em); } }\n        @media (prefers-reduced-motion: reduce) { [data-kinely-cascade] .kinely-cascade-char { animation: none; } }\n      `}</style>\n      <span style={screenReaderOnly}>{text}</span>\n      <span aria-hidden=\"true\">\n        {text.match(/\\s+|\\S+/gu)?.map((word, wordIndex) => /^\\s/u.test(word) ? word : (\n          <span key={wordIndex} style={{ display: \"inline-block\", maxWidth: \"100%\" }}>\n            {(graphemes ? Array.from(graphemes.segment(word), ({ segment }) => segment) : Array.from(word)).map((segment) => {\n              const position = index++;\n              return <span key={position} className=\"kinely-cascade-char\" style={{\n                display: \"inline-block\", animationDelay: `${Math.min(position * delay, 1200)}ms`,\n              }}>{segment}</span>;\n            })}\n          </span>\n        ))}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "text",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

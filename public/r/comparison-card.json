@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comparison-card",
+  "type": "registry:ui",
+  "title": "Comparison Card",
+  "description": "A compact table for comparing two options against the same criteria.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/comparison-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface ComparisonRow {\n  label: string;\n  left: string;\n  right: string;\n}\n\nexport interface ComparisonCardProps {\n  title?: string;\n  left?: string;\n  right?: string;\n  rows?: readonly ComparisonRow[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly ComparisonRow[] = [\n  { label: \"Editors\", left: \"1\", right: \"5\" },\n  { label: \"Storage\", left: \"10 GB\", right: \"100 GB\" },\n  { label: \"Exports\", left: \"Standard\", right: \"Priority\" },\n];\n\nconst cell: CSSProperties = {\n  padding: \"7px 6px\", textAlign: \"start\", verticalAlign: \"top\",\n  borderBottom: \"1px solid color-mix(in srgb, currentColor 18%, transparent)\",\n};\n\nexport default function ComparisonCard({\n  title = \"Compare plans\", left = \"Studio\", right = \"Team\", rows = sample, className, style,\n}: ComparisonCardProps) {\n  return (\n    <article className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: 12,\n      borderRadius: 15, border: \"1px solid color-mix(in srgb, currentColor 22%, transparent)\", ...style,\n    }}>\n      <table style={{ width: \"100%\", tableLayout: \"fixed\", borderCollapse: \"collapse\", fontSize: \".88em\" }}>\n        <caption style={{ textAlign: \"start\", fontSize: \"1.16em\", fontWeight: 720, padding: \"0 6px 10px\" }}>{title}</caption>\n        <colgroup><col style={{ width: \"38%\" }} /><col /><col /></colgroup>\n        <thead>\n          <tr><td style={cell} /><th scope=\"col\" style={cell}>{left}</th><th scope=\"col\" style={cell}>{right}</th></tr>\n        </thead>\n        <tbody>\n          {rows.map((row, index) => (\n            <tr key={index}>\n              <th scope=\"row\" style={cell}>{row.label}</th>\n              <td style={cell}>{row.left}</td>\n              <td style={cell}>{row.right}</td>\n            </tr>\n          ))}\n          {!rows.length && <tr><td colSpan={3} style={cell}>No criteria yet.</td></tr>}\n        </tbody>\n      </table>\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "comparison",
+      "table",
+      "plans"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
