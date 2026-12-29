@@ -80,7 +80,8 @@ waitlist joins. The dashboard lives at `#/admin` (not linked in nav).
 
 **What is stored** (`workers/analytics/`, Cloudflare Worker + D1):
 event type, timestamp, component slug, path, referrer (query stripped),
-country (from the Cloudflare edge), a first-visit flag, and
+country, region (province/state), and city from the Cloudflare edge, a
+first-visit flag, and
 `visitor_hash` = salted SHA-256 of IP + User-Agent. **Raw IPs are never
 stored**, there are no cookies and no fingerprinting. Waitlist emails
 are stored lowercased, unique. **Retention: events are kept
@@ -89,7 +90,9 @@ work; there is no purge job.
 
 **Stats ranges:** today / 7d / 30d / 12 months / all time, with a daily
 series (30d), a monthly series (full history), and per-year totals.
-Top components/referrers/countries follow the selected range.
+Top components/referrers/countries follow the selected range; the admin
+page also shows the latest 50 page views with time, location, page,
+referrer, and new/returning status.
 
 **Security:** `GET /api/admin/stats` requires `Authorization: Bearer
 <ADMIN_TOKEN>` (Worker secret, constant-time compare). The admin page
@@ -131,3 +134,14 @@ wrangler deploy
 
 The Worker is live, so the site is collecting the analytics described
 above.
+
+For an existing D1 database, apply the city/region migration once before
+deploying the updated Worker; it preserves prior rows with NULL location
+values. A fresh database created from the updated `schema.sql` already
+has both columns and must not run this migration:
+
+```bash
+cd workers/analytics
+wrangler d1 execute kinely-analytics --remote --file=migrations/0001_add_city_region.sql
+wrangler deploy
+```

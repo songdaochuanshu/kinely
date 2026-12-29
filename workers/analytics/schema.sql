@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS events (
   path         TEXT,                         -- site path, e.g. /library
   referrer     TEXT,                         -- referrer origin+path, query stripped
   country      TEXT,                         -- ISO country from Cloudflare edge, may be NULL locally
+  region       TEXT,                         -- province/state from Cloudflare edge, may be NULL
+  city         TEXT,                         -- city from Cloudflare edge, may be NULL
   visitor_hash TEXT    NOT NULL,             -- salted SHA-256(IP + UA), hex
   is_new       INTEGER NOT NULL DEFAULT 0    -- 1 on the browser's first-ever event
 );

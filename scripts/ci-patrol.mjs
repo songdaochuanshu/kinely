@@ -61,6 +61,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 const pages = [
   { id: "home", hash: "#/", expectText: "Kinely" },
+  { id: "admin-demo-en", hash: "#/admin?demo", expectText: "Recent visits" },
+  { id: "admin-demo-zh", hash: "?lang=zh#/admin?demo", expectText: "最近访问" },
   { id: "library", hash: "#/library", expectText: components[0].name },
   ...components.map((c) => ({
     id: `c-${c.slug}`,
