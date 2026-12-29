@@ -2,14 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import { API } from "../config";
 import type { AdminStats, SeriesPoint, StatsRange } from "../lib/stats";
 import { mockStats } from "../lib/mockStats";
+import { useShell, type StringKey } from "../i18n";
 
 const TOKEN_KEY = "kinely-admin-token";
-const RANGES: { id: StatsRange; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "7d", label: "7 days" },
-  { id: "30d", label: "30 days" },
-  { id: "12m", label: "12 months" },
-  { id: "all", label: "All time" },
+const RANGES: { id: StatsRange; labelKey: StringKey }[] = [
+  { id: "today", labelKey: "adminRangeToday" },
+  { id: "7d", labelKey: "adminRange7d" },
+  { id: "30d", labelKey: "adminRange30d" },
+  { id: "12m", labelKey: "adminRange12m" },
+  { id: "all", labelKey: "adminRangeAll" },
 ];
 
 type LoadState =
@@ -20,7 +21,8 @@ type LoadState =
   | { kind: "offline" };
 
 function BarChart({ points, label }: { points: SeriesPoint[]; label: string }) {
-  if (points.length === 0) return <p className="empty">No data in this range yet.</p>;
+  const { t } = useShell();
+  if (points.length === 0) return <p className="empty">{t("adminNoData")}</p>;
   const max = Math.max(...points.map((p) => p.visits), 1);
   const w = 720;
   const h = 210;
@@ -38,7 +40,7 @@ function BarChart({ points, label }: { points: SeriesPoint[]; label: string }) {
           return (
             <g key={p.period}>
               <rect x={x + 1.5} y={y} width={Math.max(2, bw - 3)} height={bh} rx={3} className="chart__bar">
-                <title>{`${p.period}: ${p.visits} visits, ${p.uniqueVisitors} unique, ${p.newVisitors} new, ${p.copies} copies, ${p.installs} installs`}</title>
+                <title>{`${p.period}: ${p.visits} ${t("adminTipVisits")}, ${p.uniqueVisitors} ${t("adminTipUnique")}, ${p.newVisitors} ${t("adminTipNew")}, ${p.copies} ${t("adminTipCopies")}, ${p.installs} ${t("adminTipInstalls")}`}</title>
               </rect>
               <rect x={x + 1.5} y={h - pad - newH} width={Math.max(2, bw - 3)} height={newH} rx={3} className="chart__bar-new" />
             </g>
@@ -48,25 +50,26 @@ function BarChart({ points, label }: { points: SeriesPoint[]; label: string }) {
         <text x={w - pad} y={h - 6} textAnchor="end" className="chart__axis">
           {points[points.length - 1].period}
         </text>
-        <text x={pad} y={16} className="chart__axis">peak {max.toLocaleString()}</text>
+        <text x={pad} y={16} className="chart__axis">{t("adminPeak")} {max.toLocaleString()}</text>
       </svg>
       <p className="chart__legend">
-        <span className="chart__swatch chart__swatch--visits" /> visits
-        <span className="chart__swatch chart__swatch--new" /> of which new visitors
+        <span className="chart__swatch chart__swatch--visits" /> {t("adminLegendVisits")}
+        <span className="chart__swatch chart__swatch--new" /> {t("adminLegendNew")}
       </p>
     </figure>
   );
 }
 
 function StatCards({ stats, range }: { stats: AdminStats; range: StatsRange }) {
+  const { t } = useShell();
   const r = stats.ranges[range];
   const cards: [string, number][] = [
-    ["Visits", r.visits],
-    ["Unique visitors", r.uniqueVisitors],
-    ["New visitors", r.newVisitors],
-    ["Copies (source + prompt)", r.copies],
-    ["shadcn installs", r.installs],
-    ["Waitlist joins", r.waitlist],
+    [t("adminVisits"), r.visits],
+    [t("adminUnique"), r.uniqueVisitors],
+    [t("adminNew"), r.newVisitors],
+    [t("adminCopies"), r.copies],
+    [t("adminInstalls"), r.installs],
+    [t("adminWaitlistJoins"), r.waitlist],
   ];
   return (
     <div className="stat-grid">
@@ -81,6 +84,7 @@ function StatCards({ stats, range }: { stats: AdminStats; range: StatsRange }) {
 }
 
 export function Admin() {
+  const { t, lang } = useShell();
   const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? "");
   const [draft, setDraft] = useState("");
   const [range, setRange] = useState<StatsRange>(() => {
@@ -135,8 +139,8 @@ export function Admin() {
 
   return (
     <main className="page admin">
-      <p className="kicker"><span className="kicker__bar" aria-hidden="true" />Admin · not linked anywhere</p>
-      <h1>Who's visiting Kinely?</h1>
+      <p className="kicker"><span className="kicker__bar" aria-hidden="true" />{t("adminKicker")}</p>
+      <h1>{t("adminTitle")}</h1>
 
       <div className="admin-toolbar">
         {!token && !demo && (
@@ -150,7 +154,7 @@ export function Admin() {
               setToken(value);
             }}
           >
-            <label htmlFor="admin-token">Admin token</label>
+            <label htmlFor="admin-token">{t("adminToken")}</label>
             <div className="waitlist-row">
               <input
                 id="admin-token"
@@ -160,17 +164,15 @@ export function Admin() {
                 placeholder="ADMIN_TOKEN"
                 autoComplete="current-password"
               />
-              <button type="submit" className="copy-btn copy-btn--primary">View stats</button>
+              <button type="submit" className="copy-btn copy-btn--primary">{t("adminViewStats")}</button>
             </div>
-            <p className="control__desc">
-              Stored in sessionStorage only — gone when the tab closes. Never sent anywhere except this site's own API.
-            </p>
+            <p className="control__desc">{t("adminTokenNote")}</p>
           </form>
         )}
         <div className="admin-toolbar__side">
           <label className="demo-toggle">
             <input type="checkbox" checked={demo} onChange={(e) => setDemo(e.target.checked)} />
-            Preview with demo data
+            {t("adminDemoToggle")}
           </label>
           {token && (
             <button
@@ -182,7 +184,7 @@ export function Admin() {
                 setState({ kind: "idle" });
               }}
             >
-              Log out
+              {t("adminLogout")}
             </button>
           )}
         </div>
@@ -190,27 +192,25 @@ export function Admin() {
 
       {demo && (
         <div className="notice" role="note">
-          <strong>Demo data.</strong> These numbers are made up so you can see the dashboard
-          (including a full 12 months) before the backend is deployed. Nothing here is real traffic.
+          <strong>{t("adminDemoStrong")}</strong> {t("adminDemoBody")}
         </div>
       )}
-      {!demo && state.kind === "loading" && <p className="empty">Loading stats…</p>}
+      {!demo && state.kind === "loading" && <p className="empty">{t("adminLoading")}</p>}
       {!demo && state.kind === "wrong-token" && (
         <div className="notice" role="alert">
-          <strong>Wrong token.</strong> The backend rejected it. Check the ADMIN_TOKEN secret and try again.
+          <strong>{t("adminWrongStrong")}</strong> {t("adminWrongBody")}
         </div>
       )}
       {!demo && state.kind === "offline" && (
         <div className="notice" role="alert">
-          <strong>Backend not connected.</strong> No analytics Worker answered at{" "}
-          <code>{API.adminStats}</code> — expected in local preview. Deploy the Worker
-          (see README) or tick “Preview with demo data” above.
+          <strong>{t("adminOfflineStrong")}</strong> {t("adminOfflineBodyA")}{" "}
+          <code>{API.adminStats}</code> {t("adminOfflineBodyB")}
         </div>
       )}
 
       {stats && (
         <>
-          <div className="filter-row" role="group" aria-label="Range">
+          <div className="filter-row" role="group" aria-label={t("adminRangeLabel")}>
             {RANGES.map((r) => (
               <button
                 key={r.id}
@@ -219,7 +219,7 @@ export function Admin() {
                 aria-pressed={range === r.id}
                 onClick={() => setRange(r.id)}
               >
-                {r.label}
+                {t(r.labelKey)}
               </button>
             ))}
           </div>
@@ -227,16 +227,16 @@ export function Admin() {
           <StatCards stats={stats} range={range} />
           <BarChart
             points={chartPoints}
-            label={monthly ? "Visits per month" : "Visits per day"}
+            label={monthly ? t("adminPerMonth") : t("adminPerDay")}
           />
 
           {stats.yearly.length > 0 && (
             <section aria-labelledby="yearly-title">
-              <h2 id="yearly-title">Year by year</h2>
+              <h2 id="yearly-title">{t("adminYearly")}</h2>
               <div className="table-wrap">
                 <table className="props-table">
                   <thead>
-                    <tr><th>Year</th><th>Visits</th><th>Unique</th><th>New</th><th>Copies</th><th>Installs</th></tr>
+                    <tr><th>{t("adminYear")}</th><th>{t("adminVisits")}</th><th>{t("adminUniqueShort")}</th><th>{t("adminNewShort")}</th><th>{t("adminCopiesShort")}</th><th>{t("adminInstallsShort")}</th></tr>
                   </thead>
                   <tbody>
                     {stats.yearly.map((y) => (
@@ -257,10 +257,10 @@ export function Admin() {
 
           <div className="admin-tables">
             <section aria-labelledby="top-comp-title">
-              <h2 id="top-comp-title">Top components</h2>
+              <h2 id="top-comp-title">{t("adminTopComponents")}</h2>
               <div className="table-wrap">
                 <table className="props-table">
-                  <thead><tr><th>Component</th><th>Views</th><th>Copies</th><th>Installs</th></tr></thead>
+                  <thead><tr><th>{t("adminComponent")}</th><th>{t("adminViews")}</th><th>{t("adminCopiesShort")}</th><th>{t("adminInstallsShort")}</th></tr></thead>
                   <tbody>
                     {stats.topComponents.map((c) => (
                       <tr key={c.slug}>
@@ -271,7 +271,7 @@ export function Admin() {
                       </tr>
                     ))}
                     {stats.topComponents.length === 0 && (
-                      <tr><td colSpan={4}>No component activity yet.</td></tr>
+                      <tr><td colSpan={4}>{t("adminNoComponent")}</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -279,48 +279,48 @@ export function Admin() {
             </section>
 
             <section aria-labelledby="top-ref-title">
-              <h2 id="top-ref-title">Top referrers</h2>
+              <h2 id="top-ref-title">{t("adminTopReferrers")}</h2>
               <div className="table-wrap">
                 <table className="props-table">
-                  <thead><tr><th>Referrer</th><th>Visits</th></tr></thead>
+                  <thead><tr><th>{t("adminReferrer")}</th><th>{t("adminVisits")}</th></tr></thead>
                   <tbody>
                     {stats.topReferrers.map((r) => (
                       <tr key={r.referrer}><td className="break">{r.referrer}</td><td>{r.visits.toLocaleString()}</td></tr>
                     ))}
-                    {stats.topReferrers.length === 0 && <tr><td colSpan={2}>No referrers yet.</td></tr>}
+                    {stats.topReferrers.length === 0 && <tr><td colSpan={2}>{t("adminNoReferrers")}</td></tr>}
                   </tbody>
                 </table>
               </div>
             </section>
 
             <section aria-labelledby="top-country-title">
-              <h2 id="top-country-title">Top countries</h2>
+              <h2 id="top-country-title">{t("adminTopCountries")}</h2>
               <div className="table-wrap">
                 <table className="props-table">
-                  <thead><tr><th>Country</th><th>Visits</th><th>Unique</th></tr></thead>
+                  <thead><tr><th>{t("adminCountry")}</th><th>{t("adminVisits")}</th><th>{t("adminUniqueShort")}</th></tr></thead>
                   <tbody>
                     {stats.topCountries.map((c) => (
                       <tr key={c.country}><td>{c.country}</td><td>{c.visits.toLocaleString()}</td><td>{c.uniqueVisitors.toLocaleString()}</td></tr>
                     ))}
-                    {stats.topCountries.length === 0 && <tr><td colSpan={3}>No country data yet.</td></tr>}
+                    {stats.topCountries.length === 0 && <tr><td colSpan={3}>{t("adminNoCountries")}</td></tr>}
                   </tbody>
                 </table>
               </div>
             </section>
 
             <section aria-labelledby="waitlist-title">
-              <h2 id="waitlist-title">Waitlist · {stats.waitlist.count.toLocaleString()} total</h2>
+              <h2 id="waitlist-title">{t("adminWaitlist")} · {lang === "zh" ? `${t("adminTotal")} ${stats.waitlist.count.toLocaleString()} 人` : `${stats.waitlist.count.toLocaleString()} ${t("adminTotal")}`}</h2>
               <div className="table-wrap">
                 <table className="props-table">
-                  <thead><tr><th>Email</th><th>Joined</th></tr></thead>
+                  <thead><tr><th>{t("adminEmail")}</th><th>{t("adminJoined")}</th></tr></thead>
                   <tbody>
                     {stats.waitlist.latest.map((w) => (
                       <tr key={w.email}>
                         <td className="break">{w.email}</td>
-                        <td>{new Date(w.ts).toLocaleDateString()}</td>
+                        <td>{new Date(w.ts).toLocaleDateString(lang === "zh" ? "zh-CN" : undefined)}</td>
                       </tr>
                     ))}
-                    {stats.waitlist.latest.length === 0 && <tr><td colSpan={2}>Nobody yet.</td></tr>}
+                    {stats.waitlist.latest.length === 0 && <tr><td colSpan={2}>{t("adminNobody")}</td></tr>}
                   </tbody>
                 </table>
               </div>
@@ -328,8 +328,7 @@ export function Admin() {
           </div>
 
           <p className="control__desc">
-            Generated {new Date(stats.generatedAt).toLocaleString()} · top lists cover the selected range ·
-            visitor identity is a salted hash, raw IPs are never stored.
+            {t("adminGenerated")} {new Date(stats.generatedAt).toLocaleString(lang === "zh" ? "zh-CN" : undefined)} · {t("adminFooterNote")}
           </p>
         </>
       )}

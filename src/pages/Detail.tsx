@@ -129,7 +129,7 @@ export function Detail({ slug }: { slug: string }) {
         <div className="table-wrap">
           <table className="props-table">
             <thead>
-              <tr><th>Prop</th><th>Type</th><th>Default</th><th>{lang === "zh" ? "说明" : "Description"}</th></tr>
+              <tr><th>{lang === "zh" ? "参数" : "Prop"}</th><th>{lang === "zh" ? "类型" : "Type"}</th><th>{lang === "zh" ? "默认值" : "Default"}</th><th>{lang === "zh" ? "说明" : "Description"}</th></tr>
             </thead>
             <tbody>
               {meta.props.map((p) => (
