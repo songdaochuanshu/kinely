@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-card",
+  "type": "registry:ui",
+  "title": "Notification Card",
+  "description": "A notice with a text-labeled tone and a keyboard-friendly dismiss and restore action.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/notification-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties } from \"react\";\n\nexport interface NotificationCardProps {\n  title?: string;\n  message?: string;\n  tone?: \"info\" | \"success\" | \"warning\";\n  dismissible?: boolean;\n  onDismiss?: () => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst tones = {\n  info: { label: \"Info\", color: \"#3279d1\" },\n  success: { label: \"Success\", color: \"#218465\" },\n  warning: { label: \"Warning\", color: \"#a15e0e\" },\n};\n\nexport default function NotificationCard({\n  title = \"Export ready\", message = \"Your reports are ready to download.\", tone = \"success\",\n  dismissible = true, onDismiss, className, style,\n}: NotificationCardProps) {\n  const [dismissed, setDismissed] = useState(false);\n  const appearance = tones[tone] ?? tones.info;\n  const hidden = dismissible && dismissed;\n  return (\n    <article className={className} style={{\n      padding: 16, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      border: \"1px solid color-mix(in srgb, currentColor 22%, transparent)\",\n      borderInlineStart: `4px solid ${appearance.color}`, borderRadius: 12,\n      background: `color-mix(in srgb, ${appearance.color} 12%, transparent)`, ...style,\n    }}>\n      <div style={{ display: \"grid\" }}>\n        <div aria-hidden={hidden || undefined} style={{ gridArea: \"1 / 1\", visibility: hidden ? \"hidden\" : \"visible\" }}>\n          <p style={{ margin: \"0 0 4px\", fontSize: \".77em\", fontWeight: 680 }}>{appearance.label}</p>\n          <h3 style={{ margin: \"0 0 4px\", fontSize: \"1.06em\" }}>{title}</h3>\n          <p style={{ margin: 0 }}>{message}</p>\n        </div>\n        <p role=\"status\" style={{ gridArea: \"1 / 1\", margin: 0 }}>{hidden ? \"Notice dismissed.\" : \"\"}</p>\n      </div>\n      {dismissible && (\n        <button type=\"button\" onClick={() => {\n          setDismissed(!dismissed);\n          if (!dismissed) onDismiss?.();\n        }} style={{\n          marginTop: 10, padding: \"5px 10px\", background: \"transparent\", font: \"inherit\",\n          color: \"inherit\", border: \"1px solid currentColor\", borderRadius: 7, cursor: \"pointer\",\n        }}>\n          {dismissed ? \"Restore notice\" : \"Dismiss notice\"}\n        </button>\n      )}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "status",
+      "notification",
+      "dismiss"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

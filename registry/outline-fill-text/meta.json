@@ -1,0 +1,46 @@
+{
+  "slug": "outline-fill-text",
+  "name": "Outline Fill Text",
+  "category": "text",
+  "tags": [
+    "typography",
+    "text",
+    "motion"
+  ],
+  "description": {
+    "en": "A filled headline opens into an outline on pointer hover.",
+    "zh": "指针悬停时，实心标题渐变为空心描边。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Contours in type",
+      "description": "Headline text.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "stroke",
+      "type": "number",
+      "default": 1.4,
+      "description": "Outline width in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 0.5,
+        "max": 3,
+        "step": 0.1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

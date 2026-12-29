@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conic-glow",
+  "type": "registry:ui",
+  "title": "Conic Glow",
+  "description": "A rotating conic wash framed by a quiet inner surface.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/conic-glow.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface ConicGlowProps {\n  hue?: number;\n  period?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ConicGlow({ hue = 168, period = 18, className, style }: ConicGlowProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 168;\n  const duration = Number.isFinite(period) && period > 0 ? Math.max(1, period) : 0;\n\n  return (\n    <div\n      ref={root}\n      aria-hidden=\"true\"\n      className={className}\n      data-kinely-conic-glow=\"\"\n      data-running={visible}\n      style={{\n        position: \"relative\",\n        width: \"100%\",\n        height: \"100%\",\n        minHeight: 180,\n        overflow: \"hidden\",\n        isolation: \"isolate\",\n        pointerEvents: \"none\",\n        ...style,\n      }}\n    >\n      <style>{`\n        [data-kinely-conic-glow][data-running=\"false\"] .kinely-conic-glow-motion {\n          animation-play-state: paused;\n        }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-conic-glow] .kinely-conic-glow-motion { animation: none !important; }\n        }\n        .kinely-conic-glow-motion { animation-timing-function: linear; animation-iteration-count: infinite; }\n        @keyframes kinely-conic-turn { to { transform: rotate(1turn); } }\n      `}</style>\n      <div className=\"kinely-conic-glow-motion\" style={{\n        position: \"absolute\", inset: \"-90%\",\n        background: `conic-gradient(from 20deg, transparent 12%, hsl(${color} 80% 54% / .48) 28%, transparent 46%, hsl(${color + 68} 76% 52% / .37) 69%, transparent 87%)`,\n        animationDuration: duration ? `${duration}s` : undefined,\n        animationName: duration ? \"kinely-conic-turn\" : \"none\",\n      }} />\n      <div style={{\n        position: \"absolute\", inset: 12, borderRadius: 18,\n        background: \"color-mix(in srgb, Canvas 78%, transparent)\",\n        border: \"1px solid color-mix(in srgb, CanvasText 12%, transparent)\",\n      }} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "decorative",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

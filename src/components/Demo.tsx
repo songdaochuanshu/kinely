@@ -217,6 +217,15 @@ function DemoContent({
           </Component>
         </div>
       );
+    case "conic-glow":
+    case "topographic-lines":
+    case "floating-orbs":
+    case "light-rays":
+      return (
+        <div className="demo-stage demo-stage--fill" aria-hidden="true">
+          <Component {...values} style={{ position: "absolute", inset: 0 }} />
+        </div>
+      );
     case "dot-grid-wave":
     case "beam-lines":
     case "noise-gradient":
@@ -259,6 +268,10 @@ function DemoContent({
     case "highlight-sweep":
     case "wave-text":
     case "fade-words":
+    case "char-cascade":
+    case "outline-fill-text":
+    case "rotating-badge-text":
+    case "highlight-marker-text":
       return (
         <div className="demo-stage demo-stage--center">
           <Component
@@ -284,6 +297,10 @@ function DemoContent({
     case "testimonial-card":
     case "feature-card":
     case "accordion-card":
+    case "bento-grid-card":
+    case "profile-card":
+    case "notification-card":
+    case "comparison-card":
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />

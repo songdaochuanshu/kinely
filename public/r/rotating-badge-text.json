@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rotating-badge-text",
+  "type": "registry:ui",
+  "title": "Rotating Badge Text",
+  "description": "An angled stamp turns beside a steady text label.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/rotating-badge-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface RotatingBadgeTextProps {\n  text?: string;\n  badge?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\n\nexport default function RotatingBadgeText({ text = \"Spring collection\", badge = \"NEW\", className, style }: RotatingBadgeTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  return (\n    <span ref={root} className={className} style={{\n      display: \"inline-flex\", justifyContent: \"center\", alignItems: \"center\",\n      gap: \".55em\", flexWrap: \"wrap\", maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        .kinely-rotating-stamp { animation: kinely-stamp-rock 5s ease-in-out infinite alternate; }\n        @keyframes kinely-stamp-rock { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }\n        @media (prefers-reduced-motion: reduce) { .kinely-rotating-stamp { animation: none; } }\n      `}</style>\n      <span>{text}</span>\n      {badge && <span className=\"kinely-rotating-stamp\" style={{\n        fontSize: \".5em\", padding: \".4em .65em\", letterSpacing: \".06em\",\n        border: \"1px solid\", borderRadius: \".35em\", maxWidth: \"100%\",\n        background: \"color-mix(in srgb, currentColor 9%, transparent)\",\n        animationPlayState: visible ? \"running\" : \"paused\",\n      }}>{badge}</span>}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "text",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

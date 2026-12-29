@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "light-rays",
+  "type": "registry:ui",
+  "title": "Light Rays",
+  "description": "A fan of soft light beams rocks gently from the upper edge.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/light-rays.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface LightRaysProps {\n  hue?: number;\n  intensity?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function LightRays({ hue = 168, intensity = 0.65, className, style }: LightRaysProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 168;\n  const alpha = Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : 0.65;\n\n  return (\n    <div\n      ref={root}\n      aria-hidden=\"true\"\n      className={className}\n      data-kinely-light-rays=\"\"\n      data-running={visible}\n      style={{\n        position: \"relative\",\n        width: \"100%\",\n        height: \"100%\",\n        minHeight: 180,\n        overflow: \"hidden\",\n        isolation: \"isolate\",\n        pointerEvents: \"none\",\n        ...style,\n      }}\n    >\n      <style>{`\n        [data-kinely-light-rays][data-running=\"false\"] .kinely-light-rays-motion {\n          animation-play-state: paused;\n        }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-light-rays] .kinely-light-rays-motion { animation: none !important; }\n        }\n        .kinely-light-rays-motion { animation: kinely-ray-sway 12s ease-in-out infinite alternate; }\n        @keyframes kinely-ray-sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }\n      `}</style>\n      <div className=\"kinely-light-rays-motion\" style={{\n        position: \"absolute\", inset: \"-8% -32%\", transformOrigin: \"52% 0\",\n        background: `repeating-conic-gradient(from 118deg at 52% 0%, transparent 0deg 7deg, hsl(${color} 85% 58% / ${alpha * 0.32}) 13deg, transparent 21deg 28deg)`,\n        maskImage: \"linear-gradient(black 10%, transparent 92%)\",\n      }} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "decorative",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

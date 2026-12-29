@@ -1,0 +1,43 @@
+{
+  "slug": "rotating-badge-text",
+  "name": "Rotating Badge Text",
+  "category": "text",
+  "tags": [
+    "typography",
+    "text",
+    "motion"
+  ],
+  "description": {
+    "en": "An angled stamp turns beside a steady text label.",
+    "zh": "倾斜的徽章在固定文字旁缓慢旋转。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Spring collection",
+      "description": "Main label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "badge",
+      "type": "string",
+      "default": "NEW",
+      "description": "Short text inside the stamp.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

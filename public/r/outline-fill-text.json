@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-fill-text",
+  "type": "registry:ui",
+  "title": "Outline Fill Text",
+  "description": "A filled headline opens into an outline on pointer hover.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/outline-fill-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { type CSSProperties } from \"react\";\n\nexport interface OutlineFillTextProps {\n  text?: string;\n  stroke?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\n\nexport default function OutlineFillText({ text = \"Contours in type\", stroke = 1.4, className, style }: OutlineFillTextProps) {\n  const width = Number.isFinite(stroke) ? Math.min(4, Math.max(0.5, stroke)) : 1.4;\n  return (\n    <span className={className} style={{ overflowWrap: \"anywhere\", ...style }}>\n      <style>{`\n        .kinely-outline-fill { color: inherit; transition: -webkit-text-fill-color 350ms ease; }\n        @media (hover: hover) {\n          .kinely-outline-fill:hover { -webkit-text-fill-color: transparent; }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-outline-fill { transition: none; } }\n      `}</style>\n      <span className=\"kinely-outline-fill\" style={{\n        WebkitTextStrokeWidth: width, WebkitTextStrokeColor: \"currentColor\",\n      }}>{text}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "text",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
