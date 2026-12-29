@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile-card",
+  "type": "registry:ui",
+  "title": "Profile Card",
+  "description": "A compact profile with an initials fallback and an optional profile link.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/profile-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties } from \"react\";\n\nexport interface ProfileCardProps {\n  name?: string;\n  role?: string;\n  bio?: string;\n  avatar?: string;\n  href?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ProfileCard({\n  name = \"Mara Chen\", role = \"Product designer\", bio = \"Working on wayfinding and accessibility.\",\n  avatar, href, className, style,\n}: ProfileCardProps) {\n  const [failedAvatar, setFailedAvatar] = useState<string>();\n  const initials = name.trim().split(/\\s+/u).slice(0, 2).map((word) => Array.from(word)[0] ?? \"\").join(\"\");\n  return (\n    <article className={className} style={{\n      padding: 18, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\",\n      borderRadius: 16, ...style,\n    }}>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 12 }}>\n        <span aria-hidden=\"true\" style={{\n          display: \"grid\", placeItems: \"center\", width: 48, height: 48, flex: \"0 0 48px\",\n          borderRadius: \"50%\", overflow: \"hidden\", fontWeight: 750,\n          background: \"color-mix(in srgb, currentColor 13%, transparent)\",\n        }}>\n          {avatar && avatar !== failedAvatar\n            ? <img alt=\"\" src={avatar} onError={() => setFailedAvatar(avatar)} style={{ width: \"100%\", height: \"100%\", objectFit: \"cover\" }} />\n            : initials.toLocaleUpperCase()}\n        </span>\n        <div style={{ minWidth: 0 }}>\n          <h3 style={{ margin: 0, fontSize: \"1.06em\" }}>{href ? <a href={href} style={{ color: \"inherit\" }}>{name}</a> : name}</h3>\n          {role && <p style={{ margin: 0, fontSize: \".83em\" }}>{role}</p>}\n        </div>\n      </div>\n      {bio && <p style={{ margin: \"12px 0 0\" }}>{bio}</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "profile",
+      "avatar",
+      "contact"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

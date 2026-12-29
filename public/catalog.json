@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T17:31:56.876Z",
+  "generatedAt": "2026-12-29T17:36:48.286Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 72,
+  "count": 84,
   "components": [
     {
       "slug": "accordion-card",
@@ -424,6 +424,50 @@
       "sourceBytes": 8726
     },
     {
+      "slug": "bento-grid-card",
+      "name": "Bento Grid Card",
+      "category": "cards",
+      "tags": [
+        "overview",
+        "grid",
+        "summary"
+      ],
+      "description": {
+        "en": "A compact overview card with a lead tile and a responsive grid of supporting metrics.",
+        "zh": "由主卡和响应式指标小卡组成的概览面板。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Studio overview",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "wideLead",
+          "type": "boolean",
+          "default": true,
+          "description": "Let the first tile span the full grid.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1882
+    },
+    {
       "category": "text",
       "dependencies": [],
       "description": {
@@ -680,6 +724,156 @@
         "keyboard": true
       },
       "sourceBytes": 5926
+    },
+    {
+      "slug": "char-cascade",
+      "name": "Char Cascade",
+      "category": "text",
+      "tags": [
+        "typography",
+        "text",
+        "motion"
+      ],
+      "description": {
+        "en": "Characters settle into place in sequence, with stable wrapping and a single accessible text label.",
+        "zh": "字符依次落位，保留自然换行并作为一段文字朗读。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Make room for motion",
+          "description": "Text to reveal.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 28,
+          "description": "Delay between characters in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 80,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2525
+    },
+    {
+      "slug": "comparison-card",
+      "name": "Comparison Card",
+      "category": "cards",
+      "tags": [
+        "comparison",
+        "table",
+        "plans"
+      ],
+      "description": {
+        "en": "A compact table for comparing two options against the same criteria.",
+        "zh": "在一张紧凑的表格中按同样的标准比较两个选项。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Compare plans",
+          "description": "Table caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "left",
+          "type": "string",
+          "default": "Studio",
+          "description": "First option.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "default": "Team",
+          "description": "Second option.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1991
+    },
+    {
+      "slug": "conic-glow",
+      "name": "Conic Glow",
+      "category": "hero",
+      "tags": [
+        "background",
+        "decorative",
+        "motion"
+      ],
+      "description": {
+        "en": "A rotating conic wash framed by a quiet inner surface.",
+        "zh": "旋转的锥形光晕环绕低调的内层底色。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 168,
+          "description": "Base color hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "default": 18,
+          "description": "Seconds per turn. Zero holds the glow still.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 45,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2400
     },
     {
       "category": "data",
@@ -1374,6 +1568,56 @@
       "sourceBytes": 6550
     },
     {
+      "slug": "floating-orbs",
+      "name": "Floating Orbs",
+      "category": "hero",
+      "tags": [
+        "background",
+        "decorative",
+        "motion"
+      ],
+      "description": {
+        "en": "Translucent circles drift at different speeds to suggest depth.",
+        "zh": "半透明圆球以不同速度漂移，呈现层次感。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": 5,
+          "description": "Number of drifting orbs.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 10,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 168,
+          "description": "Base color hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2483
+    },
+    {
       "slug": "funnel-bars",
       "name": "Funnel Bars",
       "category": "data",
@@ -1885,6 +2129,53 @@
       "sourceBytes": 8642
     },
     {
+      "slug": "highlight-marker-text",
+      "name": "Highlight Marker Text",
+      "category": "text",
+      "tags": [
+        "typography",
+        "text",
+        "motion"
+      ],
+      "description": {
+        "en": "A marker stroke appears under a selected phrase as it enters the viewport.",
+        "zh": "词组进入视口时，马克笔底色从左到右展开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Read this before you ship",
+          "description": "Text behind the marker stroke.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 51,
+          "description": "Marker hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1696
+    },
+    {
       "slug": "highlight-sweep",
       "name": "Highlight Sweep",
       "category": "text",
@@ -2159,6 +2450,56 @@
         "keyboard": true
       },
       "sourceBytes": 6326
+    },
+    {
+      "slug": "light-rays",
+      "name": "Light Rays",
+      "category": "hero",
+      "tags": [
+        "background",
+        "decorative",
+        "motion"
+      ],
+      "description": {
+        "en": "A fan of soft light beams rocks gently from the upper edge.",
+        "zh": "一束束柔光从上缘散开，轻微摆动。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 168,
+          "description": "Base color hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "default": 0.65,
+          "description": "Beam opacity.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2161
     },
     {
       "slug": "line-chart-draw",
@@ -2584,6 +2925,73 @@
       "sourceBytes": 7632
     },
     {
+      "slug": "notification-card",
+      "name": "Notification Card",
+      "category": "cards",
+      "tags": [
+        "status",
+        "notification",
+        "dismiss"
+      ],
+      "description": {
+        "en": "A notice with a text-labeled tone and a keyboard-friendly dismiss and restore action.",
+        "zh": "以文字标明通知类型，支持键盘关闭和恢复。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Export ready",
+          "description": "Notice heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": "Your reports are ready to download.",
+          "description": "Notice body.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "tone",
+          "type": "string",
+          "default": "success",
+          "description": "Visual and text category.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "info",
+              "success",
+              "warning"
+            ]
+          }
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "default": true,
+          "description": "Show the dismiss and restore control.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2197
+    },
+    {
       "slug": "odometer",
       "name": "Odometer",
       "category": "data",
@@ -2728,6 +3136,53 @@
         "keyboard": true
       },
       "sourceBytes": 8267
+    },
+    {
+      "slug": "outline-fill-text",
+      "name": "Outline Fill Text",
+      "category": "text",
+      "tags": [
+        "typography",
+        "text",
+        "motion"
+      ],
+      "description": {
+        "en": "A filled headline opens into an outline on pointer hover.",
+        "zh": "指针悬停时，实心标题渐变为空心描边。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Contours in type",
+          "description": "Headline text.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stroke",
+          "type": "number",
+          "default": 1.4,
+          "description": "Outline width in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1007
     },
     {
       "slug": "pagination-dots",
@@ -3015,6 +3470,59 @@
         "keyboard": true
       },
       "sourceBytes": 6834
+    },
+    {
+      "slug": "profile-card",
+      "name": "Profile Card",
+      "category": "cards",
+      "tags": [
+        "profile",
+        "avatar",
+        "contact"
+      ],
+      "description": {
+        "en": "A compact profile with an initials fallback and an optional profile link.",
+        "zh": "紧凑的个人资料卡，头像缺失时显示首字母，可附个人主页链接。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": "Mara Chen",
+          "description": "Display name.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": "Product designer",
+          "description": "Role or short subtitle.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "bio",
+          "type": "string",
+          "default": "Working on wayfinding and accessibility.",
+          "description": "Short biography.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1817
     },
     {
       "slug": "progress-ring",
@@ -3306,6 +3814,50 @@
         "keyboard": true
       },
       "sourceBytes": 5060
+    },
+    {
+      "slug": "rotating-badge-text",
+      "name": "Rotating Badge Text",
+      "category": "text",
+      "tags": [
+        "typography",
+        "text",
+        "motion"
+      ],
+      "description": {
+        "en": "An angled stamp turns beside a steady text label.",
+        "zh": "倾斜的徽章在固定文字旁缓慢旋转。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Spring collection",
+          "description": "Main label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "default": "NEW",
+          "description": "Short text inside the stamp.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1737
     },
     {
       "slug": "scale-on-scroll",
@@ -4700,6 +5252,56 @@
         "keyboard": true
       },
       "sourceBytes": 4820
+    },
+    {
+      "slug": "topographic-lines",
+      "name": "Topographic Lines",
+      "category": "hero",
+      "tags": [
+        "background",
+        "decorative",
+        "motion"
+      ],
+      "description": {
+        "en": "Layered contour lines with a slow sideways drift.",
+        "zh": "多层等高线向侧面缓慢漂移。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "density",
+          "type": "number",
+          "default": 16,
+          "description": "Number of contour lines.",
+          "control": {
+            "kind": "range",
+            "min": 5,
+            "max": 32,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 168,
+          "description": "Base color hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2793
     },
     {
       "slug": "typewriter",

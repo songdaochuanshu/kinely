@@ -1,0 +1,43 @@
+{
+  "slug": "bento-grid-card",
+  "name": "Bento Grid Card",
+  "category": "cards",
+  "tags": [
+    "overview",
+    "grid",
+    "summary"
+  ],
+  "description": {
+    "en": "A compact overview card with a lead tile and a responsive grid of supporting metrics.",
+    "zh": "由主卡和响应式指标小卡组成的概览面板。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Studio overview",
+      "description": "Card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "wideLead",
+      "type": "boolean",
+      "default": true,
+      "description": "Let the first tile span the full grid.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

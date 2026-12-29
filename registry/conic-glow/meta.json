@@ -1,0 +1,49 @@
+{
+  "slug": "conic-glow",
+  "name": "Conic Glow",
+  "category": "hero",
+  "tags": [
+    "background",
+    "decorative",
+    "motion"
+  ],
+  "description": {
+    "en": "A rotating conic wash framed by a quiet inner surface.",
+    "zh": "旋转的锥形光晕环绕低调的内层底色。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 168,
+      "description": "Base color hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "period",
+      "type": "number",
+      "default": 18,
+      "description": "Seconds per turn. Zero holds the glow still.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 45,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

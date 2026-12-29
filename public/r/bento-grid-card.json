@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid-card",
+  "type": "registry:ui",
+  "title": "Bento Grid Card",
+  "description": "A compact overview card with a lead tile and a responsive grid of supporting metrics.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/bento-grid-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface BentoMetric {\n  label: string;\n  value: string;\n  note?: string;\n}\n\nexport interface BentoGridCardProps {\n  title?: string;\n  wideLead?: boolean;\n  metrics?: readonly BentoMetric[];\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly BentoMetric[] = [\n  { label: \"Published this week\", value: \"12\", note: \"Across 3 collections\" },\n  { label: \"Drafts\", value: \"5\" },\n  { label: \"In review\", value: \"2\" },\n];\n\nexport default function BentoGridCard({\n  title = \"Studio overview\", wideLead = true, metrics = sample, className, style,\n}: BentoGridCardProps) {\n  return (\n    <article className={className} style={{\n      padding: 16, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      border: \"1px solid color-mix(in srgb, currentColor 22%, transparent)\",\n      borderRadius: 16, background: \"color-mix(in srgb, currentColor 4%, transparent)\", ...style,\n    }}>\n      <h3 style={{ margin: \"0 0 12px\", fontSize: \"1rem\" }}>{title}</h3>\n      {metrics.length ? (\n        <dl style={{ margin: 0, display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(min(100%, 100px), 1fr))\", gap: 8 }}>\n          {metrics.map(({ label, value, note }, index) => (\n            <div key={index} style={{\n              gridColumn: wideLead && index === 0 ? \"1 / -1\" : undefined,\n              padding: 12, borderRadius: 11,\n              background: \"color-mix(in srgb, currentColor 8%, transparent)\",\n            }}>\n              <dt style={{ fontSize: \".82em\" }}>{label}</dt>\n              <dd style={{ margin: 0, fontSize: \"1.45em\", fontWeight: 720, lineHeight: 1.3 }}>{value}</dd>\n              {note && <dd style={{ margin: 0, fontSize: \".78em\" }}>{note}</dd>}\n            </div>\n          ))}\n        </dl>\n      ) : <p style={{ margin: 0 }}>No metrics yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "overview",
+      "grid",
+      "summary"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

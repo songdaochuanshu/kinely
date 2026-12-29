@@ -1,0 +1,46 @@
+{
+  "slug": "char-cascade",
+  "name": "Char Cascade",
+  "category": "text",
+  "tags": [
+    "typography",
+    "text",
+    "motion"
+  ],
+  "description": {
+    "en": "Characters settle into place in sequence, with stable wrapping and a single accessible text label.",
+    "zh": "字符依次落位，保留自然换行并作为一段文字朗读。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Make room for motion",
+      "description": "Text to reveal.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 28,
+      "description": "Delay between characters in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 80,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "profile-card",
+  "name": "Profile Card",
+  "category": "cards",
+  "tags": [
+    "profile",
+    "avatar",
+    "contact"
+  ],
+  "description": {
+    "en": "A compact profile with an initials fallback and an optional profile link.",
+    "zh": "紧凑的个人资料卡，头像缺失时显示首字母，可附个人主页链接。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": "Mara Chen",
+      "description": "Display name.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "default": "Product designer",
+      "description": "Role or short subtitle.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "bio",
+      "type": "string",
+      "default": "Working on wayfinding and accessibility.",
+      "description": "Short biography.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

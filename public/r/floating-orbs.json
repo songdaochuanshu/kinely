@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-orbs",
+  "type": "registry:ui",
+  "title": "Floating Orbs",
+  "description": "Translucent circles drift at different speeds to suggest depth.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/floating-orbs.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface FloatingOrbsProps {\n  count?: number;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function FloatingOrbs({ count = 5, hue = 168, className, style }: FloatingOrbsProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const total = Number.isFinite(count) ? Math.max(1, Math.min(10, Math.round(count))) : 5;\n  const color = Number.isFinite(hue) ? hue : 168;\n\n  return (\n    <div\n      ref={root}\n      aria-hidden=\"true\"\n      className={className}\n      data-kinely-floating-orbs=\"\"\n      data-running={visible}\n      style={{\n        position: \"relative\",\n        width: \"100%\",\n        height: \"100%\",\n        minHeight: 180,\n        overflow: \"hidden\",\n        isolation: \"isolate\",\n        pointerEvents: \"none\",\n        ...style,\n      }}\n    >\n      <style>{`\n        [data-kinely-floating-orbs][data-running=\"false\"] .kinely-floating-orbs-motion {\n          animation-play-state: paused;\n        }\n        @media (prefers-reduced-motion: reduce) {\n          [data-kinely-floating-orbs] .kinely-floating-orbs-motion { animation: none !important; }\n        }\n        .kinely-floating-orbs-motion { animation: kinely-orb-drift 8s ease-in-out infinite alternate; }\n        @keyframes kinely-orb-drift { from { transform: translate(-10%, 12%); } to { transform: translate(16%, -28%); } }\n      `}</style>\n      {Array.from({ length: total }, (_, index) => {\n        const tint = color + index * 25;\n        return (\n          <span key={index} className=\"kinely-floating-orbs-motion\" style={{\n            position: \"absolute\", borderRadius: \"50%\", width: `clamp(44px, ${12 + (index * 7 % 19)}%, 180px)`,\n            aspectRatio: \"1\", left: `${5 + (index * 29 % 82)}%`, top: `${8 + (index * 37 % 66)}%`,\n            background: `radial-gradient(circle at 32% 27%, hsl(${tint} 85% 70% / .56), hsl(${tint} 72% 53% / .18) 62%, transparent 78%)`,\n            animationDuration: `${5 + index * 1.3}s`, animationDelay: `${-index * 0.8}s`,\n          }} />\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "decorative",
+      "motion"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

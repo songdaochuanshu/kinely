@@ -1,0 +1,52 @@
+{
+  "slug": "comparison-card",
+  "name": "Comparison Card",
+  "category": "cards",
+  "tags": [
+    "comparison",
+    "table",
+    "plans"
+  ],
+  "description": {
+    "en": "A compact table for comparing two options against the same criteria.",
+    "zh": "在一张紧凑的表格中按同样的标准比较两个选项。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Compare plans",
+      "description": "Table caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "left",
+      "type": "string",
+      "default": "Studio",
+      "description": "First option.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "right",
+      "type": "string",
+      "default": "Team",
+      "description": "Second option.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

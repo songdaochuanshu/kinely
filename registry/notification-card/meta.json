@@ -1,0 +1,66 @@
+{
+  "slug": "notification-card",
+  "name": "Notification Card",
+  "category": "cards",
+  "tags": [
+    "status",
+    "notification",
+    "dismiss"
+  ],
+  "description": {
+    "en": "A notice with a text-labeled tone and a keyboard-friendly dismiss and restore action.",
+    "zh": "以文字标明通知类型，支持键盘关闭和恢复。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Export ready",
+      "description": "Notice heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "default": "Your reports are ready to download.",
+      "description": "Notice body.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "success",
+      "description": "Visual and text category.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "info",
+          "success",
+          "warning"
+        ]
+      }
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the dismiss and restore control.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
