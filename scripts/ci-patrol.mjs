@@ -60,11 +60,11 @@ await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const pages = [
-  { id: "home", hash: "#/", expectText: "Kinely" },
+  { id: "home", hash: "#/", expectText: "Browse the library" },
   { id: "admin-demo-en", hash: "#/admin?demo", expectText: "Recent visits" },
   { id: "admin-demo-zh", hash: "?lang=zh#/admin?demo", expectText: "最近访问" },
-  { id: "pricing-en", hash: "?lang=en#/pricing", expectText: "All 72 components, free to use.", forbidText: ["validation", "Pro doesn't exist yet", "TBD"] },
-  { id: "pricing-zh", hash: "?lang=zh#/pricing", expectText: "72 个组件免费开放", forbidText: ["验证期", "验证版组件", "Pro 还不存在", "待定"] },
+  { id: "pricing-en", hash: "?lang=en#/pricing", expectText: `All ${components.length} components, free to use.`, forbidText: ["validation", "Pro doesn't exist yet", "TBD"] },
+  { id: "pricing-zh", hash: "?lang=zh#/pricing", expectText: `${components.length} 个组件免费开放`, forbidText: ["验证期", "验证版组件", "Pro 还不存在", "待定"] },
   { id: "mcp-en", hash: "?lang=en#/mcp", expectText: "Ready to use today", forbidText: ["planned, not live yet", "validation passes", "phase-1.5"] },
   { id: "mcp-zh", hash: "?lang=zh#/mcp", expectText: "现在就能用", forbidText: ["规划中", "尚未上线", "验证通过", "1.5 期"] },
   { id: "library", hash: "#/library", expectText: components[0].name },

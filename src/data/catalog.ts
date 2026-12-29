@@ -1,5 +1,8 @@
 import type { ComponentMeta } from "../types";
-import type { ComponentType } from "react";
+import { lazy, type ComponentType } from "react";
+import AuroraField from "../../registry/aurora-field/component";
+import BlurRevealText from "../../registry/blur-reveal-text/component";
+import MagneticButton from "../../registry/magnetic-button/component";
 
 /**
  * The registry folder is the single source of truth. Everything the
@@ -10,39 +13,52 @@ const metaModules = import.meta.glob<ComponentMeta>("../../registry/*/meta.json"
   eager: true,
   import: "default",
 });
-const componentModules = import.meta.glob<{ default: ComponentType<Record<string, unknown>> }>(
+type Preview = ComponentType<Record<string, unknown>>;
+
+// Keep the home hero available on the first render.
+const heroComponents: Record<string, Preview> = {
+  "aurora-field": AuroraField,
+  "blur-reveal-text": BlurRevealText as unknown as Preview,
+  "magnetic-button": MagneticButton as unknown as Preview,
+};
+const componentModules = import.meta.glob<{ default: Preview }>([
   "../../registry/*/component.tsx",
-  { eager: true },
-);
-const sourceModules = import.meta.glob<string>("../../registry/*/component.tsx", {
-  query: "?raw",
-  import: "default",
-});
+  "!../../registry/{aurora-field,blur-reveal-text,magnetic-button}/component.tsx",
+]);
 
 const slugOf = (path: string) => path.split("/").slice(-2)[0];
 
 export interface CatalogEntry {
   meta: ComponentMeta;
-  Component: ComponentType<Record<string, unknown>>;
+  Component: Preview;
   loadSource: () => Promise<string>;
 }
 
 const rawEntries: CatalogEntry[] = Object.entries(metaModules)
   .map(([path, meta]) => {
     const slug = slugOf(path);
-    const compKey = Object.keys(componentModules).find((k) => slugOf(k) === slug);
-    const srcKey = Object.keys(sourceModules).find((k) => slugOf(k) === slug);
-    if (!compKey || !srcKey) throw new Error(`registry/${slug}: missing component.tsx`);
-    let cached: Promise<string> | null = null;
+    const loadComponent = componentModules[`../../registry/${slug}/component.tsx`];
+    const hero = heroComponents[slug];
+    if (!hero && !loadComponent) throw new Error(`registry/${slug}: missing component.tsx`);
+
+    let cached: Promise<string> | undefined;
     const loadSource = () => {
-      if (!cached) cached = sourceModules[srcKey]();
+      cached ??= fetch(`${import.meta.env.BASE_URL}r/${slug}.json`)
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`Could not load ${slug} source`);
+          const item = await response.json();
+          const source = item?.files?.[0]?.content;
+          if (typeof source !== "string" || !source) throw new Error(`Missing ${slug} source`);
+          return source;
+        })
+        .catch((error: unknown) => {
+          cached = undefined;
+          throw error;
+        });
       return cached;
     };
-    return {
-      meta,
-      Component: componentModules[compKey].default,
-      loadSource,
-    };
+
+    return { meta, Component: hero ?? lazy(loadComponent), loadSource };
   })
   .sort((a, b) => a.meta.name.localeCompare(b.meta.name));
 

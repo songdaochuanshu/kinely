@@ -32,10 +32,11 @@ export function AuroraField({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motion.matches;
     let raf = 0;
     let running = false;
-    let visible = true;
+    let visible = false;
     let w = 0;
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -101,14 +102,24 @@ export function AuroraField({
     ro.observe(canvas);
     const onVis = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVis);
+    const onMotion = () => {
+      reduced = motion.matches;
+      if (reduced) {
+        stop();
+        draw(4000);
+      } else {
+        start();
+      }
+    };
+    motion.addEventListener("change", onMotion);
     resize();
-    start();
 
     return () => {
       stop();
       io.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      motion.removeEventListener("change", onMotion);
     };
   }, [speed, intensity, hue]);
 

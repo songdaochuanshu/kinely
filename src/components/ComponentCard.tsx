@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { CatalogEntry } from "../data/catalog";
 import { CATEGORIES } from "../types";
 import { useShell } from "../i18n";
@@ -22,6 +22,24 @@ const INTERACTIVE_SELECTOR = [
 
 export function ComponentCard({ entry, index }: { entry: CatalogEntry; index: number }) {
   const { lang } = useShell();
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [showPreview, setShowPreview] = useState(false);
+
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview || showPreview) return;
+    if (!("IntersectionObserver" in window)) {
+      setShowPreview(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setShowPreview(true);
+    }, { rootMargin: "500px 0px" });
+    observer.observe(preview);
+    return () => observer.disconnect();
+  }, [showPreview]);
   const { meta } = entry;
   const cat = CATEGORIES.find((c) => c.id === meta.category);
   const href = `#/c/${meta.slug}`;
@@ -41,8 +59,8 @@ export function ComponentCard({ entry, index }: { entry: CatalogEntry; index: nu
 
   return (
     <article className={`wall-card wall-card--${meta.category}`} onClick={onCardClick}>
-      <div className="wall-card__preview">
-        <Demo entry={entry} values={defaultValues(entry)} />
+      <div className="wall-card__preview" ref={previewRef}>
+        {showPreview && <Demo entry={entry} values={defaultValues(entry)} />}
       </div>
       <div className="wall-card__meta">
         <span className="wall-card__index">{String(index + 1).padStart(2, "0")}</span>

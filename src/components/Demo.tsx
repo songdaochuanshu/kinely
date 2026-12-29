@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ComponentType } from "react";
+import { Component as ErrorBoundaryBase, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from "react";
+import { useShell } from "../i18n";
 import type { CatalogEntry } from "../data/catalog";
 
 function ScrollProgressStage({
@@ -151,7 +152,7 @@ function BackToTopStage({
  * Adding a component needs no change here unless it takes children or
  * needs a stage (backgrounds, wrappers) — then add one case.
  */
-export function Demo({
+function DemoContent({
   entry,
   values,
   stage = "card",
@@ -341,6 +342,31 @@ export function Demo({
         </div>
       );
   }
+}
+
+class PreviewBoundary extends ErrorBoundaryBase<{ children: ReactNode; fallback: ReactNode }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+export function Demo(props: Parameters<typeof DemoContent>[0]) {
+  const { t } = useShell();
+  if (props.stage === "hero") return <DemoContent {...props} />;
+
+  return (
+    <PreviewBoundary fallback={<p className="preview-status" role="status">{t("previewFailed")}</p>}>
+      <Suspense fallback={<p className="preview-status" role="status">{t("previewLoading")}</p>}>
+        <DemoContent {...props} />
+      </Suspense>
+    </PreviewBoundary>
+  );
 }
 
 export const defaultValues = (entry: CatalogEntry): Record<string, string | number | boolean> =>

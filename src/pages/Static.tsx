@@ -74,11 +74,11 @@ export function Pricing() {
   return (
     <main className="page prose">
       <p className="kicker"><span className="kicker__bar" aria-hidden="true" />{zh ? "定价" : "Pricing"}</p>
-      <h1>{zh ? "72 个组件免费开放" : "All 72 components, free to use. Pro is coming soon."}</h1>
+      <h1>{zh ? `${catalog.length} 个组件免费开放` : `All ${catalog.length} components, free to use. Pro is coming soon.`}</h1>
       <p className="lede">
         {zh
-          ? "免费版包含全部 72 个组件，可用于商业项目。许可为 MIT + Commons Clause；组件本身不可打包转卖。"
-          : "The free plan includes all 72 components for commercial use under MIT + Commons Clause. You may not resell the components themselves as a bundle."}
+          ? `免费版包含全部 ${catalog.length} 个组件，可用于商业项目。许可为 MIT + Commons Clause；组件本身不可打包转卖。`
+          : `The free plan includes all ${catalog.length} components for commercial use under MIT + Commons Clause. You may not resell the components themselves as a bundle.`}
       </p>
 
       <div className="price-grid">
@@ -86,7 +86,7 @@ export function Pricing() {
           <h2>{zh ? "免费版" : "Free"}</h2>
           <p className="price-card__amount">$0</p>
           <ul>
-            <li>{zh ? "全部 72 个组件，完整开放" : "All 72 components, fully available"}</li>
+            <li>{zh ? `全部 ${catalog.length} 个组件，完整开放` : `All ${catalog.length} components, fully available`}</li>
             <li>{zh ? "复制源码 / AI 提示词 / shadcn 安装" : "Copy source, AI prompt, or shadcn install"}</li>
             <li>{zh ? "可商用（MIT + Commons Clause）" : "Commercial use (MIT + Commons Clause)"}</li>
           </ul>

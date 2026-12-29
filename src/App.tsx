@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ShellProvider } from "./i18n";
 import { Header, Footer, type Route } from "./components/Header";
 import { Home } from "./pages/Home";
@@ -23,17 +23,26 @@ function parseRoute(hash: string): Route {
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
+  const focusOnNavigation = useRef(false);
 
   useEffect(() => {
     const onHash = () => {
+      focusOnNavigation.current = true;
       setRoute(parseRoute(window.location.hash));
-      window.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   useEffect(() => {
+    if (focusOnNavigation.current) {
+      focusOnNavigation.current = false;
+      const main = document.querySelector("main");
+      const target = main?.querySelector("h1") ?? main;
+      target?.setAttribute("tabindex", "-1");
+      target?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
     if (route.page === "admin") return; // never count the owner checking stats
     track("page_view", {
       path: route.page === "detail" ? `/c/${route.slug}` : route.page === "home" ? "/" : `/${route.page}`,

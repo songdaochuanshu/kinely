@@ -21,6 +21,17 @@ export function Header({ route }: { route: Route }) {
   const { lang, setLang, theme, toggleTheme, t } = useShell();
   return (
     <header className="site-header">
+      <button
+        type="button"
+        className="skip-link"
+        onClick={() => {
+          const main = document.querySelector("main");
+          main?.setAttribute("tabindex", "-1");
+          main?.focus();
+        }}
+      >
+        {t("skipContent")}
+      </button>
       <a className="logo" href="#/" aria-label="Kinely home">
         <span className="logo__mark" aria-hidden="true">
           <i /><i /><i />

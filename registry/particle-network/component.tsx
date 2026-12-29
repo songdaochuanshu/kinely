@@ -82,7 +82,7 @@ export function ParticleNetwork({
     let light = isLightSurface(canvas);
     let raf = 0;
     let running = false;
-    let visible = true;
+    let visible = false;
     let lastTime = 0;
     let w = 0;
     let h = 0;
@@ -245,7 +245,6 @@ export function ParticleNetwork({
     mq.addEventListener("change", onMotion);
 
     resize();
-    start();
 
     return () => {
       stop();

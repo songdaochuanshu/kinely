@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T05:36:58.516Z",
+  "generatedAt": "2026-12-29T17:31:56.876Z",
   "categories": [
     "hero",
     "text",
@@ -132,7 +132,7 @@
         "aurora",
         "hero"
       ],
-      "sourceBytes": 3882
+      "sourceBytes": 4163
     },
     {
       "slug": "aurora-ribbons",
@@ -208,7 +208,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 6607
+      "sourceBytes": 6595
     },
     {
       "slug": "back-to-top",
@@ -421,7 +421,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8738
+      "sourceBytes": 8726
     },
     {
       "category": "text",
@@ -1014,7 +1014,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 7145
+      "sourceBytes": 7133
     },
     {
       "slug": "expand-gallery",
@@ -1806,7 +1806,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8942
+      "sourceBytes": 8930
     },
     {
       "slug": "heatmap-grid",
@@ -2505,7 +2505,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 7352
+      "sourceBytes": 7340
     },
     {
       "slug": "noise-gradient",
@@ -2581,7 +2581,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 7644
+      "sourceBytes": 7632
     },
     {
       "slug": "odometer",
@@ -2727,7 +2727,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8279
+      "sourceBytes": 8267
     },
     {
       "slug": "pagination-dots",
@@ -2947,7 +2947,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8263
+      "sourceBytes": 8251
     },
     {
       "slug": "pricing-card",
@@ -4143,7 +4143,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8481
+      "sourceBytes": 8469
     },
     {
       "slug": "stacked-cards",
@@ -4294,7 +4294,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 8733
+      "sourceBytes": 8721
     },
     {
       "slug": "stat-delta",
@@ -4922,7 +4922,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 5580
+      "sourceBytes": 5568
     },
     {
       "slug": "wave-text",
