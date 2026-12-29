@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "arrow-slide-button",
+  "type": "registry:ui",
+  "title": "Arrow Slide Button",
+  "description": "An action or link whose arrow slides forward on hover or keyboard focus.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/arrow-slide-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties, MouseEventHandler } from \"react\";\n\nexport interface ArrowSlideButtonProps {\n  label?: string;\n  href?: string;\n  onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ArrowSlideButton({\n  label = \"View details\", href, onClick, className, style,\n}: ArrowSlideButtonProps) {\n  const appearance: CSSProperties = {\n    display: \"inline-flex\", alignItems: \"center\", gap: 7, color: \"inherit\", background: \"transparent\",\n    font: \"inherit\", cursor: \"pointer\", textDecoration: \"none\", border: \"1px solid currentColor\",\n    maxWidth: \"100%\", minWidth: 0, borderRadius: 10, padding: \"6px 9px\", ...style,\n  };\n  const content = <>\n    <style>{`\n      .kinely-slide-arrow { transition: transform 240ms cubic-bezier(.21,.72,.38,1); }\n      [data-kinely-arrow-slide]:is(:hover,:focus-visible) .kinely-slide-arrow { transform: translateX(5px) scaleX(1.15); }\n      [data-kinely-arrow-slide]:dir(rtl) svg { scale: -1 1; }\n      @media (prefers-reduced-motion: reduce) { [data-kinely-arrow-slide] .kinely-slide-arrow { transition: none; transform: none !important; } }\n    `}</style>\n    <span style={{ minWidth: 0, overflowWrap: \"anywhere\" }}>{label}</span>\n    <svg width=\"30\" height=\"20\" viewBox=\"0 0 30 20\" aria-hidden=\"true\" style={{ flex: \"0 0 30px\", overflow: \"hidden\" }}>\n      <path d=\"M3 10h16m-5-5 5 5-5 5\" className=\"kinely-slide-arrow\" fill=\"none\" stroke=\"currentColor\"\n        strokeWidth=\"1.6\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  </>;\n  return href\n    ? <a href={href} className={className} data-kinely-arrow-slide=\"\" style={appearance} onClick={onClick}>{content}</a>\n    : <button type=\"button\" className={className} data-kinely-arrow-slide=\"\" style={appearance} onClick={onClick}>{content}</button>;\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "arrow",
+      "focus"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

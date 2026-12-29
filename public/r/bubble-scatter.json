@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble-scatter",
+  "type": "registry:ui",
+  "title": "Bubble Scatter",
+  "description": "An x–y scatter plot with an additional size dimension and a text legend.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/bubble-scatter.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface BubblePoint {\n  label: string;\n  x: number;\n  y: number;\n  size: number;\n}\n\nexport interface BubbleScatterProps {\n  title?: string;\n  points?: readonly BubblePoint[];\n  maxRadius?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly BubblePoint[] = [\n  { label: \"North\", x: 12, y: 47, size: 12 },\n  { label: \"East\", x: 36, y: 24, size: 27 },\n  { label: \"South\", x: 53, y: 61, size: 43 },\n  { label: \"West\", x: 82, y: 75, size: 35 },\n];\nconst colors = [\"#479682\", \"#6d83cc\", \"#bb8250\", \"#aa5c82\"];\nconst number = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 5, notation: \"compact\" });\n\nfunction fit(values: readonly number[], start: number, end: number) {\n  const scale = values.reduce((largest, value) => Math.max(largest, Math.abs(value)), 1);\n  const low = values.reduce((smallest, value) => Math.min(smallest, value / scale), Infinity);\n  const high = values.reduce((largest, value) => Math.max(largest, value / scale), -Infinity);\n  return (value: number) => high === low ? (start + end) / 2\n    : start + (end - start) * ((value / scale - low) / (high - low));\n}\n\nexport default function BubbleScatter({\n  title = \"Regional activity\", points = sample, maxRadius = 19, className, style,\n}: BubbleScatterProps) {\n  const root = useRef<HTMLElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const data = points.filter(({ x, y, size }) => Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(size) && size > 0);\n  const largest = data.reduce((max, point) => Math.max(max, point.size), 0);\n  const radius = Number.isFinite(maxRadius) ? Math.max(7, Math.min(24, maxRadius)) : 19;\n  const projectX = fit(data.map(point => point.x), 31, 289);\n  const projectY = fit(data.map(point => point.y), 110, 30);\n\n  return (\n    <figure ref={root} className={className} data-kinely-bubbles={visible ? \"visible\" : \"paused\"} style={{\n      margin: 0, minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        .kinely-bubble-point { animation: kinely-bubble-appear 520ms ease-out both; transform-box: fill-box; transform-origin: center; }\n        [data-kinely-bubbles=\"paused\"] .kinely-bubble-point { animation-play-state: paused; }\n        @keyframes kinely-bubble-appear { from { opacity: .45; transform: scale(.72); } }\n        @media (prefers-reduced-motion: reduce) { .kinely-bubble-point { animation: none; } }\n      `}</style>\n      <figcaption style={{ fontWeight: 700 }}>{title}</figcaption>\n      {data.length ? <>\n        <svg aria-hidden=\"true\" viewBox=\"0 0 320 140\" width=\"100%\" style={{ display: \"block\", maxHeight: 205 }}>\n          <path d=\"M7 8V133H313 M7 99H313 M7 65H313 M7 31H313\" fill=\"none\" stroke=\"currentColor\" opacity={.18} />\n          {data.map(({ label, x, y, size }, index) => <circle key={index}\n            className=\"kinely-bubble-point\" cx={projectX(x)} cy={projectY(y)}\n            r={Math.max(2.5, radius * Math.sqrt(size / largest))}\n            fill={colors[index % colors.length]} fillOpacity={.64} stroke=\"currentColor\" strokeOpacity={.38}\n            style={{ animationDelay: `${Math.min(420, index * 56)}ms` }}>\n            <title>{`${label}: x ${x}, y ${y}, size ${size}`}</title>\n          </circle>)}\n        </svg>\n        <ul style={{ display: \"flex\", flexWrap: \"wrap\", columnGap: 10, rowGap: 4, padding: 0, margin: 0, listStyle: \"none\", fontSize: \".78em\" }}>\n          {data.map(({ label, x, y, size }, index) => <li key={index} style={{ minWidth: 0 }}>\n            <span aria-hidden=\"true\" style={{ color: colors[index % colors.length] }}>● </span>\n            {label} ({number.format(x)}, {number.format(y)}) · {number.format(size)}\n          </li>)}\n        </ul>\n      </> : <p style={{ margin: \"6px 0 0\" }}>No points to plot.</p>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "scatter",
+      "size",
+      "chart"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "avatar-stack-card",
+  "name": "Avatar Stack Card",
+  "category": "cards",
+  "tags": [
+    "avatar",
+    "team",
+    "people"
+  ],
+  "description": {
+    "en": "A compact team card with stacked avatars, initials fallback, and an accessible overflow count.",
+    "zh": "紧凑的团队卡片，支持叠放头像、首字替代和可访问的剩余人数提示。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Review team",
+      "description": "Team heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": 4,
+      "description": "Maximum displayed avatars.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

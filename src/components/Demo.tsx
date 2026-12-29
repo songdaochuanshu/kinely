@@ -271,6 +271,8 @@ function DemoContent({
           </Component>
         </div>
       );
+    case "checkerboard-fade":
+    case "ribbon-flow":
     case "conic-glow":
     case "topographic-lines":
     case "floating-orbs":
@@ -325,6 +327,8 @@ function DemoContent({
     case "highlight-sweep":
     case "wave-text":
     case "fade-words":
+    case "staggered-lines-text":
+    case "chromatic-shift-text":
     case "char-cascade":
     case "outline-fill-text":
     case "rotating-badge-text":
@@ -344,6 +348,12 @@ function DemoContent({
           />
         </div>
       );
+    case "price-toggle-card":
+      return (
+        <div className="demo-stage demo-stage--pad" style={{ minWidth: 0 }}>
+          <Component key={String(values.initialInterval)} {...values} />
+        </div>
+      );
     case "tilt-card-3d":
     case "border-beam-card":
     case "expand-gallery":
@@ -355,6 +365,7 @@ function DemoContent({
     case "testimonial-card":
     case "feature-card":
     case "accordion-card":
+    case "avatar-stack-card":
     case "bento-grid-card":
     case "profile-card":
     case "notification-card":
@@ -364,6 +375,12 @@ function DemoContent({
       return (
         <div className="demo-stage demo-stage--pad" style={{ minWidth: 0, overflow: "hidden" }}>
           <Component {...values} />
+        </div>
+      );
+    case "checkbox-pop-button":
+      return (
+        <div className="demo-stage demo-stage--center demo-stage--dots" style={{ minWidth: 0 }}>
+          <Component key={String(values.defaultChecked)} {...values} />
         </div>
       );
     case "ripple-button":
@@ -377,6 +394,7 @@ function DemoContent({
     case "segmented-control":
     case "breadcrumb-trail":
     case "pagination-dots":
+    case "arrow-slide-button":
     case "copy-button":
     case "icon-morph-button":
     case "speed-dial":
@@ -397,6 +415,10 @@ function DemoContent({
     case "reading-progress-ring":
     case "sticky-header-shrink":
       return <ReadingStage Component={Component} values={values} sticky={meta.slug === "sticky-header-shrink"} />;
+    case "bubble-scatter":
+    case "candlestick-mini":
+    case "pinned-step-scroll":
+    case "edge-fade-carousel":
     case "area-chart-fill":
     case "radial-bars":
     case "timeline-steps":

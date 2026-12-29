@@ -1,0 +1,46 @@
+{
+  "slug": "pinned-step-scroll",
+  "name": "Pinned Step Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "sticky",
+    "steps"
+  ],
+  "description": {
+    "en": "A pinned step counter tracks a scrolling walkthrough with direct keyboard-accessible jumps.",
+    "zh": "粘性序号跟随滚动步骤变化，并支持键盘直接跳转。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Workshop walkthrough",
+      "description": "Heading and scroll region name.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 148,
+      "description": "Height of the scroll pane in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 100,
+        "max": 240,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

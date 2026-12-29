@@ -1,0 +1,46 @@
+{
+  "slug": "staggered-lines-text",
+  "name": "Staggered Lines Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "typography",
+    "entrance"
+  ],
+  "description": {
+    "en": "Reveals heading lines in sequence and keeps their wrapping and layout stable.",
+    "zh": "标题各行依次出现，换行位置和布局占位保持稳定。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "From first sketch | to working prototype",
+      "description": "Text split into lines at pipes or line breaks.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": 105,
+      "description": "Delay between lines in milliseconds.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 250,
+        "step": 5
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

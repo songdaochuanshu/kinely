@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ribbon-flow",
+  "type": "registry:ui",
+  "title": "Ribbon Flow",
+  "description": "Three translucent ribbons drift independently across a full-bleed background.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/ribbon-flow.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface RibbonFlowProps {\n  hue?: number;\n  period?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst paths = [\n  \"M-90 224 C100 98 218 90 338 167 S540 312 820 133 L820 178 C600 351 467 278 338 208 S76 158 -90 265Z\",\n  \"M-82 134 C78 37 247 124 365 167 S644 190 826 45 L826 88 C629 252 475 243 365 207 S104 90 -82 167Z\",\n  \"M-71 261 C91 253 202 145 336 138 S585 235 813 206 L813 235 C575 268 493 174 334 175 S120 291 -71 294Z\",\n];\n\nexport default function RibbonFlow({ hue = 173, period = 13, className, style }: RibbonFlowProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const gradient = useId();\n  const [visible, setVisible] = useState(false);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const tone = Number.isFinite(hue) ? hue : 173;\n  const speed = Number.isFinite(period) ? Math.max(3, Math.min(45, period)) : 13;\n\n  return (\n    <div ref={root} className={className} aria-hidden=\"true\" data-kinely-ribbon={visible ? \"running\" : \"paused\"} style={{\n      position: \"absolute\", inset: 0, pointerEvents: \"none\", overflow: \"hidden\", ...style,\n    }}>\n      <style>{`\n        .kinely-ribbon-strand { animation: kinely-ribbon-drift ease-in-out infinite alternate; }\n        [data-kinely-ribbon=\"paused\"] .kinely-ribbon-strand { animation-play-state: paused; }\n        @keyframes kinely-ribbon-drift {\n          from { transform: translateY(-12px) skewY(-3deg); }\n          to { transform: translateY(14px) skewY(3deg); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-ribbon-strand { animation: none; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 720 320\" preserveAspectRatio=\"xMidYMid slice\">\n        <defs>\n          <linearGradient id={gradient} x1=\"0\" x2=\"1\" y1=\"0\" y2=\".4\">\n            <stop stopColor={`hsl(${tone} 70% 44%)`} stopOpacity=\".18\" />\n            <stop offset=\".53\" stopColor={`hsl(${tone + 48} 75% 58%)`} stopOpacity=\".64\" />\n            <stop offset=\"1\" stopColor={`hsl(${tone + 95} 67% 50%)`} stopOpacity=\".28\" />\n          </linearGradient>\n        </defs>\n        {paths.map((d, index) => <path key={d} d={d} className=\"kinely-ribbon-strand\"\n          fill={`url(#${gradient})`} stroke={`hsl(${tone + index * 32} 44% 51% / .42)`}\n          style={{ animationDuration: `${speed + index * 2}s`, animationDelay: `${-index * 2.7}s` }} />)}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "background",
+      "ribbon",
+      "svg"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

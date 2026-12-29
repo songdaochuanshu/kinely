@@ -1,0 +1,49 @@
+{
+  "slug": "ribbon-flow",
+  "name": "Ribbon Flow",
+  "category": "hero",
+  "tags": [
+    "background",
+    "ribbon",
+    "svg"
+  ],
+  "description": {
+    "en": "Three translucent ribbons drift independently across a full-bleed background.",
+    "zh": "三条半透明丝带在铺满容器的背景中各自缓慢漂移。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 173,
+      "description": "Base ribbon hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "period",
+      "type": "number",
+      "default": 13,
+      "description": "Seconds per swing of the first ribbon.",
+      "control": {
+        "kind": "range",
+        "min": 3,
+        "max": 30,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

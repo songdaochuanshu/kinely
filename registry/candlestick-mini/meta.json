@@ -1,0 +1,46 @@
+{
+  "slug": "candlestick-mini",
+  "name": "Candlestick Mini",
+  "category": "data",
+  "tags": [
+    "candlestick",
+    "ohlc",
+    "chart"
+  ],
+  "description": {
+    "en": "A compact OHLC chart with a readable price range and distinct candle fills.",
+    "zh": "紧凑的开高低收图，提供清晰的价格范围，并用空心和实心区分涨跌。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Daily price range",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "visibleCount",
+      "type": "number",
+      "default": 8,
+      "description": "Most recent candles to display.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 24,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

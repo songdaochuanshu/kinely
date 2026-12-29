@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chromatic-shift-text",
+  "type": "registry:ui",
+  "title": "Chromatic Shift Text",
+  "description": "Small cyan and rose fringes move apart behind the text on hover.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/chromatic-shift-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface ChromaticShiftTextProps {\n  text?: string;\n  offset?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function ChromaticShiftText({\n  text = \"Into the color fringe\", offset = 5, className, style,\n}: ChromaticShiftTextProps) {\n  const shift = Number.isFinite(offset) ? Math.max(0, Math.min(16, offset)) : 5;\n  return (\n    <span className={className} data-kinely-chromatic=\"\" style={{\n      display: \"inline-grid\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      isolation: \"isolate\", \"--kinely-chromatic-offset\": `${shift}px`, ...style,\n    } as CSSProperties}>\n      <style>{`\n        [data-kinely-chromatic] .kinely-chromatic-layer {\n          transform: translateX(calc(var(--kinely-chromatic-offset) * var(--kinely-chromatic-side) * .45));\n          transition: transform 280ms cubic-bezier(.19,.75,.4,1);\n        }\n        @media (hover: hover) {\n          [data-kinely-chromatic]:hover .kinely-chromatic-layer {\n            transform: translateX(calc(var(--kinely-chromatic-offset) * var(--kinely-chromatic-side)));\n          }\n        }\n        @media (prefers-reduced-motion: reduce) { [data-kinely-chromatic] .kinely-chromatic-layer { transition: none; } }\n        @media (forced-colors: active) { [data-kinely-chromatic] .kinely-chromatic-layer { display: none; } }\n      `}</style>\n      {[-1, 1].map(side => <span key={side} aria-hidden=\"true\" className=\"kinely-chromatic-layer\" style={{\n        gridArea: \"1 / 1\", zIndex: -1, minWidth: 0, userSelect: \"none\", pointerEvents: \"none\",\n        color: side < 0 ? \"#22a8c4a0\" : \"#e267a1a0\",\n        \"--kinely-chromatic-side\": side,\n      } as CSSProperties}>{text}</span>)}\n      <span style={{ gridArea: \"1 / 1\", minWidth: 0 }}>{text}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "typography",
+      "chromatic",
+      "hover"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

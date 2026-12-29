@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T19:03:29.605Z",
+  "generatedAt": "2026-12-29T20:48:44.120Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 108,
+  "count": 120,
   "components": [
     {
       "slug": "accordion-card",
@@ -116,6 +116,41 @@
         "keyboard": true
       },
       "sourceBytes": 2442
+    },
+    {
+      "slug": "arrow-slide-button",
+      "name": "Arrow Slide Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "arrow",
+        "focus"
+      ],
+      "description": {
+        "en": "An action or link whose arrow slides forward on hover or keyboard focus.",
+        "zh": "悬停或键盘聚焦时，箭头向前滑动的按钮或链接。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "View details",
+          "description": "Action or link label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1862
     },
     {
       "category": "hero",
@@ -256,6 +291,53 @@
         "keyboard": true
       },
       "sourceBytes": 6595
+    },
+    {
+      "slug": "avatar-stack-card",
+      "name": "Avatar Stack Card",
+      "category": "cards",
+      "tags": [
+        "avatar",
+        "team",
+        "people"
+      ],
+      "description": {
+        "en": "A compact team card with stacked avatars, initials fallback, and an accessible overflow count.",
+        "zh": "紧凑的团队卡片，支持叠放头像、首字替代和可访问的剩余人数提示。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Review team",
+          "description": "Team heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "default": 4,
+          "description": "Maximum displayed avatars.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 8,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3101
     },
     {
       "slug": "back-to-top",
@@ -773,6 +855,100 @@
       "sourceBytes": 5926
     },
     {
+      "slug": "bubble-scatter",
+      "name": "Bubble Scatter",
+      "category": "data",
+      "tags": [
+        "scatter",
+        "size",
+        "chart"
+      ],
+      "description": {
+        "en": "An x–y scatter plot with an additional size dimension and a text legend.",
+        "zh": "用气泡大小表示第三维数值的散点图，配有文字图例。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Regional activity",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maxRadius",
+          "type": "number",
+          "default": 19,
+          "description": "Largest bubble radius in chart units.",
+          "control": {
+            "kind": "range",
+            "min": 7,
+            "max": 24,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4210
+    },
+    {
+      "slug": "candlestick-mini",
+      "name": "Candlestick Mini",
+      "category": "data",
+      "tags": [
+        "candlestick",
+        "ohlc",
+        "chart"
+      ],
+      "description": {
+        "en": "A compact OHLC chart with a readable price range and distinct candle fills.",
+        "zh": "紧凑的开高低收图，提供清晰的价格范围，并用空心和实心区分涨跌。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Daily price range",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "visibleCount",
+          "type": "number",
+          "default": 8,
+          "description": "Most recent candles to display.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 24,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3522
+    },
+    {
       "slug": "char-cascade",
       "name": "Char Cascade",
       "category": "text",
@@ -818,6 +994,156 @@
         "keyboard": true
       },
       "sourceBytes": 2525
+    },
+    {
+      "slug": "checkbox-pop-button",
+      "name": "Checkbox Pop Button",
+      "category": "buttons",
+      "tags": [
+        "checkbox",
+        "selection",
+        "form"
+      ],
+      "description": {
+        "en": "A native checkbox in a button-shaped label with a short checkmark pop.",
+        "zh": "按钮样式的原生复选框，选中时勾号短暂弹出。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Include source files",
+          "description": "Checkbox label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": false,
+          "description": "Initial checked state.",
+          "control": {
+            "kind": "toggle"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Disable the checkbox.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2273
+    },
+    {
+      "slug": "checkerboard-fade",
+      "name": "Checkerboard Fade",
+      "category": "hero",
+      "tags": [
+        "background",
+        "checkerboard",
+        "fade"
+      ],
+      "description": {
+        "en": "Alternating tiles brighten in a diagonal wave, with a soft fade at the edges.",
+        "zh": "交错方格沿对角线逐渐点亮，边缘柔和淡出。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "default": 12,
+          "description": "Number of tile columns.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 22,
+            "step": 1
+          }
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "default": 0.26,
+          "description": "Maximum pattern opacity.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2360
+    },
+    {
+      "slug": "chromatic-shift-text",
+      "name": "Chromatic Shift Text",
+      "category": "text",
+      "tags": [
+        "typography",
+        "chromatic",
+        "hover"
+      ],
+      "description": {
+        "en": "Small cyan and rose fringes move apart behind the text on hover.",
+        "zh": "悬停时，文字后的青色和玫红色边缘向两侧错开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Into the color fringe",
+          "description": "Visible wording.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "default": 5,
+          "description": "Maximum fringe offset in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 16,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1836
     },
     {
       "slug": "comparison-card",
@@ -1420,6 +1746,53 @@
         "keyboard": true
       },
       "sourceBytes": 2490
+    },
+    {
+      "slug": "edge-fade-carousel",
+      "name": "Edge Fade Carousel",
+      "category": "scroll",
+      "tags": [
+        "carousel",
+        "fade",
+        "scroll"
+      ],
+      "description": {
+        "en": "A horizontal carousel whose fades indicate where more slides are available.",
+        "zh": "横向轮播在仍有内容可滑动的方向显示边缘淡出。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Field guide",
+          "description": "Carousel heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "slideWidth",
+          "type": "number",
+          "default": 69,
+          "description": "Slide width as a percentage of the viewport.",
+          "control": {
+            "kind": "range",
+            "min": 47,
+            "max": 95,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 5523
     },
     {
       "slug": "expand-gallery",
@@ -4257,6 +4630,139 @@
       "sourceBytes": 8251
     },
     {
+      "slug": "pinned-step-scroll",
+      "name": "Pinned Step Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "sticky",
+        "steps"
+      ],
+      "description": {
+        "en": "A pinned step counter tracks a scrolling walkthrough with direct keyboard-accessible jumps.",
+        "zh": "粘性序号跟随滚动步骤变化，并支持键盘直接跳转。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Workshop walkthrough",
+          "description": "Heading and scroll region name.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 148,
+          "description": "Height of the scroll pane in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 100,
+            "max": 240,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4481
+    },
+    {
+      "slug": "price-toggle-card",
+      "name": "Price Toggle Card",
+      "category": "cards",
+      "tags": [
+        "pricing",
+        "billing",
+        "radio"
+      ],
+      "description": {
+        "en": "A plan card that shows monthly and yearly prices with native radio controls.",
+        "zh": "使用原生单选控件在月付和年付价格之间切换的方案卡。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Workshop",
+          "description": "Plan heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "monthly",
+          "type": "number",
+          "default": 14,
+          "description": "Amount billed per month.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "yearly",
+          "type": "number",
+          "default": 144,
+          "description": "Total amount billed per year.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1200,
+            "step": 5
+          }
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "default": "USD",
+          "description": "Currency to display.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "USD",
+              "EUR",
+              "CNY"
+            ]
+          }
+        },
+        {
+          "name": "initialInterval",
+          "type": "string",
+          "default": "monthly",
+          "description": "Billing interval selected when mounted.",
+          "control": {
+            "kind": "select",
+            "options": [
+              "monthly",
+              "yearly"
+            ]
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3092
+    },
+    {
       "slug": "pricing-card",
       "name": "Pricing Card",
       "category": "cards",
@@ -4750,6 +5256,56 @@
         "keyboard": true
       },
       "sourceBytes": 5558
+    },
+    {
+      "slug": "ribbon-flow",
+      "name": "Ribbon Flow",
+      "category": "hero",
+      "tags": [
+        "background",
+        "ribbon",
+        "svg"
+      ],
+      "description": {
+        "en": "Three translucent ribbons drift independently across a full-bleed background.",
+        "zh": "三条半透明丝带在铺满容器的背景中各自缓慢漂移。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 173,
+          "description": "Base ribbon hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "default": 13,
+          "description": "Seconds per swing of the first ribbon.",
+          "control": {
+            "kind": "range",
+            "min": 3,
+            "max": 30,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2725
     },
     {
       "slug": "ripple-button",
@@ -5856,6 +6412,53 @@
         "keyboard": true
       },
       "sourceBytes": 8988
+    },
+    {
+      "slug": "staggered-lines-text",
+      "name": "Staggered Lines Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "typography",
+        "entrance"
+      ],
+      "description": {
+        "en": "Reveals heading lines in sequence and keeps their wrapping and layout stable.",
+        "zh": "标题各行依次出现，换行位置和布局占位保持稳定。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "From first sketch | to working prototype",
+          "description": "Text split into lines at pipes or line breaks.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 105,
+          "description": "Delay between lines in milliseconds.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 250,
+            "step": 5
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2042
     },
     {
       "slug": "starfield-drift",

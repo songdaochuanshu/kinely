@@ -1,0 +1,85 @@
+{
+  "slug": "price-toggle-card",
+  "name": "Price Toggle Card",
+  "category": "cards",
+  "tags": [
+    "pricing",
+    "billing",
+    "radio"
+  ],
+  "description": {
+    "en": "A plan card that shows monthly and yearly prices with native radio controls.",
+    "zh": "使用原生单选控件在月付和年付价格之间切换的方案卡。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Workshop",
+      "description": "Plan heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "monthly",
+      "type": "number",
+      "default": 14,
+      "description": "Amount billed per month.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    },
+    {
+      "name": "yearly",
+      "type": "number",
+      "default": 144,
+      "description": "Total amount billed per year.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 1200,
+        "step": 5
+      }
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "USD",
+      "description": "Currency to display.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "USD",
+          "EUR",
+          "CNY"
+        ]
+      }
+    },
+    {
+      "name": "initialInterval",
+      "type": "string",
+      "default": "monthly",
+      "description": "Billing interval selected when mounted.",
+      "control": {
+        "kind": "select",
+        "options": [
+          "monthly",
+          "yearly"
+        ]
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

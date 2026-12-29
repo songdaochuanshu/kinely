@@ -1,0 +1,34 @@
+{
+  "slug": "arrow-slide-button",
+  "name": "Arrow Slide Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "arrow",
+    "focus"
+  ],
+  "description": {
+    "en": "An action or link whose arrow slides forward on hover or keyboard focus.",
+    "zh": "悬停或键盘聚焦时，箭头向前滑动的按钮或链接。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "View details",
+      "description": "Action or link label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

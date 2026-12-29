@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "staggered-lines-text",
+  "type": "registry:ui",
+  "title": "Staggered Lines Text",
+  "description": "Reveals heading lines in sequence and keeps their wrapping and layout stable.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/staggered-lines-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface StaggeredLinesTextProps {\n  text?: string;\n  stagger?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function StaggeredLinesText({\n  text = \"From first sketch | to working prototype\", stagger = 105, className, style,\n}: StaggeredLinesTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [motion, setMotion] = useState<\"still\" | \"paused\" | \"running\">(\"still\");\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    setMotion(\"paused\");\n    const observer = new IntersectionObserver(([entry]) => {\n      setMotion(entry.isIntersecting ? \"running\" : \"paused\");\n    });\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const delay = Number.isFinite(stagger) ? Math.max(0, Math.min(250, stagger)) : 105;\n  const lines = text.split(/[|\\r\\n]+/u).map(line => line.trim()).filter(Boolean);\n\n  return (\n    <span ref={root} className={className} data-kinely-lines={motion} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        [data-kinely-lines] .kinely-stagger-line {\n          animation: kinely-stagger-rise 550ms cubic-bezier(.16,.7,.25,1) both;\n        }\n        [data-kinely-lines=\"paused\"] .kinely-stagger-line { animation-play-state: paused; }\n        [data-kinely-lines=\"still\"] .kinely-stagger-line { animation: none; }\n        @keyframes kinely-stagger-rise { from { opacity: .32; transform: translateY(.42em); } }\n        @media (prefers-reduced-motion: reduce) { [data-kinely-lines] .kinely-stagger-line { animation: none; } }\n      `}</style>\n      {lines.map((line, index) => <span key={index} className=\"kinely-stagger-line\" style={{\n        display: \"block\", animationDelay: `${Math.min(1250, delay * index)}ms`,\n      }}>{line}{index < lines.length - 1 && \" \"}</span>)}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "typography",
+      "entrance"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
