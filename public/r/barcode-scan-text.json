@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "barcode-scan-text",
+  "type": "registry:ui",
+  "title": "Barcode Scan Text",
+  "description": "A band of barcode-like stripes sweeps behind readable text.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/barcode-scan-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface BarcodeScanTextProps {\n  text?: string;\n  hue?: number;\n  period?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function BarcodeScanText({\n  text = \"Collection 04\", hue = 183, period = 4.5, className, style,\n}: BarcodeScanTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const tint = Number.isFinite(hue) ? hue : 183;\n  const duration = Number.isFinite(period) ? Math.max(2.4, Math.min(16, period)) : 4.5;\n  return (\n    <span ref={root} className={className} data-kinely-barcode={visible ? \"active\" : \"paused\"} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      position: \"relative\", overflow: \"hidden\", isolation: \"isolate\", ...style,\n    }}>\n      <style>{`\n        .kinely-barcode-pass { animation: kinely-barcode-sweep var(--kinely-barcode-period) ease-in-out infinite; }\n        [data-kinely-barcode=\"paused\"] .kinely-barcode-pass { animation-play-state: paused; }\n        @keyframes kinely-barcode-sweep {\n          0%, 16% { transform: translateX(-112%); }\n          76%, 100% { transform: translateX(310%); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-barcode-pass { animation: none; opacity: .52; } }\n        @media (forced-colors: active) { .kinely-barcode-pass { display: none; } }\n      `}</style>\n      <span aria-hidden=\"true\" className=\"kinely-barcode-pass\" style={{\n        \"--kinely-barcode-period\": `${duration}s`, position: \"absolute\", inset: \"12% auto 9% 0\",\n        width: \"35%\", zIndex: -1, pointerEvents: \"none\",\n        background: `repeating-linear-gradient(90deg, hsl(${tint} 67% 48% / .26) 0 2px, transparent 2px 5px, hsl(${tint + 29} 67% 48% / .19) 5px 8px, transparent 8px 10px)`,\n        maskImage: \"linear-gradient(90deg, transparent, black 30% 74%, transparent)\",\n      } as CSSProperties} />\n      {text}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "scan",
+      "stripes"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

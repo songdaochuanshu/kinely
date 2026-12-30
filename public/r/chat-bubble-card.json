@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-bubble-card",
+  "type": "registry:ui",
+  "title": "Chat Bubble Card",
+  "description": "A compact conversation with aligned message bubbles, authors, and optional timestamps.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/chat-bubble-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface ChatBubbleMessage {\n  id: string;\n  author: string;\n  text: string;\n  side?: \"start\" | \"end\";\n  time?: string;\n}\n\nexport interface ChatBubbleCardProps {\n  title?: string;\n  messages?: readonly ChatBubbleMessage[];\n  showTimes?: boolean;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample: readonly ChatBubbleMessage[] = [\n  { id: \"1\", author: \"Alex\", text: \"Is the print proof ready?\", time: \"10:14\" },\n  { id: \"2\", author: \"Mina\", text: \"Yes. It is on the cutting table.\", side: \"end\", time: \"10:16\" },\n];\n\nexport default function ChatBubbleCard({\n  title = \"Studio chat\", messages = sample, showTimes = true, className, style,\n}: ChatBubbleCardProps) {\n  return (\n    <article className={className} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", borderRadius: 12, padding: 11,\n      border: \"1px solid color-mix(in srgb, currentColor 25%, transparent)\", ...style,\n    }}>\n      <h3 style={{ margin: \"0 0 7px\", fontSize: \"1em\" }}>{title}</h3>\n      {messages.length ? <ol style={{ display: \"grid\", gap: 6, padding: 0, margin: 0, listStyle: \"none\" }}>\n        {messages.map(({ id, author, text, side, time }) => <li key={id} style={{\n          justifySelf: side === \"end\" ? \"end\" : \"start\", maxWidth: \"91%\", minWidth: 0, padding: \"5px 8px\",\n          borderRadius: side === \"end\" ? \"9px 9px 3px 9px\" : \"9px 9px 9px 3px\",\n          background: side === \"end\" ? \"color-mix(in srgb, Canvas 78%, #559680)\"\n            : \"color-mix(in srgb, Canvas 92%, CanvasText)\", color: \"CanvasText\",\n        }}>\n          <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"2px 6px\", alignItems: \"baseline\", fontSize: \".74em\" }}>\n            <strong>{author}</strong>{showTimes && time && <span>{time}</span>}\n          </div>\n          <p style={{ margin: 0, fontSize: \".84em\" }}>{text}</p>\n        </li>)}\n      </ol> : <p style={{ margin: 0 }}>No messages yet.</p>}\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "chat",
+      "conversation"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

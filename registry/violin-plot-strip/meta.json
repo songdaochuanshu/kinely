@@ -1,0 +1,46 @@
+{
+  "slug": "violin-plot-strip",
+  "name": "Violin Plot Strip",
+  "category": "data",
+  "tags": [
+    "chart",
+    "violin",
+    "density"
+  ],
+  "description": {
+    "en": "Compares distributions on a shared axis with density silhouettes and median markers.",
+    "zh": "在同一坐标轴上通过密度轮廓和中位数标记比较分布。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Session lengths",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "bandwidth",
+      "type": "number",
+      "default": 0.13,
+      "description": "Kernel width as a fraction of the shared range.",
+      "control": {
+        "kind": "range",
+        "min": 0.04,
+        "max": 0.34,
+        "step": 0.01
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

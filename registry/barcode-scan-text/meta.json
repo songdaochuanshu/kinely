@@ -1,0 +1,58 @@
+{
+  "slug": "barcode-scan-text",
+  "name": "Barcode Scan Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "scan",
+    "stripes"
+  ],
+  "description": {
+    "en": "A band of barcode-like stripes sweeps behind readable text.",
+    "zh": "条码状纹带扫过文字后方，正文保持可读。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Collection 04",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 183,
+      "description": "Scan band hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "period",
+      "type": "number",
+      "default": 4.5,
+      "description": "Seconds per scan cycle.",
+      "control": {
+        "kind": "range",
+        "min": 2.4,
+        "max": 14,
+        "step": 0.1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

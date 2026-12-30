@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auto-hide-toolbar-scroll",
+  "type": "registry:ui",
+  "title": "Auto Hide Toolbar Scroll",
+  "description": "A sticky toolbar retracts when scrolling down and reappears when scrolling up or receiving focus.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/auto-hide-toolbar-scroll.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useRef, useState, type CSSProperties, type ReactNode } from \"react\";\n\nexport interface AutoHideToolbarScrollProps {\n  title?: string;\n  height?: number;\n  threshold?: number;\n  children?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = <>\n  <p>Start at the small gate and keep to the right of the orchard.</p>\n  <p>At the stream, cross the wooden bridge and follow the stone wall.</p>\n  <p>Pause at the bench where the wall turns toward the old quarry.</p>\n  <p>Continue downhill past the mill. The route ends near the ferry steps.</p>\n</>;\nconst action: CSSProperties = {\n  color: \"inherit\", background: \"transparent\", font: \"inherit\", fontSize: \".8em\", cursor: \"pointer\",\n  padding: \"3px 6px\", border: \"1px solid currentColor\", borderRadius: 6,\n};\n\nexport default function AutoHideToolbarScroll({\n  title = \"Route notes\", height = 164, threshold = 11, children = sample, className, style,\n}: AutoHideToolbarScrollProps) {\n  const pane = useRef<HTMLDivElement>(null);\n  const previous = useRef(0);\n  const [hidden, setHidden] = useState(false);\n  const size = Number.isFinite(height) ? Math.max(105, Math.min(480, height)) : 164;\n  const distance = Number.isFinite(threshold) ? Math.max(4, Math.min(40, threshold)) : 11;\n\n  const jump = (toEnd: boolean) => {\n    const viewport = pane.current;\n    if (!viewport) return;\n    viewport.scrollTo({\n      top: toEnd ? viewport.scrollHeight : 0,\n      behavior: matchMedia(\"(prefers-reduced-motion: reduce)\").matches ? \"instant\" : \"smooth\",\n    });\n  };\n\n  return (\n    <section className={className} style={{ minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", ...style }}>\n      <style>{`\n        .kinely-auto-toolbar { transform: translateY(0); transition: transform 180ms ease-out; }\n        .kinely-auto-toolbar[data-hidden=\"true\"]:not(:focus-within) { transform: translateY(calc(-100% - 1px)); }\n        @media (prefers-reduced-motion: reduce) { .kinely-auto-toolbar { transition: none; } }\n      `}</style>\n      <h3 style={{ margin: \"0 0 6px\", fontSize: \"1em\" }}>{title}</h3>\n      <div ref={pane} tabIndex={0} role=\"region\" aria-label={`${title} scroll pane`} onScroll={event => {\n        const top = Math.max(0, event.currentTarget.scrollTop);\n        if (top < 2) {\n          previous.current = top;\n          setHidden(false);\n          return;\n        }\n        const delta = top - previous.current;\n        if (Math.abs(delta) < distance) return;\n        previous.current = top;\n        setHidden(delta > 0);\n      }} style={{\n        height: size, boxSizing: \"border-box\", minWidth: 0, overflowY: \"auto\", overscrollBehaviorY: \"contain\",\n        borderRadius: 8, border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\",\n      }}>\n        <div className=\"kinely-auto-toolbar\" data-hidden={hidden} role=\"group\" aria-label=\"Scroll shortcuts\"\n          style={{\n            position: \"sticky\", top: 0, zIndex: 1, display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: 5,\n            padding: \"5px 7px\", borderBlockEnd: \"1px solid color-mix(in srgb, currentColor 21%, transparent)\",\n            background: \"Canvas\", color: \"CanvasText\",\n          }}>\n          <button type=\"button\" style={action} onClick={() => jump(false)}>Jump to top</button>\n          <button type=\"button\" style={action} onClick={() => jump(true)}>Jump to end</button>\n        </div>\n        <div style={{ display: \"flow-root\", paddingInline: 9, fontSize: \".87em\" }}>{children}</div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "scroll",
+      "toolbar",
+      "sticky"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

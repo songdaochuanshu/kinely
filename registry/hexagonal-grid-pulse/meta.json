@@ -1,0 +1,49 @@
+{
+  "slug": "hexagonal-grid-pulse",
+  "name": "Hexagonal Grid Pulse",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "hexagon",
+    "grid"
+  ],
+  "description": {
+    "en": "A soft radial pulse moves through staggered hexagonal cells.",
+    "zh": "柔和的径向脉冲掠过错位六边形网格。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "radius",
+      "type": "number",
+      "default": 25,
+      "description": "Hexagon radius in SVG units.",
+      "control": {
+        "kind": "range",
+        "min": 18,
+        "max": 40,
+        "step": 1
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 169,
+      "description": "Base grid hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

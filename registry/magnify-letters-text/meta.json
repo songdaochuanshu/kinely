@@ -1,0 +1,46 @@
+{
+  "slug": "magnify-letters-text",
+  "name": "Magnify Letters Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "hover",
+    "typography"
+  ],
+  "description": {
+    "en": "Individual letters magnify on hover while the text keeps its original footprint.",
+    "zh": "悬停时单个字符放大，文字整体仍保持原有占位。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Look a little closer",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": 1.24,
+      "description": "Maximum glyph magnification.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 1.5,
+        "step": 0.01
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

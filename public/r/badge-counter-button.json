@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-counter-button",
+  "type": "registry:ui",
+  "title": "Badge Counter Button",
+  "description": "An action button increments a count and displays a compact capped badge.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/badge-counter-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties } from \"react\";\n\nexport interface BadgeCounterButtonProps {\n  label?: string;\n  initialCount?: number;\n  count?: number;\n  max?: number;\n  onCountChange?: (count: number) => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nfunction integer(value: number, fallback: number) {\n  return Number.isFinite(value) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.round(value))) : fallback;\n}\n\nexport default function BadgeCounterButton({\n  label = \"Add to queue\", initialCount = 2, count, max = 9, onCountChange, className, style,\n}: BadgeCounterButtonProps) {\n  const [local, setLocal] = useState(initialCount);\n  const value = integer(count ?? local, 0);\n  const cap = Math.max(1, integer(max, 9));\n  const display = value > cap ? `${cap}+` : String(value);\n  return (\n    <button type=\"button\" className={className} aria-label={`${label}, ${value} items`} onClick={() => {\n      const next = Math.min(Number.MAX_SAFE_INTEGER, value + 1);\n      if (next === value) return;\n      if (count === undefined) setLocal(next);\n      onCountChange?.(next);\n    }} style={{\n      color: \"inherit\", font: \"inherit\", display: \"inline-flex\", alignItems: \"center\", gap: 7,\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: \"6px 8px\", cursor: \"pointer\",\n      borderRadius: 8, border: \"1px solid currentColor\", background: \"transparent\", ...style,\n    }}>\n      <span style={{ minWidth: 0 }}>{label}</span>\n      <span aria-hidden=\"true\" style={{\n        display: \"grid\", placeItems: \"center\", paddingInline: 4, borderRadius: 99, fontSize: \".82em\",\n        background: \"color-mix(in srgb, currentColor 13%, transparent)\", fontVariantNumeric: \"tabular-nums\",\n        maxWidth: \"45%\", minWidth: 0,\n      }}>\n        <span style={{ gridArea: \"1 / 1\", visibility: \"hidden\" }}>{cap}+</span>\n        <span style={{ gridArea: \"1 / 1\" }}>{display}</span>\n      </span>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "badge",
+      "counter"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

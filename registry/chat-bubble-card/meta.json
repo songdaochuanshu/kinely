@@ -1,0 +1,43 @@
+{
+  "slug": "chat-bubble-card",
+  "name": "Chat Bubble Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "chat",
+    "conversation"
+  ],
+  "description": {
+    "en": "A compact conversation with aligned message bubbles, authors, and optional timestamps.",
+    "zh": "紧凑的对话卡片，带有分侧气泡、作者和可选时间。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Studio chat",
+      "description": "Conversation heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "showTimes",
+      "type": "boolean",
+      "default": true,
+      "description": "Show supplied timestamps.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

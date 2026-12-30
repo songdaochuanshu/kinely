@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hexagonal-grid-pulse",
+  "type": "registry:ui",
+  "title": "Hexagonal Grid Pulse",
+  "description": "A soft radial pulse moves through staggered hexagonal cells.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/hexagonal-grid-pulse.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface HexagonalGridPulseProps {\n  radius?: number;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function HexagonalGridPulse({ radius = 25, hue = 169, className, style }: HexagonalGridPulseProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const element = root.current;\n    if (!element || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n\n  const size = Number.isFinite(radius) ? Math.max(18, Math.min(40, radius)) : 25;\n  const color = Number.isFinite(hue) ? hue : 169;\n  const stepX = Math.sqrt(3) * size;\n  const stepY = size * 1.5;\n  const columns = Math.ceil(720 / stepX) + 2;\n  const rows = Math.ceil(320 / stepY) + 1;\n  const vertices = Array.from({ length: 6 }, (_, i) => {\n    const angle = (i * 60 - 90) * Math.PI / 180;\n    return `${Math.cos(angle) * (size - 2)},${Math.sin(angle) * (size - 2)}`;\n  }).join(\" \");\n\n  return (\n    <div ref={root} className={className} aria-hidden=\"true\" data-kinely-hex-pulse={visible ? \"active\" : \"paused\"} style={{\n      position: \"absolute\", inset: 0, overflow: \"hidden\", pointerEvents: \"none\", ...style,\n    }}>\n      <style>{`\n        .kinely-hex-pulse-cell { animation: kinely-hexagonal-wave 7s ease-in-out infinite; }\n        [data-kinely-hex-pulse=\"paused\"] .kinely-hex-pulse-cell { animation-play-state: paused; }\n        @keyframes kinely-hexagonal-wave { 0%, 70%, 100% { opacity: .23; } 32% { opacity: .72; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-hex-pulse-cell { animation: none; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 720 320\" preserveAspectRatio=\"xMidYMid slice\">\n        {Array.from({ length: columns * rows }, (_, i) => {\n          const row = Math.floor(i / columns);\n          const column = i % columns;\n          const x = (column - 1 + (row % 2) / 2) * stepX;\n          const y = row * stepY;\n          const delay = Math.hypot((x - 365) / 88, (y - 148) / 77);\n          return <polygon key={i} className=\"kinely-hex-pulse-cell\" points={vertices}\n            transform={`translate(${x},${y})`} fill={`hsl(${color + row * 8} 67% 49% / .18)`}\n            stroke={`color-mix(in srgb, CanvasText 32%, hsl(${color} 72% 48%))`}\n            strokeWidth={1.05} opacity={.42} style={{ animationDelay: `${-delay * .57}s` }} />;\n        })}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "hero",
+      "hexagon",
+      "grid"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
