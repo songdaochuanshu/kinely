@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-30T01:11:50.046Z",
+  "generatedAt": "2026-12-30T01:38:58.035Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 168,
+  "count": 180,
   "components": [
     {
       "slug": "accordion-card",
@@ -1164,6 +1164,97 @@
       "sourceBytes": 4210
     },
     {
+      "slug": "bullet-chart-rows",
+      "name": "Bullet Chart Rows",
+      "category": "data",
+      "tags": [
+        "chart",
+        "bullet",
+        "target"
+      ],
+      "description": {
+        "en": "Compare actual values with target ticks across rows that share one scale.",
+        "zh": "在共用刻度的多行子弹图中，用条形和标线对比实际值与目标。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Warehouse shift",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maximum",
+          "type": "number",
+          "default": 100,
+          "description": "Upper end of the common scale.",
+          "control": {
+            "kind": "range",
+            "min": 25,
+            "max": 200,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2531
+    },
+    {
+      "slug": "calendar-flip-card",
+      "name": "Calendar Flip Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "calendar",
+        "date"
+      ],
+      "description": {
+        "en": "Page backward or forward through single days on a compact desk calendar.",
+        "zh": "在紧凑的桌面日历中向前或向后逐日翻页。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Day planner",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "initialDate",
+          "type": "string",
+          "default": "2026-04-15",
+          "description": "Starting date in YYYY-MM-DD format.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3583
+    },
+    {
       "slug": "calendar-heatmap",
       "name": "Calendar Heatmap",
       "category": "data",
@@ -1974,6 +2065,41 @@
       "sourceBytes": 4546
     },
     {
+      "slug": "curtain-reveal-scroll",
+      "name": "Curtain Reveal Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "reveal",
+        "scenes"
+      ],
+      "description": {
+        "en": "As each illustration scrolls into view, two panels pull away from its center.",
+        "zh": "插图滚入视野时，两片帘幕从中央向两侧拉开。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Coastal walking notes",
+          "description": "Scrollable region label.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3865
+    },
+    {
       "slug": "diagonal-stripes",
       "name": "Diagonal Stripes",
       "category": "hero",
@@ -2118,6 +2244,53 @@
         "keyboard": true
       },
       "sourceBytes": 9400
+    },
+    {
+      "slug": "domino-fall-text",
+      "name": "Domino Fall Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "stagger",
+        "letters"
+      ],
+      "description": {
+        "en": "Letters tip in succession and settle back into the same line.",
+        "zh": "字母依次像骨牌一样倾倒，再回到原来的行内位置。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Tip the tiles",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "pace",
+          "type": "number",
+          "default": 0.085,
+          "description": "Delay between neighboring letters in seconds.",
+          "control": {
+            "kind": "range",
+            "min": 0.02,
+            "max": 0.25,
+            "step": 0.005
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2261
     },
     {
       "slug": "donut-chart",
@@ -4474,6 +4647,103 @@
       "sourceBytes": 6326
     },
     {
+      "slug": "ink-bleed-text",
+      "name": "Ink Bleed Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "print",
+        "ink"
+      ],
+      "description": {
+        "en": "A tinted imprint spreads softly around sharp, selectable lettering.",
+        "zh": "在清晰可选的原文字周围，叠加缓缓晕开的有色墨印。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Printed by hand",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 18,
+          "description": "Base hue in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1714
+    },
+    {
+      "slug": "kaleidoscope-mirror",
+      "name": "Kaleidoscope Mirror",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "symmetry",
+        "svg"
+      ],
+      "description": {
+        "en": "Mirrored shards turn inside a circular reticle, with an even number of wedges.",
+        "zh": "镜像碎片在圆形刻度内旋转，扇区数始终成对。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 262,
+          "description": "Base hue in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "petals",
+          "type": "number",
+          "default": 8,
+          "description": "Number of mirrored wedges.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 16,
+            "step": 2
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2345
+    },
+    {
       "slug": "kanban-card",
       "name": "Kanban Card",
       "category": "cards",
@@ -4686,6 +4956,53 @@
         "keyboard": true
       },
       "sourceBytes": 9453
+    },
+    {
+      "slug": "liquid-fill-button",
+      "name": "Liquid Fill Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "liquid",
+        "toggle"
+      ],
+      "description": {
+        "en": "A pressed-state button raises or lowers two translucent waterlines.",
+        "zh": "切换按钮的按下状态，让两条半透明水线升起或落下。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Fill reservoir",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 191,
+          "description": "Base hue in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2235
     },
     {
       "slug": "lollipop-chart",
@@ -5578,6 +5895,53 @@
         "keyboard": true
       },
       "sourceBytes": 8267
+    },
+    {
+      "slug": "orbiting-icon-button",
+      "name": "Orbiting Icon Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "orbit",
+        "focus"
+      ],
+      "description": {
+        "en": "A small satellite circles its icon on hover and keyboard focus.",
+        "zh": "鼠标悬停或键盘聚焦时，小卫星沿图标边缘绕行。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Launch probe",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "default": 2.8,
+          "description": "Seconds per orbit.",
+          "control": {
+            "kind": "range",
+            "min": 0.7,
+            "max": 10,
+            "step": 0.1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2286
     },
     {
       "slug": "outline-fill-text",
@@ -7082,6 +7446,50 @@
       "sourceBytes": 5464
     },
     {
+      "slug": "scratch-reveal-card",
+      "name": "Scratch Reveal Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "scratch",
+        "pointer"
+      ],
+      "description": {
+        "en": "Erase a tiled coating by dragging over it, or reveal the note with the button.",
+        "zh": "拖动擦去方格涂层，也可用按钮直接揭开便笺。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Field note",
+          "description": "Card heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": "Meet at the west gate at dusk.",
+          "description": "Message under the coating.",
+          "control": {
+            "kind": "text"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4161
+    },
+    {
       "slug": "scroll-progress-bar",
       "name": "Scroll Progress Bar",
       "category": "scroll",
@@ -7703,6 +8111,56 @@
         "keyboard": true
       },
       "sourceBytes": 3326
+    },
+    {
+      "slug": "sonar-ripple-field",
+      "name": "Sonar Ripple Field",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "sonar",
+        "rings"
+      ],
+      "description": {
+        "en": "Concentric waves pass over fixed echoes and a dotted range grid.",
+        "zh": "同心波纹掠过固定回波点和虚线测距网格。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 164,
+          "description": "Base hue in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "default": 5,
+          "description": "Time for one wave to spread in seconds.",
+          "control": {
+            "kind": "range",
+            "min": 2,
+            "max": 16,
+            "step": 0.1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2564
     },
     {
       "slug": "sparkline-draw",
@@ -8482,6 +8940,53 @@
         "keyboard": true
       },
       "sourceBytes": 7228
+    },
+    {
+      "slug": "stream-graph-mini",
+      "name": "Stream Graph Mini",
+      "category": "data",
+      "tags": [
+        "chart",
+        "stream",
+        "series"
+      ],
+      "description": {
+        "en": "Stack nonnegative series around a shared centerline and list their original values.",
+        "zh": "将非负序列围绕同一中线堆叠，并逐项列出数据。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Rail bookings by channel",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 203,
+          "description": "Base hue in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3759
     },
     {
       "slug": "swipe-confirm-button",
@@ -9472,6 +9977,53 @@
         "keyboard": true
       },
       "sourceBytes": 2626
+    },
+    {
+      "slug": "velocity-skew-scroll",
+      "name": "Velocity Skew Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "velocity",
+        "list"
+      ],
+      "description": {
+        "en": "Rows lean with scroll direction and settle upright when scrolling stops.",
+        "zh": "列表行随滚动方向倾斜，滚动停止后恢复直立。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Dispatch board",
+          "description": "Scrollable region label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "maxAngle",
+          "type": "number",
+          "default": 10,
+          "description": "Maximum lean in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 17,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3644
     },
     {
       "slug": "vertical-text-marquee",

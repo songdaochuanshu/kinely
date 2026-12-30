@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scratch-reveal-card",
+  "type": "registry:ui",
+  "title": "Scratch Reveal Card",
+  "description": "Erase a tiled coating by dragging over it, or reveal the note with the button.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/scratch-reveal-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type CSSProperties, type PointerEvent } from \"react\";\n\nexport interface ScratchRevealCardProps {\n  title?: string;\n  message?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst columns = 14;\nconst rows = 7;\nconst tileCount = columns * rows;\n\nexport default function ScratchRevealCard({\n  title = \"Field note\", message = \"Meet at the west gate at dusk.\", className, style,\n}: ScratchRevealCardProps) {\n  const region = useId();\n  const pointer = useRef<number | null>(null);\n  const [erased, setErased] = useState<ReadonlySet<number>>(() => new Set());\n  const revealed = erased.size >= tileCount * .52;\n\n  function scratch(event: PointerEvent<HTMLDivElement>) {\n    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();\n    if (width <= 0 || height <= 0) return;\n    const column = Math.floor((event.clientX - left) / width * columns);\n    const row = Math.floor((event.clientY - top) / height * rows);\n    if (column < 0 || column >= columns || row < 0 || row >= rows) return;\n    setErased(previous => {\n      if (previous.size >= tileCount * .52) return previous;\n      const next = new Set(previous);\n      for (let y = Math.max(0, row - 1); y <= Math.min(rows - 1, row + 1); y++) {\n        for (let x = Math.max(0, column - 1); x <= Math.min(columns - 1, column + 1); x++) {\n          next.add(y * columns + x);\n        }\n      }\n      return next.size === previous.size ? previous : next;\n    });\n  }\n\n  return (\n    <article className={className} style={{\n      width: \"100%\", maxWidth: 400, boxSizing: \"border-box\", padding: 14, borderRadius: 14,\n      border: \"1px solid color-mix(in srgb, currentColor 22%, transparent)\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <header style={{ fontWeight: 720, marginBottom: 8 }}>{title}</header>\n      <div id={region} style={{ position: \"relative\", display: \"grid\", alignItems: \"center\", minHeight: 104,\n        background: \"color-mix(in srgb, #2f9788 18%, Canvas)\", color: \"CanvasText\", borderRadius: 9, overflow: \"hidden\" }}>\n        <p aria-hidden={!revealed} style={{ margin: 0, padding: 14 }}>{message}</p>\n        {!revealed && <div aria-hidden=\"true\" onPointerDown={event => {\n          if (!event.isPrimary || event.button !== 0) return;\n          pointer.current = event.pointerId;\n          event.currentTarget.setPointerCapture(event.pointerId);\n          scratch(event);\n        }} onPointerMove={event => { if (pointer.current === event.pointerId) scratch(event); }}\n          onLostPointerCapture={() => { pointer.current = null; }}\n          style={{ position: \"absolute\", inset: 0, touchAction: \"none\", cursor: \"crosshair\", userSelect: \"none\" }}>\n          <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 140 70\" preserveAspectRatio=\"none\">\n            {Array.from({ length: tileCount }, (_, index) => erased.has(index) ? null : (\n              <rect key={index} x={index % columns * 10} y={Math.floor(index / columns) * 10} width=\"10.1\" height=\"10.1\"\n                fill={(index + Math.floor(index / columns)) % 2 ? \"#324b52\" : \"#283e48\"} />\n            ))}\n          </svg>\n          {erased.size === 0 && <span style={{\n            position: \"absolute\", inset: 0, display: \"grid\", placeItems: \"center\", color: \"#edf9f7\",\n            pointerEvents: \"none\", fontWeight: 650,\n          }}>Scratch to uncover</span>}\n        </div>}\n      </div>\n      <button type=\"button\" aria-controls={region} aria-expanded={revealed} onClick={() => {\n        pointer.current = null;\n        setErased(revealed ? new Set() : new Set(Array.from({ length: tileCount }, (_, index) => index)));\n      }} style={{\n        marginTop: 10, minWidth: \"10em\", minHeight: 36, maxWidth: \"100%\", padding: \"4px 10px\",\n        font: \"inherit\", background: \"transparent\", color: \"inherit\", cursor: \"pointer\",\n        border: \"1px solid currentColor\", borderRadius: 8,\n      }}>{revealed ? \"Cover message\" : \"Reveal message\"}</button>\n      <span role=\"status\" style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>\n        {revealed ? message : \"\"}\n      </span>\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "scratch",
+      "pointer"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

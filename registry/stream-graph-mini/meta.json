@@ -1,0 +1,46 @@
+{
+  "slug": "stream-graph-mini",
+  "name": "Stream Graph Mini",
+  "category": "data",
+  "tags": [
+    "chart",
+    "stream",
+    "series"
+  ],
+  "description": {
+    "en": "Stack nonnegative series around a shared centerline and list their original values.",
+    "zh": "将非负序列围绕同一中线堆叠，并逐项列出数据。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Rail bookings by channel",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 203,
+      "description": "Base hue in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

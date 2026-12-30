@@ -1,0 +1,43 @@
+{
+  "slug": "calendar-flip-card",
+  "name": "Calendar Flip Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "calendar",
+    "date"
+  ],
+  "description": {
+    "en": "Page backward or forward through single days on a compact desk calendar.",
+    "zh": "在紧凑的桌面日历中向前或向后逐日翻页。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Day planner",
+      "description": "Card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "initialDate",
+      "type": "string",
+      "default": "2026-04-15",
+      "description": "Starting date in YYYY-MM-DD format.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

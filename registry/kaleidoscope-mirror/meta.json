@@ -1,0 +1,49 @@
+{
+  "slug": "kaleidoscope-mirror",
+  "name": "Kaleidoscope Mirror",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "symmetry",
+    "svg"
+  ],
+  "description": {
+    "en": "Mirrored shards turn inside a circular reticle, with an even number of wedges.",
+    "zh": "镜像碎片在圆形刻度内旋转，扇区数始终成对。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 262,
+      "description": "Base hue in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "petals",
+      "type": "number",
+      "default": 8,
+      "description": "Number of mirrored wedges.",
+      "control": {
+        "kind": "range",
+        "min": 4,
+        "max": 16,
+        "step": 2
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

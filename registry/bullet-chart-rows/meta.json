@@ -1,0 +1,46 @@
+{
+  "slug": "bullet-chart-rows",
+  "name": "Bullet Chart Rows",
+  "category": "data",
+  "tags": [
+    "chart",
+    "bullet",
+    "target"
+  ],
+  "description": {
+    "en": "Compare actual values with target ticks across rows that share one scale.",
+    "zh": "在共用刻度的多行子弹图中，用条形和标线对比实际值与目标。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Warehouse shift",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "maximum",
+      "type": "number",
+      "default": 100,
+      "description": "Upper end of the common scale.",
+      "control": {
+        "kind": "range",
+        "min": 25,
+        "max": 200,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

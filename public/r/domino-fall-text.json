@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "domino-fall-text",
+  "type": "registry:ui",
+  "title": "Domino Fall Text",
+  "description": "Letters tip in succession and settle back into the same line.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/domino-fall-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface DominoFallTextProps {\n  text?: string;\n  pace?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function DominoFallText({ text = \"Tip the tiles\", pace = .085, className, style }: DominoFallTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n\n  const delay = Number.isFinite(pace) ? Math.min(.25, Math.max(.02, pace)) : .085;\n  // Keep connected and bidirectional scripts shaped as a single run.\n  const canSplit = /^[\\u0020-\\u007e\\u00a0-\\u024f]*$/u.test(text) && text.length <= 48;\n  return (\n    <span ref={root} className={className} style={{\n      display: \"inline-block\", minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\",\n      textAlign: \"center\", paddingInline: \".15em\", ...style,\n    }}>\n      <style>{`\n        .kinely-domino-tile { display: inline-block; transform-origin: 52% 84%; }\n        .kinely-domino-tile { animation: kinely-domino-fall 4.5s ease-in-out infinite; }\n        @keyframes kinely-domino-fall {\n          0%, 26%, 100% { transform: perspective(5em) rotateY(0); }\n          10% { transform: perspective(5em) rotateY(-59deg) rotate(-9deg); }\n          17% { transform: perspective(5em) rotateY(13deg) rotate(2deg); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-domino-tile { animation: none; } }\n      `}</style>\n      {!canSplit ? text : <>\n        <span style={{\n          position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\",\n        }}>{text}</span>\n        <span aria-hidden=\"true\">{Array.from(text).map((letter, index) => (\n          /\\s/u.test(letter) ? letter : <span key={index} className=\"kinely-domino-tile\" style={{\n            animationDelay: `${index * delay}s`, animationPlayState: visible ? \"running\" : \"paused\",\n          }}>{letter}</span>\n        ))}</span>\n      </>}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "stagger",
+      "letters"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

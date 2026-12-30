@@ -46,6 +46,10 @@
   Props: items: string = "Registry|Buttons|Navigation|Breadcrumb"; separator: "slash" | "chevron" | "dot" = "slash"; collapse: boolean = false
 - [Bubble Scatter](/r/bubble-scatter.json) — An x–y scatter plot with an additional size dimension and a text legend. Category: data. Tags: scatter, size, chart.
   Props: title: string = "Regional activity"; maxRadius: number = 19
+- [Bullet Chart Rows](/r/bullet-chart-rows.json) — Compare actual values with target ticks across rows that share one scale. Category: data. Tags: chart, bullet, target.
+  Props: title: string = "Warehouse shift"; maximum: number = 100
+- [Calendar Flip Card](/r/calendar-flip-card.json) — Page backward or forward through single days on a compact desk calendar. Category: cards. Tags: card, calendar, date.
+  Props: title: string = "Day planner"; initialDate: string = "2026-04-15"
 - [Calendar Heatmap](/r/calendar-heatmap.json) — A weekday-by-week calendar maps daily values and distinguishes zero from missing data. Category: data. Tags: calendar, heatmap, time-series.
   Props: title: string = "Practice calendar"; startDate: string = "2026-06-01"; weeks: number = 10
 - [Candlestick Mini](/r/candlestick-mini.json) — A compact OHLC chart with a readable price range and distinct candle fills. Category: data. Tags: candlestick, ohlc, chart.
@@ -78,10 +82,14 @@
   Props: title: string = "Review timer"; seconds: number = 18
 - [Counter Text](/r/counter-text.json) — Inline prose sentence that automatically detects and rolls up embedded numbers in place without shifting surrounding words. Category: text. Tags: text, counter, inline, numbers, tabular.
   Props: text: string = "72 components tuned at 60 fps with 0 runtime deps"; duration: number = 1300; pill: boolean = true; repeat: boolean = false
+- [Curtain Reveal Scroll](/r/curtain-reveal-scroll.json) — As each illustration scrolls into view, two panels pull away from its center. Category: scroll. Tags: scroll, reveal, scenes.
+  Props: title: string = "Coastal walking notes"
 - [Diagonal Stripes](/r/diagonal-stripes.json) — A responsive CSS-gradient hero background with two offset diagonal stripe layers, a soft edge glow, and visibility-aware slow drift. Category: hero. Tags: hero, background, stripes, gradient, motion.
   Props: angle: number = 135; gap: number = 44; opacity: number = 0.24; speed: number = 34; animated: boolean = true
 - [Dock Nav](/r/dock-nav.json) — Magnifying icon dock with cosine proximity scaling, mono tooltips, and full arrow-key support. Still on touch and under reduced motion. Category: buttons. Tags: nav, dock, toolbar, magnify, interactive.
   Props: magnification: number = 1.45; distance: number = 110; showLabels: boolean = true
+- [Domino Fall Text](/r/domino-fall-text.json) — Letters tip in succession and settle back into the same line. Category: text. Tags: text, stagger, letters.
+  Props: text: string = "Tip the tiles"; pace: number = 0.085
 - [Donut Chart](/r/donut-chart.json) — Animated segmented SVG donut chart with staggered arc sweeps and interactive keyboard-accessible legend highlighting. Category: data. Tags: chart, donut, pie, svg, data.
   Props: values: string = "44,28,18,10"; labels: string = "Core,Motion,Tokens,Utils"; thickness: number = 22; gap: number = 2.5
 - [Dot Grid Wave](/r/dot-grid-wave.json) — A harmonic dot lattice rippling across canvas with subtle pointer disturbance. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, dots, wave, hero.
@@ -158,6 +166,10 @@
   Props: imageUrl: string = ""; title: string = "A quieter horizon"; caption: string = "A little room to look, linger, and let the details come forward."; intensity: number = 12; height: number | string = 280
 - [Image Zoom Card](/r/image-zoom-card.json) — Media card with procedural CSS + SVG cover art that scales smoothly inside a masked frame on hover or focus. Zero external image requests. Category: cards. Tags: card, zoom, media, gallery, hover.
   Props: title: string = "Botanical Topography"; caption: string = "Procedural cover art scales inside a masked frame with zero layout shift."; zoom: number = 1.08; artwork: "topo" | "prism" | "meadow" = "topo"
+- [Ink Bleed Text](/r/ink-bleed-text.json) — A tinted imprint spreads softly around sharp, selectable lettering. Category: text. Tags: text, print, ink.
+  Props: text: string = "Printed by hand"; hue: number = 18
+- [Kaleidoscope Mirror](/r/kaleidoscope-mirror.json) — Mirrored shards turn inside a circular reticle, with an even number of wedges. Category: hero. Tags: hero, symmetry, svg.
+  Props: hue: number = 262; petals: number = 8
 - [Kanban Card](/r/kanban-card.json) — A compact board summary with responsive lanes, task tags, and optional links. Category: cards. Tags: card, kanban, tasks.
   Props: title: string = "Studio board"; showCounts: boolean = true
 - [Keyboard Shortcut Button](/r/keyboard-shortcut-button.json) — Shows a configurable key chord and activates from the focused button or an optional visible-page shortcut. Category: buttons. Tags: button, keyboard, shortcut.
@@ -166,6 +178,8 @@
   Props: hue: number = 168; intensity: number = 0.65
 - [Line Chart Draw](/r/line-chart-draw.json) — Multi-axis SVG line chart with Y-scale gridlines, sequential vertex dots, and hover or arrow-key point readouts. Category: data. Tags: chart, line, axes, svg, data.
   Props: values: string = "24,42,38,65,58,84,92"; labels: string = "MON,TUE,WED,THU,FRI,SAT,SUN"; duration: number = 1200; showDots: boolean = true
+- [Liquid Fill Button](/r/liquid-fill-button.json) — A pressed-state button raises or lowers two translucent waterlines. Category: buttons. Tags: button, liquid, toggle.
+  Props: label: string = "Fill reservoir"; hue: number = 191
 - [Lollipop Chart](/r/lollipop-chart.json) — Plots signed values as horizontal stems from zero and shows every value alongside. Category: data. Tags: chart, lollipop, signed.
   Props: title: string = "Change by group"; sortByValue: boolean = false
 - [Magnetic Button](/r/magnetic-button.json) — A call-to-action that leans toward a nearby cursor and springs back. Transform-only, no layout shift. Category: buttons. Tags: button, magnetic, hover, cta, nav.
@@ -194,6 +208,8 @@
   Props: value: number = 4829; duration: number = 900; prefix: string = "$"; suffix: string = ""
 - [Orbit Rings](/r/orbit-rings.json) — Concentric dashed orbital rings with sweeping luminous arcs and satellite nodes. Pauses offscreen, static under reduced motion. Category: hero. Tags: background, canvas, orbit, rings, hero.
   Props: rings: number = 5; speed: number = 1; tilt: number = 0.42; hue: number = 88
+- [Orbiting Icon Button](/r/orbiting-icon-button.json) — A small satellite circles its icon on hover and keyboard focus. Category: buttons. Tags: button, orbit, focus.
+  Props: label: string = "Launch probe"; period: number = 2.8
 - [Outline Fill Text](/r/outline-fill-text.json) — A filled headline opens into an outline on pointer hover. Category: text. Tags: typography, text, motion.
   Props: text: string = "Contours in type"; stroke: number = 1.4
 - [Pagination Dots](/r/pagination-dots.json) — Carousel pagination bar with a morphing progress-filled active capsule, prev/next buttons, and offscreen/hover auto-pause. Category: buttons. Tags: pagination, dots, carousel, progress, nav.
@@ -244,6 +260,8 @@
   Props: minScale: number = 0.86; title: string = "Viewport Scale Frame"; subtitle: string = "Expands smoothly toward full scale as it approaches the center of the viewport."; elevate: boolean = true
 - [Scramble Text](/r/scramble-text.json) — Characters decode left-to-right out of crisp mono glyphs on scroll into view or hover/focus. Static under reduced motion. Category: text. Tags: text, scramble, cipher, mono, hover.
   Props: text: string = "KINELY // MOTION SYSTEM"; duration: number = 900; trigger: "view" | "hover" | "both" = "both"; charset: "mono" | "binary" | "alpha" = "mono"
+- [Scratch Reveal Card](/r/scratch-reveal-card.json) — Erase a tiled coating by dragging over it, or reveal the note with the button. Category: cards. Tags: card, scratch, pointer.
+  Props: title: string = "Field note"; message: string = "Meet at the west gate at dusk."
 - [Scroll Progress Bar](/r/scroll-progress-bar.json) — GPU-composited reading progress bar tracking window or container scroll via passive listeners and rAF, with optional mono percentage readout. Category: scroll. Tags: scroll, progress, bar, reading, sticky.
   Props: height: number = 4; position: "sticky" | "fixed" = "sticky"; showPercent: boolean = true; glow: boolean = true
 - [Scroll Reveal](/r/scroll-reveal.json) — Wraps any block and eases it up into place as it enters the viewport. Category: scroll. Tags: scroll, reveal, wrapper, transition, fade.
@@ -264,6 +282,8 @@
   Props: layout: "card" | "list" | "profile" = "card"; lines: number = 3; speed: number = 1.6; loaded: boolean = false
 - [Slope Chart](/r/slope-chart.json) — Slope lines show changes between two observations, alongside a readable value table. Category: data. Tags: chart, before-after, comparison.
   Props: title: string = "Changes across a release"; beforeLabel: string = "Before"; afterLabel: string = "After"
+- [Sonar Ripple Field](/r/sonar-ripple-field.json) — Concentric waves pass over fixed echoes and a dotted range grid. Category: hero. Tags: hero, sonar, rings.
+  Props: hue: number = 164; interval: number = 5
 - [Sparkline Draw](/r/sparkline-draw.json) — SVG telemetry sparkline that draws itself on viewport entry with smooth curves, area wash, and pointer/arrow-key scrubbing. Category: data. Tags: sparkline, chart, svg, line, data.
   Props: points: string = "18,26,22,38,34,52,48,64,59,78,72,91"; duration: number = 1100; smooth: boolean = true; showArea: boolean = true
 - [Speed Dial](/r/speed-dial.json) — A compact action disclosure with a regular tab order and Escape to return to its trigger. Category: buttons. Tags: actions, disclosure, keyboard.
@@ -290,6 +310,8 @@
   Props: title: string = "Field guide"; threshold: number = 56
 - [Sticky Stack](/r/sticky-stack.json) — Scroll-driven sticky section stack pinning cards in a stepped cascade with subtle depth compression. Keyboard scrollable and offscreen-aware. Category: scroll. Tags: scroll, sticky, stack, cards, sections.
   Props: stepOffset: number = 14; scaleStep: number = 0.04; viewportHeight: number = 220
+- [Stream Graph Mini](/r/stream-graph-mini.json) — Stack nonnegative series around a shared centerline and list their original values. Category: data. Tags: chart, stream, series.
+  Props: title: string = "Rail bookings by channel"; hue: number = 203
 - [Swipe Confirm Button](/r/swipe-confirm-button.json) — Offers a forward swipe or two deliberate activations to confirm. Category: buttons. Tags: button, swipe, confirmation.
   Props: label: string = "Confirm selection"; threshold: number = 65; disabled: boolean = false
 - [Swipe Deck Card](/r/swipe-deck-card.json) — A stack of cards with sideways swipes, keyboard navigation, and an announced position. Category: cards. Tags: cards, swipe, deck.
@@ -324,6 +346,8 @@
   Props: text: string = "Read the motion spec"; variant: "arc" | "straight" | "double" = "arc"; trigger: "hover" | "view" | "always" = "view"; thickness: number = 3
 - [Variable Weight Text](/r/variable-weight-text.json) — Words shift between font weights inside a reserved reading line. Category: text. Tags: typography, weight, motion.
   Props: text: string = "Weight in motion"; baseWeight: number = 360; peakWeight: number = 860
+- [Velocity Skew Scroll](/r/velocity-skew-scroll.json) — Rows lean with scroll direction and settle upright when scrolling stops. Category: scroll. Tags: scroll, velocity, list.
+  Props: title: string = "Dispatch board"; maxAngle: number = 10
 - [Vertical Text Marquee](/r/vertical-text-marquee.json) — A clipped vertical phrase rail that scrolls upward in a seamless loop, pauses when not visible, and becomes still for reduced motion. Category: text. Tags: text, marquee, vertical, motion, accessible.
   Props: text: string = "Make room for what matters"; duration: number = 8; reverse: boolean = false; height: number = 56
 - [Violin Plot Strip](/r/violin-plot-strip.json) — Compares distributions on a shared axis with density silhouettes and median markers. Category: data. Tags: chart, violin, density.

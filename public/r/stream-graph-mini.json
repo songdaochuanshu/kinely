@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stream-graph-mini",
+  "type": "registry:ui",
+  "title": "Stream Graph Mini",
+  "description": "Stack nonnegative series around a shared centerline and list their original values.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/stream-graph-mini.tsx",
+      "type": "registry:ui",
+      "content": "import { useId, type CSSProperties } from \"react\";\n\nexport interface StreamGraphSeries {\n  label: string;\n  values: number[];\n}\n\nexport interface StreamGraphMiniProps {\n  title?: string;\n  series?: StreamGraphSeries[];\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [\n  { label: \"Local\", values: [6, 9, 12, 22, 18, 11, 8] },\n  { label: \"Regional\", values: [8, 12, 14, 11, 20, 18, 9] },\n  { label: \"Overseas\", values: [2, 4, 7, 8, 10, 13, 6] },\n];\n\ntype Point = [number, number];\n\nfunction edge(points: Point[]) {\n  return points.slice(1).map(([x, y], index) => {\n    const [lastX, lastY] = points[index];\n    const middle = (x + lastX) / 2;\n    return `C${middle} ${lastY} ${middle} ${y} ${x} ${y}`;\n  }).join(\" \");\n}\n\nexport default function StreamGraphMini({\n  title = \"Rail bookings by channel\", series = sample, hue = 203, className, style,\n}: StreamGraphMiniProps) {\n  const heading = useId();\n  const color = Number.isFinite(hue) ? hue : 203;\n  const groups = series.filter(group => group.values.length > 0);\n  const samples = groups.reduce((max, group) => Math.max(max, group.values.length), 0);\n  const length = Math.max(2, samples);\n  const values = groups.map(group => Array.from({ length }, (_, index) => {\n    const value = group.values[samples === 1 ? 0 : index] ?? 0;\n    return Number.isFinite(value) ? Math.max(value, 0) : 0;\n  }));\n  const maximum = values.reduce((max, group) => group.reduce((peak, value) => Math.max(peak, value), max), 0);\n  // Normalize before summing so large finite inputs cannot overflow the stack.\n  const columns = Array.from({ length }, (_, i) => values.reduce((sum, group) => sum + group[i] / (maximum || 1), 0));\n  const peak = columns.reduce((max, value) => Math.max(max, value), 1);\n  const stack = columns.map(value => -value / 2);\n  const y = (value: number) => 56 - value * 90 / peak;\n  const bands = values.map((group, groupIndex) => {\n    const lower: Point[] = [];\n    const upper: Point[] = [];\n    for (let index = 0; index < length; index++) {\n      const x = 8 + index * 224 / (length - 1);\n      const bottom = stack[index];\n      const top = bottom + group[index] / (maximum || 1);\n      lower.push([x, y(bottom)]);\n      upper.push([x, y(top)]);\n      stack[index] = top;\n    }\n    const returnEdge = lower.reverse();\n    return {\n      stroke: `hsl(${color + 64 * groupIndex} 62% 50%)`,\n      path: `M${upper[0].join(\" \")} ${edge(upper)} L${returnEdge[0].join(\" \")} ${edge(returnEdge)} Z`,\n    };\n  });\n\n  return (\n    <figure aria-labelledby={heading} className={className}\n      style={{ margin: 0, width: \"100%\", minWidth: 0, overflowWrap: \"anywhere\", ...style }}>\n      <figcaption id={heading} style={{ fontWeight: 720 }}>{title}</figcaption>\n      {maximum === 0 ? <p>No positive values to plot.</p> : <>\n        <svg aria-hidden=\"true\" viewBox=\"0 0 240 112\" width=\"100%\" style={{ display: \"block\", maxHeight: 150 }}>\n          {[11, 34, 56, 78, 101].map(line => <path key={line} d={`M8 ${line}H232`} stroke=\"currentColor\" opacity=\".22\" strokeDasharray=\"2 4\" />)}\n          {bands.map(({ path, stroke }, index) => <path key={index} d={path} fill={stroke} fillOpacity=\".67\" stroke={stroke} />)}\n        </svg>\n        <ul style={{ padding: 0, margin: 0, listStyle: \"none\", display: \"grid\", gap: 3, fontSize: 12 }}>\n          {groups.map((group, index) => (\n            <li key={index}>\n              <span aria-hidden=\"true\" style={{ display: \"inline-block\", width: 8, height: 8, borderRadius: \"50%\",\n                background: bands[index].stroke, marginInlineEnd: 6 }} />\n              <strong>{group.label}</strong> · {values[index].slice(0, group.values.length).join(\", \")}\n            </li>\n          ))}\n        </ul>\n      </>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "stream",
+      "series"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

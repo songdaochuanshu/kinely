@@ -1,0 +1,34 @@
+{
+  "slug": "curtain-reveal-scroll",
+  "name": "Curtain Reveal Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "reveal",
+    "scenes"
+  ],
+  "description": {
+    "en": "As each illustration scrolls into view, two panels pull away from its center.",
+    "zh": "插图滚入视野时，两片帘幕从中央向两侧拉开。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Coastal walking notes",
+      "description": "Scrollable region label.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

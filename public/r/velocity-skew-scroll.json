@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "velocity-skew-scroll",
+  "type": "registry:ui",
+  "title": "Velocity Skew Scroll",
+  "description": "Rows lean with scroll direction and settle upright when scrolling stops.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/velocity-skew-scroll.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, type CSSProperties } from \"react\";\n\nexport interface VelocitySkewScrollProps {\n  title?: string;\n  items?: string[];\n  maxAngle?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [\"Maintenance log\", \"Weekend runs\", \"Platform repairs\", \"Signal tests\", \"Winter timetable\", \"Service notes\"];\n\nexport default function VelocitySkewScroll({\n  title = \"Dispatch board\", items = sample, maxAngle = 10, className, style,\n}: VelocitySkewScrollProps) {\n  const heading = useId();\n  const viewport = useRef<HTMLDivElement>(null);\n  const track = useRef<HTMLUListElement>(null);\n  const limit = Number.isFinite(maxAngle) ? Math.max(0, Math.min(17, maxAngle)) : 10;\n  useEffect(() => {\n    const element = viewport.current;\n    const list = track.current;\n    if (!element || !list || typeof IntersectionObserver === \"undefined\") return;\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    let visible = false;\n    let last = element.scrollTop;\n    let frame = 0;\n    let settle: number | undefined;\n    const reset = () => {\n      cancelAnimationFrame(frame);\n      frame = 0;\n      clearTimeout(settle);\n      list.style.setProperty(\"--kinely-velocity\", \"0deg\");\n    };\n    const scroll = () => {\n      if (!visible || reduced.matches || !limit || frame) return;\n      frame = requestAnimationFrame(() => {\n        frame = 0;\n        const next = element.scrollTop;\n        const angle = Math.max(-limit, Math.min(limit, (next - last) / 3));\n        last = next;\n        list.style.setProperty(\"--kinely-velocity\", `${angle}deg`);\n        clearTimeout(settle);\n        settle = window.setTimeout(reset, 90);\n      });\n    };\n    const observer = new IntersectionObserver(([entry]) => {\n      visible = entry.isIntersecting;\n      last = element.scrollTop;\n      if (!visible) reset();\n    });\n    const preference = () => { last = element.scrollTop; reset(); };\n    observer.observe(element);\n    reduced.addEventListener(\"change\", preference);\n    element.addEventListener(\"scroll\", scroll, { passive: true });\n    return () => {\n      observer.disconnect();\n      reduced.removeEventListener(\"change\", preference);\n      element.removeEventListener(\"scroll\", scroll);\n      reset();\n    };\n  }, [limit, items.length]);\n\n  return (\n    <section className={className} style={{ width: \"100%\", minWidth: 0, overflowWrap: \"anywhere\", ...style }}>\n      <style>{`\n        .kinely-velocity-item { transform: skewX(var(--kinely-velocity, 0deg)); transition: transform 130ms ease-out; }\n        @media (prefers-reduced-motion: reduce) { .kinely-velocity-item { transform: none; transition: none; } }\n      `}</style>\n      <div id={heading} style={{ fontWeight: 720, marginBottom: 6 }}>{title}</div>\n      {items.length === 0 ? <p>No dispatches to show.</p> : (\n        <div ref={viewport} tabIndex={0} role=\"region\" aria-labelledby={heading} style={{\n          maxHeight: 180, overflowY: \"auto\", overflowX: \"clip\", borderRadius: 8,\n          border: \"1px solid color-mix(in srgb, currentColor 29%, transparent)\", scrollbarGutter: \"stable\",\n        }}>\n          <ul ref={track} style={{ listStyle: \"none\", padding: \"6px 10px\", margin: 0, display: \"grid\", gap: 5 }}>\n            {items.map((item, index) => (\n              <li key={index} className=\"kinely-velocity-item\" style={{\n                padding: \"8px 10px\", borderRadius: 5, borderInlineStart: \"3px solid #548da4\",\n                background: \"color-mix(in srgb, currentColor 8%, transparent)\",\n              }}>{item}</li>\n            ))}\n          </ul>\n        </div>\n      )}\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "scroll",
+    "tags": [
+      "scroll",
+      "velocity",
+      "list"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

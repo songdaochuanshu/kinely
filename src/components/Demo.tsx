@@ -271,6 +271,8 @@ function DemoContent({
           </Component>
         </div>
       );
+    case "kaleidoscope-mirror":
+    case "sonar-ripple-field":
     case "plasma-blob-field":
     case "hexagonal-grid-pulse":
     case "meteor-shower":
@@ -328,6 +330,8 @@ function DemoContent({
           />
         </div>
       );
+    case "ink-bleed-text":
+    case "domino-fall-text":
     case "magnify-letters-text":
     case "barcode-scan-text":
     case "reveal-lines-text":
@@ -387,6 +391,8 @@ function DemoContent({
     case "testimonial-card":
     case "feature-card":
     case "accordion-card":
+    case "scratch-reveal-card":
+    case "calendar-flip-card":
     case "chat-bubble-card":
     case "countdown-card":
     case "kanban-card":
@@ -429,6 +435,8 @@ function DemoContent({
     case "segmented-control":
     case "breadcrumb-trail":
     case "pagination-dots":
+    case "liquid-fill-button":
+    case "orbiting-icon-button":
     case "keyboard-shortcut-button":
     case "split-action-button":
     case "toast-trigger-button":
@@ -457,6 +465,10 @@ function DemoContent({
     case "reading-progress-ring":
     case "sticky-header-shrink":
       return <ReadingStage Component={Component} values={values} sticky={meta.slug === "sticky-header-shrink"} />;
+    case "bullet-chart-rows":
+    case "stream-graph-mini":
+    case "curtain-reveal-scroll":
+    case "velocity-skew-scroll":
     case "sankey-flow-mini":
     case "violin-plot-strip":
     case "tilt-scroll-gallery":

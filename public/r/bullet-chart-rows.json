@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bullet-chart-rows",
+  "type": "registry:ui",
+  "title": "Bullet Chart Rows",
+  "description": "Compare actual values with target ticks across rows that share one scale.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/bullet-chart-rows.tsx",
+      "type": "registry:ui",
+      "content": "import type { CSSProperties } from \"react\";\n\nexport interface BulletChartRow {\n  label: string;\n  value: number;\n  target: number;\n}\n\nexport interface BulletChartRowsProps {\n  title?: string;\n  rows?: BulletChartRow[];\n  maximum?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst sample = [\n  { label: \"Orders packed\", value: 76, target: 84 },\n  { label: \"Orders dispatched\", value: 68, target: 65 },\n  { label: \"Returns processed\", value: 43, target: 55 },\n];\n\nexport default function BulletChartRows({\n  title = \"Warehouse shift\", rows = sample, maximum = 100, className, style,\n}: BulletChartRowsProps) {\n  const limit = Number.isFinite(maximum) && maximum > 0 ? maximum : 100;\n  const validRows = rows.filter(row => Number.isFinite(row.value) && Number.isFinite(row.target));\n  const percent = (value: number) => Math.min(1, Math.max(0, value / limit)) * 100;\n  return (\n    <figure className={className} style={{ margin: 0, width: \"100%\", minWidth: 0, overflowWrap: \"anywhere\", ...style }}>\n      <figcaption style={{ fontWeight: 720, marginBottom: 9 }}>{title}</figcaption>\n      {validRows.length === 0 ? <p>No measurements available.</p> : <>\n        <div aria-hidden=\"true\" style={{ fontSize: 12, marginBottom: 8 }}>Solid bar = actual · Vertical tick = target</div>\n        <ul style={{ display: \"grid\", gap: 10, listStyle: \"none\", padding: 0, margin: 0 }}>\n          {validRows.map(({ label, value, target }, index) => (\n            <li key={index}>\n              <div style={{ display: \"flex\", flexWrap: \"wrap\", justifyContent: \"space-between\", gap: \"2px 10px\", fontSize: 13 }}>\n                <strong>{label}</strong><span>Actual {value} · Target {target}</span>\n              </div>\n              <div aria-hidden=\"true\" style={{\n                height: 18, borderRadius: 4, marginTop: 4, position: \"relative\", overflow: \"hidden\", color: \"CanvasText\",\n                background: \"linear-gradient(90deg, color-mix(in srgb, currentColor 20%, Canvas) 0 50%, color-mix(in srgb, currentColor 13%, Canvas) 50% 75%, color-mix(in srgb, currentColor 7%, Canvas) 75%)\",\n              }}>\n                <div style={{ position: \"absolute\", top: 5, bottom: 5, left: 0, width: `${percent(value)}%`, background: \"#328b81\" }} />\n                <div style={{ position: \"absolute\", top: 2, bottom: 2, left: `clamp(0px, calc(${percent(target)}% - 1px), calc(100% - 2px))`, width: 2, background: \"currentColor\" }} />\n              </div>\n            </li>\n          ))}\n        </ul>\n      </>}\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data",
+    "tags": [
+      "chart",
+      "bullet",
+      "target"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
