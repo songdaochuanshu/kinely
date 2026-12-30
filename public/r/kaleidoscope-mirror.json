@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kaleidoscope-mirror",
+  "type": "registry:ui",
+  "title": "Kaleidoscope Mirror",
+  "description": "Mirrored shards turn inside a circular reticle, with an even number of wedges.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/kaleidoscope-mirror.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface KaleidoscopeMirrorProps {\n  hue?: number;\n  petals?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function KaleidoscopeMirror({ hue = 262, petals = 8, className, style }: KaleidoscopeMirrorProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 262;\n  const count = Number.isFinite(petals) ? Math.min(16, Math.max(4, Math.round(petals / 2) * 2)) : 8;\n\n  return (\n    <div ref={root} className={className} aria-hidden=\"true\" style={{\n      position: \"absolute\", inset: 0, overflow: \"hidden\", pointerEvents: \"none\", ...style,\n    }}>\n      <style>{`\n        .kinely-kaleidoscope-wheel { animation: kinely-kaleidoscope-turn 30s linear infinite; }\n        @keyframes kinely-kaleidoscope-turn { to { transform: rotate(360deg); } }\n        @media (prefers-reduced-motion: reduce) { .kinely-kaleidoscope-wheel { animation: none; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"-160 -116 320 232\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle r=\"103\" fill={`hsl(${color} 65% 54% / .12)`} />\n        <circle r=\"90\" fill=\"none\" stroke=\"currentColor\" opacity=\".17\" strokeDasharray=\"1 5\" />\n        <g className=\"kinely-kaleidoscope-wheel\" style={{ animationPlayState: visible ? \"running\" : \"paused\" }}>\n          {Array.from({ length: count }, (_, index) => (\n            <g key={index} transform={`rotate(${index * 360 / count}) scale(${index % 2 ? -1 : 1} 1)`}>\n              <path d=\"M0 0Q1 -52 28 -92Q42 -61 28 -28Z\" fill={`hsl(${color + 29} 83% 59% / .31)`} />\n              <path d=\"M0 0L-15 -58L4 -88L20 -46Z\" fill={`hsl(${color - 35} 84% 61% / .45)`} />\n              <path d=\"M0 -10L2 -76L14 -56Z\" fill={`hsl(${color + 68} 81% 64% / .55)`} />\n              <path d=\"M-9 -93L0 -102L9 -93L0 -84Z\" fill={`hsl(${color + 85} 72% 63% / .7)`} />\n            </g>\n          ))}\n        </g>\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "hero",
+      "symmetry",
+      "svg"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

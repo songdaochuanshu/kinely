@@ -1,0 +1,46 @@
+{
+  "slug": "domino-fall-text",
+  "name": "Domino Fall Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "stagger",
+    "letters"
+  ],
+  "description": {
+    "en": "Letters tip in succession and settle back into the same line.",
+    "zh": "字母依次像骨牌一样倾倒，再回到原来的行内位置。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Tip the tiles",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "pace",
+      "type": "number",
+      "default": 0.085,
+      "description": "Delay between neighboring letters in seconds.",
+      "control": {
+        "kind": "range",
+        "min": 0.02,
+        "max": 0.25,
+        "step": 0.005
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

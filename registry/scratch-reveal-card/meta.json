@@ -1,0 +1,43 @@
+{
+  "slug": "scratch-reveal-card",
+  "name": "Scratch Reveal Card",
+  "category": "cards",
+  "tags": [
+    "card",
+    "scratch",
+    "pointer"
+  ],
+  "description": {
+    "en": "Erase a tiled coating by dragging over it, or reveal the note with the button.",
+    "zh": "拖动擦去方格涂层，也可用按钮直接揭开便笺。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Field note",
+      "description": "Card heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "default": "Meet at the west gate at dusk.",
+      "description": "Message under the coating.",
+      "control": {
+        "kind": "text"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "velocity-skew-scroll",
+  "name": "Velocity Skew Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "velocity",
+    "list"
+  ],
+  "description": {
+    "en": "Rows lean with scroll direction and settle upright when scrolling stops.",
+    "zh": "列表行随滚动方向倾斜，滚动停止后恢复直立。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Dispatch board",
+      "description": "Scrollable region label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "maxAngle",
+      "type": "number",
+      "default": 10,
+      "description": "Maximum lean in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 17,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "sonar-ripple-field",
+  "name": "Sonar Ripple Field",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "sonar",
+    "rings"
+  ],
+  "description": {
+    "en": "Concentric waves pass over fixed echoes and a dotted range grid.",
+    "zh": "同心波纹掠过固定回波点和虚线测距网格。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 164,
+      "description": "Base hue in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 5,
+      "description": "Time for one wave to spread in seconds.",
+      "control": {
+        "kind": "range",
+        "min": 2,
+        "max": 16,
+        "step": 0.1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

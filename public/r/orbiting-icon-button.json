@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbiting-icon-button",
+  "type": "registry:ui",
+  "title": "Orbiting Icon Button",
+  "description": "A small satellite circles its icon on hover and keyboard focus.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/orbiting-icon-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface OrbitingIconButtonProps {\n  label?: string;\n  period?: number;\n  onClick?: () => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function OrbitingIconButton({\n  label = \"Launch probe\", period = 2.8, onClick, className, style,\n}: OrbitingIconButtonProps) {\n  const root = useRef<HTMLButtonElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n  const seconds = Number.isFinite(period) ? Math.max(.7, Math.min(10, period)) : 2.8;\n\n  return (\n    <button ref={root} type=\"button\" className={className} onClick={onClick}\n      data-kinely-orbit-control={visible ? \"active\" : \"paused\"} style={{\n        display: \"inline-flex\", alignItems: \"center\", gap: 10, maxWidth: \"100%\", minHeight: 44, padding: \"5px 13px\",\n        border: \"1px solid currentColor\", borderRadius: 10, background: \"transparent\", color: \"inherit\",\n        font: \"inherit\", textAlign: \"start\", cursor: \"pointer\", ...style,\n      }}>\n      <style>{`\n        .kinely-orbit-satellite { animation: kinely-orbit-path linear infinite paused; }\n        [data-kinely-orbit-control=\"active\"]:is(:hover,:focus-visible) .kinely-orbit-satellite { animation-play-state: running; }\n        @keyframes kinely-orbit-path { to { transform: rotate(360deg); } }\n        @media (prefers-reduced-motion: reduce) { .kinely-orbit-satellite { animation: none; } }\n      `}</style>\n      <svg aria-hidden=\"true\" width=\"30\" height=\"30\" viewBox=\"-15 -15 30 30\" style={{ flex: \"0 0 30px\" }}>\n        <circle r=\"10\" fill=\"none\" stroke=\"currentColor\" opacity=\".5\" strokeDasharray=\"1.8 2.4\" />\n        <path d=\"M0 -4L4 0L0 4L-4 0Z\" fill=\"currentColor\" />\n        <g className=\"kinely-orbit-satellite\" style={{ animationDuration: `${seconds}s` }}>\n          <circle cx=\"6\" cy=\"-8\" r=\"2.75\" fill=\"currentColor\" />\n        </g>\n      </svg>\n      <span style={{ minWidth: 0, overflowWrap: \"anywhere\" }}>{label}</span>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "orbit",
+      "focus"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

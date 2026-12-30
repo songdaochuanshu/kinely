@@ -1,0 +1,46 @@
+{
+  "slug": "liquid-fill-button",
+  "name": "Liquid Fill Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "liquid",
+    "toggle"
+  ],
+  "description": {
+    "en": "A pressed-state button raises or lowers two translucent waterlines.",
+    "zh": "切换按钮的按下状态，让两条半透明水线升起或落下。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Fill reservoir",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 191,
+      "description": "Base hue in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-bleed-text",
+  "type": "registry:ui",
+  "title": "Ink Bleed Text",
+  "description": "A tinted imprint spreads softly around sharp, selectable lettering.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/ink-bleed-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface InkBleedTextProps {\n  text?: string;\n  hue?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function InkBleedText({ text = \"Printed by hand\", hue = 18, className, style }: InkBleedTextProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 18;\n  return (\n    <span ref={root} className={className} style={{\n      display: \"inline-block\", position: \"relative\", minWidth: 0, maxWidth: \"100%\",\n      overflowWrap: \"anywhere\", isolation: \"isolate\", ...style,\n    }}>\n      <style>{`\n        .kinely-ink-imprint { animation: kinely-ink-bloom 3.8s ease-in-out infinite alternate; }\n        @keyframes kinely-ink-bloom {\n          from { filter: blur(.35px); opacity: .36; }\n          to { filter: blur(3px); opacity: .79; }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-ink-imprint { animation: none; } }\n      `}</style>\n      {text}\n      <span aria-hidden=\"true\" className=\"kinely-ink-imprint\" style={{\n        position: \"absolute\", inset: 0, zIndex: -1, userSelect: \"none\",\n        transform: \"translate(.025em, .04em)\", color: `hsl(${color} 83% 53%)`,\n        opacity: .45, filter: \"blur(1px)\", animationPlayState: visible ? \"running\" : \"paused\",\n      }}>{text}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "print",
+      "ink"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

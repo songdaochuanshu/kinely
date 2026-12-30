@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonar-ripple-field",
+  "type": "registry:ui",
+  "title": "Sonar Ripple Field",
+  "description": "Concentric waves pass over fixed echoes and a dotted range grid.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/sonar-ripple-field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface SonarRippleFieldProps {\n  hue?: number;\n  interval?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst echoes = [[-79, -18], [38, -45], [98, 19], [-45, 58], [49, 62]];\n\nexport default function SonarRippleField({ hue = 164, interval = 5, className, style }: SonarRippleFieldProps) {\n  const root = useRef<HTMLDivElement>(null);\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n\n  const color = Number.isFinite(hue) ? hue : 164;\n  const duration = Number.isFinite(interval) ? Math.min(16, Math.max(2, interval)) : 5;\n  return (\n    <div ref={root} className={className} aria-hidden=\"true\" style={{\n      position: \"absolute\", inset: 0, overflow: \"hidden\", pointerEvents: \"none\",\n      background: `radial-gradient(ellipse, hsl(${color} 73% 47% / .18), transparent 75%)`, ...style,\n    }}>\n      <style>{`\n        .kinely-sonar-pulse { animation: kinely-sonar-spread linear infinite; }\n        @keyframes kinely-sonar-spread { from { transform: scale(.12); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-sonar-pulse { animation: none; opacity: 0; } }\n      `}</style>\n      <svg width=\"100%\" height=\"100%\" viewBox=\"-145 -102 290 204\" preserveAspectRatio=\"xMidYMid slice\">\n        <path d=\"M-140 0H140M0 -100V100\" stroke=\"currentColor\" strokeDasharray=\"3 5\" opacity=\".21\" />\n        {[26, 52, 78, 104].map(radius => <circle key={radius} r={radius} fill=\"none\" stroke=\"currentColor\" opacity=\".24\" />)}\n        {[0, 1, 2].map(index => (\n          <circle key={index} r=\"79\" fill=\"none\" stroke={`hsl(${color} 73% 47%)`} strokeWidth=\"2\"\n            className=\"kinely-sonar-pulse\" style={{\n              animationDuration: `${duration}s`, animationDelay: `${-index * duration / 3}s`,\n              animationPlayState: visible ? \"running\" : \"paused\",\n            }} />\n        ))}\n        {echoes.map(([x, y]) => (\n          <g key={x} transform={`translate(${x} ${y})`}>\n            <circle r=\"8\" fill={`hsl(${color} 72% 48% / .24)`} />\n            <circle r=\"2.5\" fill=\"currentColor\" opacity=\".72\" />\n          </g>\n        ))}\n        <circle r=\"3\" fill=\"currentColor\" />\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "hero",
+    "tags": [
+      "hero",
+      "sonar",
+      "rings"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

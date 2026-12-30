@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-fill-button",
+  "type": "registry:ui",
+  "title": "Liquid Fill Button",
+  "description": "A pressed-state button raises or lowers two translucent waterlines.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/liquid-fill-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface LiquidFillButtonProps {\n  label?: string;\n  hue?: number;\n  onChange?: (filled: boolean) => void;\n  className?: string;\n  style?: CSSProperties;\n}\n\nexport default function LiquidFillButton({\n  label = \"Fill reservoir\", hue = 191, onChange, className, style,\n}: LiquidFillButtonProps) {\n  const root = useRef<HTMLButtonElement>(null);\n  const [visible, setVisible] = useState(false);\n  const [filled, setFilled] = useState(false);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n  const color = Number.isFinite(hue) ? hue : 191;\n\n  return (\n    <button ref={root} className={className} aria-pressed={filled} type=\"button\" onClick={() => {\n      setFilled(!filled);\n      onChange?.(!filled);\n    }} style={{\n      position: \"relative\", isolation: \"isolate\", overflow: \"hidden\", maxWidth: \"100%\", minWidth: 0,\n      minHeight: 42, padding: \"8px 18px\", borderRadius: 10, border: \"1px solid currentColor\",\n      background: \"transparent\", color: \"inherit\", font: \"inherit\", fontWeight: 680,\n      cursor: \"pointer\", overflowWrap: \"anywhere\", ...style,\n    }}>\n      <style>{`\n        .kinely-liquid-level[data-visible=\"yes\"] { transition: transform 360ms ease-out; }\n        @media (prefers-reduced-motion: reduce) { .kinely-liquid-level[data-visible=\"yes\"] { transition: none; } }\n      `}</style>\n      <svg aria-hidden=\"true\" className=\"kinely-liquid-level\" data-visible={visible ? \"yes\" : \"no\"} width=\"100%\"\n        height=\"100%\" viewBox=\"0 0 160 44\" preserveAspectRatio=\"none\" style={{\n          position: \"absolute\", inset: 0, zIndex: -1, pointerEvents: \"none\",\n          transform: filled ? \"translateY(0)\" : \"translateY(79%)\",\n        }}>\n        <path d=\"M0 6Q18 1 35 6T71 6T107 6T143 6T179 6V44H0Z\" fill={`hsl(${color} 82% 48% / .35)`} />\n        <path d=\"M0 10Q22 5 44 10T88 10T132 10T176 10V44H0Z\" fill={`hsl(${color + 27} 78% 48% / .17)`} />\n      </svg>\n      {label}\n    </button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "buttons",
+    "tags": [
+      "button",
+      "liquid",
+      "toggle"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

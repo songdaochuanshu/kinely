@@ -1,0 +1,46 @@
+{
+  "slug": "orbiting-icon-button",
+  "name": "Orbiting Icon Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "orbit",
+    "focus"
+  ],
+  "description": {
+    "en": "A small satellite circles its icon on hover and keyboard focus.",
+    "zh": "鼠标悬停或键盘聚焦时，小卫星沿图标边缘绕行。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Launch probe",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "period",
+      "type": "number",
+      "default": 2.8,
+      "description": "Seconds per orbit.",
+      "control": {
+        "kind": "range",
+        "min": 0.7,
+        "max": 10,
+        "step": 0.1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

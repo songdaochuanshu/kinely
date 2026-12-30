@@ -1,0 +1,46 @@
+{
+  "slug": "ink-bleed-text",
+  "name": "Ink Bleed Text",
+  "category": "text",
+  "tags": [
+    "text",
+    "print",
+    "ink"
+  ],
+  "description": {
+    "en": "A tinted imprint spreads softly around sharp, selectable lettering.",
+    "zh": "在清晰可选的原文字周围，叠加缓缓晕开的有色墨印。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Printed by hand",
+      "description": "Text to display.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 18,
+      "description": "Base hue in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-flip-card",
+  "type": "registry:ui",
+  "title": "Calendar Flip Card",
+  "description": "Page backward or forward through single days on a compact desk calendar.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/calendar-flip-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface CalendarFlipCardProps {\n  initialDate?: string;\n  title?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst day = 86_400_000;\nconst fallback = Date.UTC(2026, 3, 15);\nconst format = new Intl.DateTimeFormat(\"en\", { month: \"long\", year: \"numeric\", timeZone: \"UTC\" });\nconst weekday = new Intl.DateTimeFormat(\"en\", { weekday: \"long\", timeZone: \"UTC\" });\n\nfunction parseDate(value: string) {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return fallback;\n  const time = Date.parse(`${value}T00:00:00Z`);\n  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? time : fallback;\n}\n\nexport default function CalendarFlipCard({\n  initialDate = \"2026-04-15\", title = \"Day planner\", className, style,\n}: CalendarFlipCardProps) {\n  const root = useRef<HTMLElement>(null);\n  const [visible, setVisible] = useState(false);\n  const [offset, setOffset] = useState(0);\n  useEffect(() => {\n    if (!root.current || typeof IntersectionObserver === \"undefined\") return;\n    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    observer.observe(root.current);\n    return () => observer.disconnect();\n  }, []);\n  const time = Math.min(Date.UTC(9999, 11, 31), Math.max(-62167219200000, parseDate(initialDate) + offset * day));\n  const date = new Date(time);\n  return (\n    <section ref={root} className={className} aria-label={title} style={{\n      width: \"100%\", maxWidth: 310, boxSizing: \"border-box\", borderRadius: 14,\n      border: \"1px solid color-mix(in srgb, currentColor 25%, transparent)\", overflow: \"hidden\", ...style,\n    }}>\n      <style>{`\n        .kinely-calendar-sheet { transform-origin: top center; }\n        .kinely-calendar-sheet[data-turn=\"yes\"] { animation: kinely-calendar-turn 290ms ease-out both; }\n        @keyframes kinely-calendar-turn { from { transform: perspective(260px) rotateX(-56deg); opacity: .55; } }\n        @media (prefers-reduced-motion: reduce) { .kinely-calendar-sheet[data-turn=\"yes\"] { animation: none; } }\n      `}</style>\n      <div style={{ padding: \"8px 12px\", background: \"color-mix(in srgb, #c95068 22%, Canvas)\",\n        color: \"CanvasText\", fontWeight: 700, overflowWrap: \"anywhere\" }}>{title}</div>\n      <div aria-live=\"polite\" aria-atomic=\"true\" style={{ minHeight: 100, display: \"grid\", placeItems: \"center\" }}>\n        <time key={time} className=\"kinely-calendar-sheet\" data-turn={visible && offset !== 0 ? \"yes\" : \"no\"}\n          dateTime={date.toISOString().slice(0, 10)} style={{ display: \"grid\", justifyItems: \"center\", lineHeight: 1.1, gap: 3 }}>\n          <span>{format.format(time)}</span>\n          <strong style={{ fontSize: 38, fontVariantNumeric: \"tabular-nums\" }}>{date.getUTCDate()}</strong>\n          <span>{weekday.format(time)}</span>\n        </time>\n      </div>\n      <div style={{ display: \"grid\", gridTemplateColumns: \"1fr 1fr\", gap: 8, padding: 8 }}>\n        {[-1, 1].map(direction => (\n          <button key={direction} type=\"button\" aria-label={direction < 0 ? \"Previous day\" : \"Next day\"}\n            disabled={direction < 0 ? time <= -62167219200000 : time >= Date.UTC(9999, 11, 31)}\n            onClick={() => setOffset(value => value + direction)} style={{\n              minHeight: 36, borderRadius: 6, border: \"1px solid currentColor\", font: \"inherit\",\n              background: \"transparent\", color: \"inherit\", cursor: \"pointer\",\n            }}>{direction < 0 ? \"←\" : \"→\"}</button>\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "calendar",
+      "date"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}
