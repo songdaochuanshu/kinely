@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-29T22:11:57.952Z",
+  "generatedAt": "2026-12-30T01:11:50.046Z",
   "categories": [
     "hero",
     "text",
@@ -10,7 +10,7 @@
     "data",
     "scroll"
   ],
-  "count": 156,
+  "count": 168,
   "components": [
     {
       "slug": "accordion-card",
@@ -343,6 +343,65 @@
       "sourceBytes": 6595
     },
     {
+      "slug": "auto-hide-toolbar-scroll",
+      "name": "Auto Hide Toolbar Scroll",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "toolbar",
+        "sticky"
+      ],
+      "description": {
+        "en": "A sticky toolbar retracts when scrolling down and reappears when scrolling up or receiving focus.",
+        "zh": "粘性工具栏向下滚动时收起，向上滚动或获得焦点时重新显示。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Route notes",
+          "description": "Heading and accessible scroll region name prefix.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 164,
+          "description": "Scroll pane height in pixels.",
+          "control": {
+            "kind": "range",
+            "min": 105,
+            "max": 260,
+            "step": 1
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": 11,
+          "description": "Scroll distance before changing toolbar visibility.",
+          "control": {
+            "kind": "range",
+            "min": 4,
+            "max": 40,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3526
+    },
+    {
       "slug": "avatar-stack-card",
       "name": "Avatar Stack Card",
       "category": "cards",
@@ -460,6 +519,65 @@
       "sourceBytes": 6265
     },
     {
+      "slug": "badge-counter-button",
+      "name": "Badge Counter Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "badge",
+        "counter"
+      ],
+      "description": {
+        "en": "An action button increments a count and displays a compact capped badge.",
+        "zh": "操作按钮递增计数，并以紧凑徽标显示上限。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Add to queue",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "initialCount",
+          "type": "number",
+          "default": 2,
+          "description": "Initial uncontrolled count.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 30,
+            "step": 1
+          }
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 9,
+          "description": "Highest number displayed before the plus sign.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 30,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1949
+    },
+    {
       "slug": "bar-chart-grow",
       "name": "Bar Chart Grow",
       "category": "data",
@@ -525,6 +643,65 @@
         "keyboard": true
       },
       "sourceBytes": 8122
+    },
+    {
+      "slug": "barcode-scan-text",
+      "name": "Barcode Scan Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "scan",
+        "stripes"
+      ],
+      "description": {
+        "en": "A band of barcode-like stripes sweeps behind readable text.",
+        "zh": "条码状纹带扫过文字后方，正文保持可读。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Collection 04",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 183,
+          "description": "Scan band hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "default": 4.5,
+          "description": "Seconds per scan cycle.",
+          "control": {
+            "kind": "range",
+            "min": 2.4,
+            "max": 14,
+            "step": 0.1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2333
     },
     {
       "slug": "beam-lines",
@@ -1184,6 +1361,50 @@
       "sourceBytes": 2525
     },
     {
+      "slug": "chat-bubble-card",
+      "name": "Chat Bubble Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "chat",
+        "conversation"
+      ],
+      "description": {
+        "en": "A compact conversation with aligned message bubbles, authors, and optional timestamps.",
+        "zh": "紧凑的对话卡片，带有分侧气泡、作者和可选时间。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Studio chat",
+          "description": "Conversation heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "showTimes",
+          "type": "boolean",
+          "default": true,
+          "description": "Show supplied timestamps.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1991
+    },
+    {
       "slug": "checkbox-pop-button",
       "name": "Checkbox Pop Button",
       "category": "buttons",
@@ -1637,6 +1858,53 @@
         "data"
       ],
       "sourceBytes": 2385
+    },
+    {
+      "slug": "countdown-card",
+      "name": "Countdown Card",
+      "category": "cards",
+      "tags": [
+        "card",
+        "timer",
+        "countdown"
+      ],
+      "description": {
+        "en": "A start-and-reset countdown pauses while offscreen or in a hidden tab.",
+        "zh": "带启动和重置按钮的倒计时，在离屏或标签页隐藏时暂停。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Review timer",
+          "description": "Timer heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "default": 18,
+          "description": "Initial countdown in seconds.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 180,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3381
     },
     {
       "slug": "counter-text",
@@ -3555,6 +3823,56 @@
       "sourceBytes": 8642
     },
     {
+      "slug": "hexagonal-grid-pulse",
+      "name": "Hexagonal Grid Pulse",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "hexagon",
+        "grid"
+      ],
+      "description": {
+        "en": "A soft radial pulse moves through staggered hexagonal cells.",
+        "zh": "柔和的径向脉冲掠过错位六边形网格。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "radius",
+          "type": "number",
+          "default": 25,
+          "description": "Hexagon radius in SVG units.",
+          "control": {
+            "kind": "range",
+            "min": 18,
+            "max": 40,
+            "step": 1
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 169,
+          "description": "Base grid hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2672
+    },
+    {
       "slug": "highlight-marker-text",
       "name": "Highlight Marker Text",
       "category": "text",
@@ -4200,6 +4518,59 @@
       "sourceBytes": 2606
     },
     {
+      "slug": "keyboard-shortcut-button",
+      "name": "Keyboard Shortcut Button",
+      "category": "buttons",
+      "tags": [
+        "button",
+        "keyboard",
+        "shortcut"
+      ],
+      "description": {
+        "en": "Shows a configurable key chord and activates from the focused button or an optional visible-page shortcut.",
+        "zh": "显示可配置的组合键，可在按钮聚焦时触发，也可选在页面中可见时启用快捷键。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Open tools",
+          "description": "Button label.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "default": "Alt+Shift+K",
+          "description": "A key with optional Alt, Ctrl, Meta, and Shift modifiers.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "global",
+          "type": "boolean",
+          "default": false,
+          "description": "Allow a visible button to listen beyond its own focus.",
+          "control": {
+            "kind": "toggle"
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 4243
+    },
+    {
       "slug": "light-rays",
       "name": "Light Rays",
       "category": "hero",
@@ -4420,6 +4791,53 @@
         "nav"
       ],
       "sourceBytes": 2950
+    },
+    {
+      "slug": "magnify-letters-text",
+      "name": "Magnify Letters Text",
+      "category": "text",
+      "tags": [
+        "text",
+        "hover",
+        "typography"
+      ],
+      "description": {
+        "en": "Individual letters magnify on hover while the text keeps its original footprint.",
+        "zh": "悬停时单个字符放大，文字整体仍保持原有占位。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "Look a little closer",
+          "description": "Text to display.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "default": 1.24,
+          "description": "Maximum glyph magnification.",
+          "control": {
+            "kind": "range",
+            "min": 1,
+            "max": 1.5,
+            "step": 0.01
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 1989
     },
     {
       "slug": "marquee-row",
@@ -5532,6 +5950,56 @@
       "sourceBytes": 4481
     },
     {
+      "slug": "plasma-blob-field",
+      "name": "Plasma Blob Field",
+      "category": "hero",
+      "tags": [
+        "hero",
+        "plasma",
+        "gradient"
+      ],
+      "description": {
+        "en": "Four translucent color islands bend and drift across a hero background.",
+        "zh": "四块半透明色岛在 Hero 背景上缓慢变形和漂移。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 213,
+          "description": "First plasma hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "default": 0.68,
+          "description": "Opacity of the plasma field.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 2613
+    },
+    {
       "slug": "price-toggle-card",
       "name": "Price Toggle Card",
       "category": "cards",
@@ -6421,6 +6889,53 @@
         "keyboard": true
       },
       "sourceBytes": 1737
+    },
+    {
+      "slug": "sankey-flow-mini",
+      "name": "Sankey Flow Mini",
+      "category": "data",
+      "tags": [
+        "chart",
+        "sankey",
+        "flow"
+      ],
+      "description": {
+        "en": "Links two sets of categories with proportional flow bands and readable totals per link.",
+        "zh": "用按比例宽度的流带连接两组类别，并逐条显示流量。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Library circulation",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "hue",
+          "type": "number",
+          "default": 171,
+          "description": "First source hue.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 360,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3891
     },
     {
       "slug": "scale-on-scroll",
@@ -8437,6 +8952,53 @@
       "sourceBytes": 3272
     },
     {
+      "slug": "tilt-scroll-gallery",
+      "name": "Tilt Scroll Gallery",
+      "category": "scroll",
+      "tags": [
+        "scroll",
+        "gallery",
+        "tilt"
+      ],
+      "description": {
+        "en": "A snap gallery subtly tilts the artwork of panels as they move away from the center.",
+        "zh": "面板滑离中心时，滚动吸附画廊中的图案会轻微倾斜。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Survey views",
+          "description": "Gallery heading.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "default": 18,
+          "description": "Maximum tilt in degrees.",
+          "control": {
+            "kind": "range",
+            "min": 0,
+            "max": 30,
+            "step": 1
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 6152
+    },
+    {
       "slug": "timeline-steps",
       "name": "Timeline Steps",
       "category": "data",
@@ -8980,6 +9542,53 @@
         "keyboard": true
       },
       "sourceBytes": 5103
+    },
+    {
+      "slug": "violin-plot-strip",
+      "name": "Violin Plot Strip",
+      "category": "data",
+      "tags": [
+        "chart",
+        "violin",
+        "density"
+      ],
+      "description": {
+        "en": "Compares distributions on a shared axis with density silhouettes and median markers.",
+        "zh": "在同一坐标轴上通过密度轮廓和中位数标记比较分布。"
+      },
+      "dependencies": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Session lengths",
+          "description": "Chart caption.",
+          "control": {
+            "kind": "text"
+          }
+        },
+        {
+          "name": "bandwidth",
+          "type": "number",
+          "default": 0.13,
+          "description": "Kernel width as a fraction of the shared range.",
+          "control": {
+            "kind": "range",
+            "min": 0.04,
+            "max": 0.34,
+            "step": 0.01
+          }
+        }
+      ],
+      "license": "MIT + Commons Clause",
+      "quality": {
+        "mobile": true,
+        "darkLight": true,
+        "reducedMotion": true,
+        "offscreenPause": true,
+        "keyboard": true
+      },
+      "sourceBytes": 3787
     },
     {
       "slug": "vortex-spiral",

@@ -1,0 +1,58 @@
+{
+  "slug": "auto-hide-toolbar-scroll",
+  "name": "Auto Hide Toolbar Scroll",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "toolbar",
+    "sticky"
+  ],
+  "description": {
+    "en": "A sticky toolbar retracts when scrolling down and reappears when scrolling up or receiving focus.",
+    "zh": "粘性工具栏向下滚动时收起，向上滚动或获得焦点时重新显示。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Route notes",
+      "description": "Heading and accessible scroll region name prefix.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": 164,
+      "description": "Scroll pane height in pixels.",
+      "control": {
+        "kind": "range",
+        "min": 105,
+        "max": 260,
+        "step": 1
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": 11,
+      "description": "Scroll distance before changing toolbar visibility.",
+      "control": {
+        "kind": "range",
+        "min": 4,
+        "max": 40,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

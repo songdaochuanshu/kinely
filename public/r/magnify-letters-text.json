@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnify-letters-text",
+  "type": "registry:ui",
+  "title": "Magnify Letters Text",
+  "description": "Individual letters magnify on hover while the text keeps its original footprint.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/magnify-letters-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nexport interface MagnifyLettersTextProps {\n  text?: string;\n  scale?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst segments = typeof Intl.Segmenter === \"function\" ? new Intl.Segmenter(undefined, { granularity: \"grapheme\" }) : null;\nconst hidden: CSSProperties = {\n  position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\",\n};\n\nexport default function MagnifyLettersText({\n  text = \"Look a little closer\", scale = 1.24, className, style,\n}: MagnifyLettersTextProps) {\n  const zoom = Number.isFinite(scale) ? Math.max(1, Math.min(1.5, scale)) : 1.24;\n  return (\n    <span className={className} data-kinely-magnify=\"\" style={{\n      display: \"inline-block\", maxWidth: \"100%\", minWidth: 0, overflowWrap: \"anywhere\",\n      \"--kinely-letter-magnify\": zoom, ...style,\n    } as CSSProperties}>\n      <style>{`\n        .kinely-magnify-glyph { display: inline-block; transform-origin: center; transition: transform 210ms cubic-bezier(.18,.75,.35,1); }\n        @media (hover: hover) and (prefers-reduced-motion: no-preference) {\n          [data-kinely-magnify] .kinely-magnify-glyph:hover { position: relative; z-index: 1; transform: scale(var(--kinely-letter-magnify)); }\n        }\n        @media (prefers-reduced-motion: reduce) { .kinely-magnify-glyph { transition: none; } }\n      `}</style>\n      <span style={hidden}>{text}</span>\n      <span aria-hidden=\"true\" style={{ whiteSpace: \"pre-wrap\" }}>\n        {text.match(/\\s+|\\S+/gu)?.map((word, index) => /^\\s/u.test(word) || /\\p{Script=Arabic}/u.test(word) ? word : (\n          <span key={index} style={{ display: \"inline-block\", maxWidth: \"100%\" }}>\n            {(segments ? Array.from(segments.segment(word), part => part.segment) : Array.from(word)).map((letter, i) =>\n              <span key={i} className=\"kinely-magnify-glyph\">{letter}</span>)}\n          </span>\n        ))}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "text",
+    "tags": [
+      "text",
+      "hover",
+      "typography"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

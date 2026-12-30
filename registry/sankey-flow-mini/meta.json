@@ -1,0 +1,46 @@
+{
+  "slug": "sankey-flow-mini",
+  "name": "Sankey Flow Mini",
+  "category": "data",
+  "tags": [
+    "chart",
+    "sankey",
+    "flow"
+  ],
+  "description": {
+    "en": "Links two sets of categories with proportional flow bands and readable totals per link.",
+    "zh": "用按比例宽度的流带连接两组类别，并逐条显示流量。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Library circulation",
+      "description": "Chart caption.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 171,
+      "description": "First source hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

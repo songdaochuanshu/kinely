@@ -1,0 +1,46 @@
+{
+  "slug": "tilt-scroll-gallery",
+  "name": "Tilt Scroll Gallery",
+  "category": "scroll",
+  "tags": [
+    "scroll",
+    "gallery",
+    "tilt"
+  ],
+  "description": {
+    "en": "A snap gallery subtly tilts the artwork of panels as they move away from the center.",
+    "zh": "面板滑离中心时，滚动吸附画廊中的图案会轻微倾斜。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Survey views",
+      "description": "Gallery heading.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": 18,
+      "description": "Maximum tilt in degrees.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

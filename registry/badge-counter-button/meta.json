@@ -1,0 +1,58 @@
+{
+  "slug": "badge-counter-button",
+  "name": "Badge Counter Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "badge",
+    "counter"
+  ],
+  "description": {
+    "en": "An action button increments a count and displays a compact capped badge.",
+    "zh": "操作按钮递增计数，并以紧凑徽标显示上限。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Add to queue",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "initialCount",
+      "type": "number",
+      "default": 2,
+      "description": "Initial uncontrolled count.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 9,
+      "description": "Highest number displayed before the plus sign.",
+      "control": {
+        "kind": "range",
+        "min": 1,
+        "max": 30,
+        "step": 1
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

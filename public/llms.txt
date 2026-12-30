@@ -18,12 +18,18 @@
   Props: hue: number = 153; intensity: number = 0.73
 - [Aurora Ribbons](/r/aurora-ribbons.json) — Crisp silk-like aurora curtains with luminous bottom spines and vertical veil gradients swaying across canvas. Pauses offscreen. Category: hero. Tags: background, aurora, ribbons, canvas, hero.
   Props: ribbons: number = 4; speed: number = 1; hue: number = 118; curtainHeight: number = 74
+- [Auto Hide Toolbar Scroll](/r/auto-hide-toolbar-scroll.json) — A sticky toolbar retracts when scrolling down and reappears when scrolling up or receiving focus. Category: scroll. Tags: scroll, toolbar, sticky.
+  Props: title: string = "Route notes"; height: number = 164; threshold: number = 11
 - [Avatar Stack Card](/r/avatar-stack-card.json) — A compact team card with stacked avatars, initials fallback, and an accessible overflow count. Category: cards. Tags: avatar, team, people.
   Props: title: string = "Review team"; maxVisible: number = 4
 - [Back To Top](/r/back-to-top.json) — Circular back-to-top button encircled by a live SVG radial scroll-progress ring. Smoothly scrolls window or container back to top. Category: scroll. Tags: scroll, top, button, progress, ring.
   Props: size: number = 52; showPercent: boolean = true; threshold: number = 0.05; smooth: boolean = true
+- [Badge Counter Button](/r/badge-counter-button.json) — An action button increments a count and displays a compact capped badge. Category: buttons. Tags: button, badge, counter.
+  Props: label: string = "Add to queue"; initialCount: number = 2; max: number = 9
 - [Bar Chart Grow](/r/bar-chart-grow.json) — Staggered vertical bar chart scaling smoothly into place on scroll with interactive hover and keyboard focus readouts. Category: data. Tags: chart, bars, data, stagger, stats.
   Props: values: string = "42,68,54,88,76,94"; labels: string = "JAN,FEB,MAR,APR,MAY,JUN"; stagger: number = 75; showValues: boolean = true
+- [Barcode Scan Text](/r/barcode-scan-text.json) — A band of barcode-like stripes sweeps behind readable text. Category: text. Tags: text, scan, stripes.
+  Props: text: string = "Collection 04"; hue: number = 183; period: number = 4.5
 - [Beam Lines](/r/beam-lines.json) — Tilted architectural grid tracks lit by gliding energy beams. Pauses offscreen, static frame under reduced motion. Category: hero. Tags: background, canvas, beams, grid, hero.
   Props: beams: number = 7; speed: number = 1; angle: number = -18; hue: number = 86
 - [Bento Grid Card](/r/bento-grid-card.json) — A compact overview card with a lead tile and a responsive grid of supporting metrics. Category: cards. Tags: overview, grid, summary.
@@ -48,6 +54,8 @@
   Props: title: string = "Walking route"; height: number = 146
 - [Char Cascade](/r/char-cascade.json) — Characters settle into place in sequence, with stable wrapping and a single accessible text label. Category: text. Tags: typography, text, motion.
   Props: text: string = "Make room for motion"; stagger: number = 28
+- [Chat Bubble Card](/r/chat-bubble-card.json) — A compact conversation with aligned message bubbles, authors, and optional timestamps. Category: cards. Tags: card, chat, conversation.
+  Props: title: string = "Studio chat"; showTimes: boolean = true
 - [Checkbox Pop Button](/r/checkbox-pop-button.json) — A native checkbox in a button-shaped label with a short checkmark pop. Category: buttons. Tags: checkbox, selection, form.
   Props: label: string = "Include source files"; defaultChecked: boolean = false; disabled: boolean = false
 - [Checkerboard Fade](/r/checkerboard-fade.json) — Alternating tiles brighten in a diagonal wave, with a soft fade at the edges. Category: hero. Tags: background, checkerboard, fade.
@@ -66,6 +74,8 @@
   Props: text: string = "npm run build"; label: string = "Copy command"
 - [Count Up](/r/count-up.json) — A weighted count-up for stats, eased out and tabular so digits never jitter. Category: data. Tags: number, ticker, stats, counter, data.
   Props: value: number = 12840; duration: number = 1600; suffix: string = "+"
+- [Countdown Card](/r/countdown-card.json) — A start-and-reset countdown pauses while offscreen or in a hidden tab. Category: cards. Tags: card, timer, countdown.
+  Props: title: string = "Review timer"; seconds: number = 18
 - [Counter Text](/r/counter-text.json) — Inline prose sentence that automatically detects and rolls up embedded numbers in place without shifting surrounding words. Category: text. Tags: text, counter, inline, numbers, tabular.
   Props: text: string = "72 components tuned at 60 fps with 0 runtime deps"; duration: number = 1300; pill: boolean = true; repeat: boolean = false
 - [Diagonal Stripes](/r/diagonal-stripes.json) — A responsive CSS-gradient hero background with two offset diagonal stripe layers, a soft edge glow, and visibility-aware slow drift. Category: hero. Tags: hero, background, stripes, gradient, motion.
@@ -126,6 +136,8 @@
   Props: cellSize: number = 36; radius: number = 220; autoDrift: boolean = true; hue: number = 88
 - [Heatmap Grid](/r/heatmap-grid.json) — Contribution activity heatmap scaling cleanly via SVG with column-wave entrance, 5 dark/light botanical tiers, and cell readouts. Category: data. Tags: heatmap, contributions, grid, svg, data.
   Props: weeks: number = 16; seed: number = 42; density: number = 0.68; stagger: number = 28
+- [Hexagonal Grid Pulse](/r/hexagonal-grid-pulse.json) — A soft radial pulse moves through staggered hexagonal cells. Category: hero. Tags: hero, hexagon, grid.
+  Props: radius: number = 25; hue: number = 169
 - [Highlight Marker Text](/r/highlight-marker-text.json) — A marker stroke appears under a selected phrase as it enters the viewport. Category: text. Tags: typography, text, motion.
   Props: text: string = "Read this before you ship"; hue: number = 51
 - [Highlight Sweep](/r/highlight-sweep.json) — Editorial phrase whose emphasized span is swept left-to-right by a slanted lime marker ribbon on scroll into view. Category: text. Tags: text, highlight, marker, sweep, headline.
@@ -148,6 +160,8 @@
   Props: title: string = "Botanical Topography"; caption: string = "Procedural cover art scales inside a masked frame with zero layout shift."; zoom: number = 1.08; artwork: "topo" | "prism" | "meadow" = "topo"
 - [Kanban Card](/r/kanban-card.json) — A compact board summary with responsive lanes, task tags, and optional links. Category: cards. Tags: card, kanban, tasks.
   Props: title: string = "Studio board"; showCounts: boolean = true
+- [Keyboard Shortcut Button](/r/keyboard-shortcut-button.json) — Shows a configurable key chord and activates from the focused button or an optional visible-page shortcut. Category: buttons. Tags: button, keyboard, shortcut.
+  Props: label: string = "Open tools"; shortcut: string = "Alt+Shift+K"; global: boolean = false
 - [Light Rays](/r/light-rays.json) — A fan of soft light beams rocks gently from the upper edge. Category: hero. Tags: background, decorative, motion.
   Props: hue: number = 168; intensity: number = 0.65
 - [Line Chart Draw](/r/line-chart-draw.json) — Multi-axis SVG line chart with Y-scale gridlines, sequential vertex dots, and hover or arrow-key point readouts. Category: data. Tags: chart, line, axes, svg, data.
@@ -156,6 +170,8 @@
   Props: title: string = "Change by group"; sortByValue: boolean = false
 - [Magnetic Button](/r/magnetic-button.json) — A call-to-action that leans toward a nearby cursor and springs back. Transform-only, no layout shift. Category: buttons. Tags: button, magnetic, hover, cta, nav.
   Props: label: string = "Get the components"; strength: number = 0.35; radius: number = 90
+- [Magnify Letters Text](/r/magnify-letters-text.json) — Individual letters magnify on hover while the text keeps its original footprint. Category: text. Tags: text, hover, typography.
+  Props: text: string = "Look a little closer"; scale: number = 1.24
 - [Marquee Row](/r/marquee-row.json) — Seamless infinite marquee strip with edge masks and hover/focus pause. Pauses offscreen and degrades to a scrollable strip under reduced motion. Category: scroll. Tags: marquee, ticker, scroll, strip, loop.
   Props: items: string = "390px checked|Dark + light|Reduced motion|Offscreen pause|Zero deps|MIT + Commons"; speed: number = 24; direction: "left" | "right" = "left"; pauseOnHover: boolean = true
 - [Menu Morph](/r/menu-morph.json) — Hamburger menu button whose SVG bars morph cleanly into a cross, arrow, or minus bar. Accessible aria-expanded state and reduced-motion snap. Category: buttons. Tags: menu, hamburger, morph, icon, nav.
@@ -190,6 +206,8 @@
   Props: nodes: number = 42; linkDistance: number = 125; speed: number = 1; hue: number = 90
 - [Pinned Step Scroll](/r/pinned-step-scroll.json) — A pinned step counter tracks a scrolling walkthrough with direct keyboard-accessible jumps. Category: scroll. Tags: scroll, sticky, steps.
   Props: title: string = "Workshop walkthrough"; height: number = 148
+- [Plasma Blob Field](/r/plasma-blob-field.json) — Four translucent color islands bend and drift across a hero background. Category: hero. Tags: hero, plasma, gradient.
+  Props: hue: number = 213; strength: number = 0.68
 - [Price Toggle Card](/r/price-toggle-card.json) — A plan card that shows monthly and yearly prices with native radio controls. Category: cards. Tags: pricing, billing, radio.
   Props: title: string = "Workshop"; monthly: number = 14; yearly: number = 144; currency: string = "USD"; initialInterval: string = "monthly"
 - [Pricing Card](/r/pricing-card.json) — Highlighted pricing tier card with an interactive monthly/annual billing switch, tabular price readout, and verified feature checklist. Category: cards. Tags: card, pricing, plan, checklist, toggle.
@@ -220,6 +238,8 @@
   Props: label: string = "Place stamp"; hue: number = 209
 - [Rotating Badge Text](/r/rotating-badge-text.json) — An angled stamp turns beside a steady text label. Category: text. Tags: typography, text, motion.
   Props: text: string = "Spring collection"; badge: string = "NEW"
+- [Sankey Flow Mini](/r/sankey-flow-mini.json) — Links two sets of categories with proportional flow bands and readable totals per link. Category: data. Tags: chart, sankey, flow.
+  Props: title: string = "Library circulation"; hue: number = 171
 - [Scale On Scroll](/r/scale-on-scroll.json) — Continuously scales a card or media block up to full size as it approaches viewport center. Detaches scroll listeners offscreen. Category: scroll. Tags: scroll, scale, zoom, viewport, card.
   Props: minScale: number = 0.86; title: string = "Viewport Scale Frame"; subtitle: string = "Expands smoothly toward full scale as it approaches the center of the viewport."; elevate: boolean = true
 - [Scramble Text](/r/scramble-text.json) — Characters decode left-to-right out of crisp mono glyphs on scroll into view or hover/focus. Static under reduced motion. Category: text. Tags: text, scramble, cipher, mono, hover.
@@ -286,6 +306,8 @@
   Props: title: string = "Spatial Depth"; subtitle: string = "Layered 3D perspective with spring settle and directional specular sheen."; maxTilt: number = 14; glare: boolean = true
 - [Tilt Glare Card](/r/tilt-glare-card.json) — A card tilts slightly while a broad reflection tracks the pointer. Category: cards. Tags: card, tilt, reflection.
   Props: title: string = "Window light"; detail: string = "A brushed surface gathers light as you move across it."; tilt: number = 11
+- [Tilt Scroll Gallery](/r/tilt-scroll-gallery.json) — A snap gallery subtly tilts the artwork of panels as they move away from the center. Category: scroll. Tags: scroll, gallery, tilt.
+  Props: title: string = "Survey views"; angle: number = 18
 - [Timeline Steps](/r/timeline-steps.json) — An ordered workflow that marks completed, current, and upcoming steps. Category: data. Tags: timeline, steps, workflow.
   Props: title: string = "Release checklist"; currentStep: number = 2
 - [Toast Trigger Button](/r/toast-trigger-button.json) — A trigger shows a dismissible status message in a reserved inline slot. Category: buttons. Tags: button, toast, status.
@@ -304,6 +326,8 @@
   Props: text: string = "Weight in motion"; baseWeight: number = 360; peakWeight: number = 860
 - [Vertical Text Marquee](/r/vertical-text-marquee.json) — A clipped vertical phrase rail that scrolls upward in a seamless loop, pauses when not visible, and becomes still for reduced motion. Category: text. Tags: text, marquee, vertical, motion, accessible.
   Props: text: string = "Make room for what matters"; duration: number = 8; reverse: boolean = false; height: number = 56
+- [Violin Plot Strip](/r/violin-plot-strip.json) — Compares distributions on a shared axis with density silhouettes and median markers. Category: data. Tags: chart, violin, density.
+  Props: title: string = "Session lengths"; bandwidth: number = 0.13
 - [Vortex Spiral](/r/vortex-spiral.json) — Long colored arms form a slowly turning spiral around the center. Category: hero. Tags: background, spiral, svg.
   Props: arms: number = 8; hue: number = 266
 - [Waterfall Chart](/r/waterfall-chart.json) — Shows how signed changes build a running total, with a visible zero line. Category: data. Tags: chart, waterfall, balance.

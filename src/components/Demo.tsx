@@ -271,6 +271,8 @@ function DemoContent({
           </Component>
         </div>
       );
+    case "plasma-blob-field":
+    case "hexagonal-grid-pulse":
     case "meteor-shower":
     case "vortex-spiral":
     case "aurora-ribbon":
@@ -326,6 +328,8 @@ function DemoContent({
           />
         </div>
       );
+    case "magnify-letters-text":
+    case "barcode-scan-text":
     case "reveal-lines-text":
     case "shimmer-sweep-text":
     case "glitch-slice-text":
@@ -383,6 +387,8 @@ function DemoContent({
     case "testimonial-card":
     case "feature-card":
     case "accordion-card":
+    case "chat-bubble-card":
+    case "countdown-card":
     case "kanban-card":
     case "weather-card":
     case "tilt-glare-card":
@@ -406,6 +412,12 @@ function DemoContent({
           <Component key={String(values.defaultChecked)} {...values} />
         </div>
       );
+    case "badge-counter-button":
+      return (
+        <div className="demo-stage demo-stage--center demo-stage--dots">
+          <Component key={String(values.initialCount)} {...values} />
+        </div>
+      );
     case "ripple-button":
     case "glow-button":
     case "dock-nav":
@@ -417,6 +429,7 @@ function DemoContent({
     case "segmented-control":
     case "breadcrumb-trail":
     case "pagination-dots":
+    case "keyboard-shortcut-button":
     case "split-action-button":
     case "toast-trigger-button":
     case "ripple-ink-button":
@@ -444,6 +457,10 @@ function DemoContent({
     case "reading-progress-ring":
     case "sticky-header-shrink":
       return <ReadingStage Component={Component} values={values} sticky={meta.slug === "sticky-header-shrink"} />;
+    case "sankey-flow-mini":
+    case "violin-plot-strip":
+    case "tilt-scroll-gallery":
+    case "auto-hide-toolbar-scroll":
     case "stacked-area-chart":
     case "lollipop-chart":
     case "drag-scroll-strip":

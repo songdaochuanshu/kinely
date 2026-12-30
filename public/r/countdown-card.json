@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown-card",
+  "type": "registry:ui",
+  "title": "Countdown Card",
+  "description": "A start-and-reset countdown pauses while offscreen or in a hidden tab.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/kinely/countdown-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\n\nexport interface CountdownCardProps {\n  title?: string;\n  seconds?: number;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst button: CSSProperties = {\n  color: \"inherit\", font: \"inherit\", fontSize: \".8em\", borderRadius: 7, background: \"transparent\",\n  border: \"1px solid currentColor\", padding: \"4px 7px\", cursor: \"pointer\",\n};\n\nexport default function CountdownCard({ title = \"Review timer\", seconds = 18, className, style }: CountdownCardProps) {\n  const root = useRef<HTMLElement>(null);\n  const duration = Number.isFinite(seconds) ? Math.max(0, Math.min(3599, Math.round(seconds))) * 1000 : 18000;\n  const [remaining, setRemaining] = useState(duration);\n  const [requested, setRequested] = useState(false);\n  const [visible, setVisible] = useState(false);\n  const [foreground, setForeground] = useState(true);\n  const finished = remaining <= 0;\n  const display = Math.ceil(remaining / 1000);\n\n  useEffect(() => {\n    setRequested(false);\n    setRemaining(duration);\n  }, [duration]);\n\n  useEffect(() => {\n    const element = root.current;\n    if (!element) return;\n    const observer = typeof IntersectionObserver === \"undefined\" ? null : new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));\n    if (observer) observer.observe(element);\n    else setVisible(true);\n    const update = () => setForeground(!document.hidden);\n    update();\n    document.addEventListener(\"visibilitychange\", update);\n    return () => {\n      observer?.disconnect();\n      document.removeEventListener(\"visibilitychange\", update);\n    };\n  }, []);\n\n  useEffect(() => {\n    if (!requested || !visible || !foreground || finished) return;\n    let previous = performance.now();\n    const id = window.setInterval(() => {\n      const now = performance.now();\n      const elapsed = now - previous;\n      previous = now;\n      setRemaining(value => Math.max(0, value - elapsed));\n    }, 125);\n    return () => window.clearInterval(id);\n  }, [requested, visible, foreground, finished, duration]);\n\n  return (\n    <article ref={root} className={className} data-kinely-countdown={requested && visible && foreground && !finished ? \"running\" : \"idle\"} style={{\n      minWidth: 0, maxWidth: \"100%\", overflowWrap: \"anywhere\", padding: 11, borderRadius: 12,\n      border: \"1px solid color-mix(in srgb, currentColor 24%, transparent)\", ...style,\n    }}>\n      <h3 style={{ margin: 0, fontSize: \"1em\" }}>{title}</h3>\n      <p role=\"timer\" aria-label={`${display} seconds remaining`} style={{\n        margin: \"4px 0\", fontSize: \"1.55em\", fontWeight: 700, fontVariantNumeric: \"tabular-nums\",\n      }}>\n        {String(Math.floor(display / 60)).padStart(2, \"0\")}:{String(display % 60).padStart(2, \"0\")}\n      </p>\n      <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 5 }}>\n        <button type=\"button\" aria-pressed={requested && !finished} aria-disabled={finished || undefined}\n          onClick={() => { if (!finished) setRequested(value => !value); }} style={button}>Run countdown</button>\n        <button type=\"button\" onClick={() => { setRequested(false); setRemaining(duration); }} style={button}>Reset</button>\n      </div>\n      <p role=\"status\" style={{ margin: \"4px 0 0\", minHeight: \"1.45em\", fontSize: \".79em\" }}>\n        {finished ? \"Time is up.\" : \"\"}\n      </p>\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "cards",
+    "tags": [
+      "card",
+      "timer",
+      "countdown"
+    ],
+    "license": "MIT + Commons Clause"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "keyboard-shortcut-button",
+  "name": "Keyboard Shortcut Button",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "keyboard",
+    "shortcut"
+  ],
+  "description": {
+    "en": "Shows a configurable key chord and activates from the focused button or an optional visible-page shortcut.",
+    "zh": "显示可配置的组合键，可在按钮聚焦时触发，也可选在页面中可见时启用快捷键。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Open tools",
+      "description": "Button label.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "default": "Alt+Shift+K",
+      "description": "A key with optional Alt, Ctrl, Meta, and Shift modifiers.",
+      "control": {
+        "kind": "text"
+      }
+    },
+    {
+      "name": "global",
+      "type": "boolean",
+      "default": false,
+      "description": "Allow a visible button to listen beyond its own focus.",
+      "control": {
+        "kind": "toggle"
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}

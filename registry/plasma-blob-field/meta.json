@@ -1,0 +1,49 @@
+{
+  "slug": "plasma-blob-field",
+  "name": "Plasma Blob Field",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "plasma",
+    "gradient"
+  ],
+  "description": {
+    "en": "Four translucent color islands bend and drift across a hero background.",
+    "zh": "四块半透明色岛在 Hero 背景上缓慢变形和漂移。"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "hue",
+      "type": "number",
+      "default": 213,
+      "description": "First plasma hue.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 360,
+        "step": 1
+      }
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "default": 0.68,
+      "description": "Opacity of the plasma field.",
+      "control": {
+        "kind": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    }
+  ],
+  "license": "MIT + Commons Clause",
+  "quality": {
+    "mobile": true,
+    "darkLight": true,
+    "reducedMotion": true,
+    "offscreenPause": true,
+    "keyboard": true
+  }
+}
