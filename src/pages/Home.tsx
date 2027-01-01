@@ -10,7 +10,7 @@ const studies = ["contour-pulse", "vortex-spiral", "ribbon-flow"].map(slug => by
 function Instrument() {
   const zh = useShell().lang === "zh";
   const [index, select] = useState(0);
-  const [hue, tune] = useState(54);
+  const [hue, tune] = useState(174);
   const entry = studies[index];
   return (
     <section className="instrument" aria-label={zh ? "动效实验台" : "Motion lab"}>
