@@ -16,7 +16,7 @@ export interface PriceToggleCardProps {
 }
 
 export default function PriceToggleCard({
-  title = "Workshop", monthly = 14, yearly = 144, currency = "USD", initialInterval = "monthly",
+  title = "Workshop demo", monthly = 0, yearly = 0, currency = "USD", initialInterval = "monthly",
   onIntervalChange, className, style,
 }: PriceToggleCardProps) {
   const name = useId();

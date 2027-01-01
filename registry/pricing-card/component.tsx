@@ -17,9 +17,9 @@ export interface PricingCardProps {
 }
 
 const DEFAULT_FEATURES = [
-  "72 self-contained TSX components",
-  "Dark, light & 390px verified",
-  "MIT + Commons commercial use",
+  "Shared workspace",
+  "Custom palettes",
+  "Export to SVG",
 ];
 
 /**
@@ -28,10 +28,10 @@ const DEFAULT_FEATURES = [
  * and featured lime highlight state.
  */
 export function PricingCard({
-  plan = "Pro Studio",
-  monthlyPrice = 29,
+  plan = "Studio demo",
+  monthlyPrice = 0,
   featured = true,
-  ctaLabel = "Start building",
+  ctaLabel = "Preview",
   features = DEFAULT_FEATURES,
   onAction,
   className,

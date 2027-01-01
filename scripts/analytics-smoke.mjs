@@ -26,10 +26,10 @@ assert.equal(
 );
 
 const shouldTrackPageView = createPageViewDeduper(2_000);
-assert.equal(shouldTrackPageView("/pricing", 10_000), true, "first route view is sent");
-assert.equal(shouldTrackPageView("/pricing", 10_001), false, "same path is deduped inside the window");
+assert.equal(shouldTrackPageView("/license", 10_000), true, "first route view is sent");
+assert.equal(shouldTrackPageView("/license", 10_001), false, "same path is deduped inside the window");
 assert.equal(shouldTrackPageView("/mcp", 10_002), true, "a different path is sent immediately");
-assert.equal(shouldTrackPageView("/pricing", 10_003), false, "same path remains deduped across another route");
-assert.equal(shouldTrackPageView("/pricing", 12_001), true, "same path is sent again after the window");
+assert.equal(shouldTrackPageView("/license", 10_003), false, "same path remains deduped across another route");
+assert.equal(shouldTrackPageView("/license", 12_001), true, "same path is sent again after the window");
 
 console.log("Analytics smoke: first-visit flag persists once; storage failures are safe; same-path page_view dedupes for 2 seconds.");

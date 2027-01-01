@@ -52,38 +52,13 @@
 .site-footer nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
 .site-footer nav a:hover { color: var(--accent-ink); }
 
-/* ---- hero ---- */
-.hero { position: relative; overflow: hidden; isolation: isolate; }
-.hero__aurora { position: absolute; inset: 0; z-index: -1; opacity: 0.85; }
-:root[data-theme="light"] .hero__aurora { opacity: 0.45; }
-.hero__aurora::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, var(--bg) 96%);
-}
-.hero__inner {
-  max-width: 1080px; margin: 0 auto;
-  padding: clamp(56px, 11vw, 120px) clamp(16px, 4vw, 40px) clamp(70px, 10vw, 110px);
-}
 .kicker {
   display: flex; align-items: center; gap: 12px;
   font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--accent-ink); margin: 0 0 22px;
 }
 .kicker__bar { width: 34px; height: 3px; background: var(--accent-ink); border-radius: 2px; flex: none; }
-.hero__title {
-  font-size: clamp(42px, 8.2vw, 92px); line-height: 1.02; letter-spacing: -0.035em;
-  font-weight: 820; margin: 0 0 26px; max-width: 12ch;
-}
-.hero__sub { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 62ch; margin: 0 0 36px; }
-.hero__ctas { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding: 10px 0; }
 .ghost-link { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent-ink); padding-bottom: 2px; }
-.hero__count { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 30px 0 0; letter-spacing: 0.06em; }
-.hero__word {
-  position: absolute; right: -0.08em; bottom: -0.32em; z-index: -1;
-  font-size: clamp(110px, 24vw, 320px); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
-  color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); opacity: 0.5;
-  pointer-events: none; user-select: none;
-}
 
 /* ---- sections / wall ---- */
 .wall, .page { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 7vw, 76px) clamp(16px, 4vw, 40px) 0; }
@@ -257,43 +232,21 @@
 }
 .tool-list { display: grid; gap: 12px; padding-left: 20px; font-size: 16.5px; }
 .tool-list code { color: var(--accent-ink); font-weight: 700; }
-.price-grid, .license-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 30px 0; }
-.price-card {
-  border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 26px; background: var(--surface);
-}
-.price-card.is-live { border-color: var(--accent-ink); box-shadow: 6px 6px 0 var(--chip); }
-.price-card h2 { margin: 0 0 6px; }
-.price-card__amount { font-size: 44px; font-weight: 820; letter-spacing: -0.03em; margin: 0 0 16px; }
-.price-card ul, .license-grid ul { padding-left: 20px; display: grid; gap: 8px; color: var(--muted); margin: 0 0 22px; }
-.price-card__note { color: var(--muted); font-size: 15px; }
-.waitlist { display: grid; gap: 7px; font-size: 14px; font-weight: 650; margin-bottom: 16px; }
-.waitlist input {
-  border: 1px dashed var(--line-strong); border-radius: 12px; background: var(--bg);
-  padding: 11px 14px; color: var(--muted);
-}
-.waitlist-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.license-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 30px 0; }
+.license-grid ul { padding-left: 20px; display: grid; gap: 8px; color: var(--muted); margin: 0 0 22px; }
 .license-grid section { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 8px 26px 20px; background: var(--surface); }
 
 /* ---- mobile ---- */
 @media (max-width: 760px) {
   .wall-card, .wall-card--hero, .wall-card--text, .wall-card--cards, .wall-card--scroll { grid-column: span 6; }
-  .price-grid, .license-grid { grid-template-columns: 1fr; }
+  .license-grid { grid-template-columns: 1fr; }
   .site-header { flex-wrap: wrap; gap: 10px; }
   .site-nav { order: 3; width: 100%; margin-left: 0; }
   .site-nav a { white-space: nowrap; padding-inline: 9px; }
-  .hero__word { opacity: 0.35; }
   .detail__head { flex-direction: column; }
   .controls { padding: 16px 16px 10px; gap: 12px; }
 }
 
-/* ---- waitlist + admin ---- */
-.waitlist { display: grid; gap: 7px; font-size: 14px; font-weight: 650; margin-bottom: 8px; }
-.waitlist-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.waitlist-row input {
-  flex: 1; min-width: 0; border: 1px solid var(--line-strong); border-radius: 999px;
-  background: var(--bg); padding: 11px 18px; font-size: 15px;
-}
-.waitlist-status { color: var(--muted); font-size: 14.5px; margin: 2px 0 0; min-height: 1.2em; font-weight: 550; }
 .admin h1 { font-size: clamp(32px, 5.5vw, 52px); letter-spacing: -0.03em; margin: 0 0 24px; font-weight: 820; }
 .admin h2 { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 14px; }
 .admin-toolbar { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }

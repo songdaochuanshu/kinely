@@ -16,7 +16,7 @@
     {
       "name": "title",
       "type": "string",
-      "default": "Workshop",
+      "default": "Workshop demo",
       "description": "Plan heading.",
       "control": {
         "kind": "text"
@@ -25,7 +25,7 @@
     {
       "name": "monthly",
       "type": "number",
-      "default": 14,
+      "default": 0,
       "description": "Amount billed per month.",
       "control": {
         "kind": "range",
@@ -37,7 +37,7 @@
     {
       "name": "yearly",
       "type": "number",
-      "default": 144,
+      "default": 0,
       "description": "Total amount billed per year.",
       "control": {
         "kind": "range",

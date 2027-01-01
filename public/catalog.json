@@ -1,7 +1,7 @@
 {
   "name": "kinely",
   "version": "0.1.0",
-  "generatedAt": "2026-12-30T01:38:58.035Z",
+  "generatedAt": "2027-01-01T14:11:08.748Z",
   "categories": [
     "hero",
     "text",
@@ -6381,7 +6381,7 @@
         {
           "name": "title",
           "type": "string",
-          "default": "Workshop",
+          "default": "Workshop demo",
           "description": "Plan heading.",
           "control": {
             "kind": "text"
@@ -6390,7 +6390,7 @@
         {
           "name": "monthly",
           "type": "number",
-          "default": 14,
+          "default": 0,
           "description": "Amount billed per month.",
           "control": {
             "kind": "range",
@@ -6402,7 +6402,7 @@
         {
           "name": "yearly",
           "type": "number",
-          "default": 144,
+          "default": 0,
           "description": "Total amount billed per year.",
           "control": {
             "kind": "range",
@@ -6447,7 +6447,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 3092
+      "sourceBytes": 3094
     },
     {
       "slug": "pricing-card",
@@ -6469,7 +6469,7 @@
         {
           "name": "plan",
           "type": "string",
-          "default": "Pro Studio",
+          "default": "Studio demo",
           "description": "Tier title.",
           "control": {
             "kind": "text"
@@ -6478,7 +6478,7 @@
         {
           "name": "monthlyPrice",
           "type": "number",
-          "default": 29,
+          "default": 0,
           "description": "Monthly price in USD.",
           "control": {
             "kind": "range",
@@ -6499,7 +6499,7 @@
         {
           "name": "ctaLabel",
           "type": "string",
-          "default": "Start building",
+          "default": "Preview",
           "description": "Action button label.",
           "control": {
             "kind": "text"
@@ -6514,7 +6514,7 @@
         "offscreenPause": true,
         "keyboard": true
       },
-      "sourceBytes": 6834
+      "sourceBytes": 6783
     },
     {
       "slug": "prism-split",

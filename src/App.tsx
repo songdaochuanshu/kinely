@@ -4,7 +4,7 @@ import { Header, Footer, type Route } from "./components/Header";
 import { Home } from "./pages/Home";
 import { Library } from "./pages/Library";
 import { Detail } from "./pages/Detail";
-import { Mcp, Pricing, License } from "./pages/Static";
+import { Mcp, License } from "./pages/Static";
 import { Admin } from "./pages/Admin";
 import { track } from "./lib/analytics";
 
@@ -13,7 +13,6 @@ function parseRoute(hash: string): Route {
   if (path === "/" || path === "") return { page: "home" };
   if (path === "/library") return { page: "library" };
   if (path === "/mcp") return { page: "mcp" };
-  if (path === "/pricing") return { page: "pricing" };
   if (path === "/license") return { page: "license" };
   if (path === "/admin") return { page: "admin" };
   const detail = path.match(/^\/c\/([a-z0-9-]+)$/);
@@ -56,7 +55,6 @@ export default function App() {
       {route.page === "library" && <Library />}
       {route.page === "detail" && <Detail key={route.slug} slug={route.slug} />}
       {route.page === "mcp" && <Mcp />}
-      {route.page === "pricing" && <Pricing />}
       {route.page === "license" && <License />}
       {route.page === "admin" && <Admin />}
       <Footer />

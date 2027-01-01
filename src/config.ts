@@ -3,7 +3,6 @@ export const SITE = {
   name: "Kinely",
   // Used to build the shadcn install command and MCP examples.
   baseUrl: "https://kinely.openserve.cloud",
-  waitlistEmail: "hello@example.com",
 } as const;
 
 export const installCommand = (slug: string) =>
@@ -16,6 +15,5 @@ export const installCommand = (slug: string) =>
  */
 export const API = {
   track: "/api/track",
-  waitlist: "/api/waitlist",
   adminStats: "/api/admin/stats",
 } as const;

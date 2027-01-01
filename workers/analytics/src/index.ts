@@ -2,8 +2,7 @@
  * Kinely analytics Worker.
  *
  * POST /api/track        record one event (page_view, component_view,
- *                        copy_source, copy_prompt, copy_install, waitlist_submit)
- * POST /api/waitlist     join the Pro waitlist (email, unique)
+ *                        copy_source, copy_prompt, copy_install)
  * GET  /api/admin/stats  Bearer ADMIN_TOKEN; totals for today / 7d / 30d /
  *                        12 months / all time, daily + monthly series,
  *                        yearly totals, top components/referrers/countries,
@@ -41,10 +40,9 @@ interface CfRequest extends Request {
 
 const EVENT_TYPES = new Set([
   "page_view", "component_view", "copy_source",
-  "copy_prompt", "copy_install", "waitlist_submit",
+  "copy_prompt", "copy_install",
 ]);
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RANGES = ["today", "7d", "30d", "12m", "all"] as const;
 type Range = (typeof RANGES)[number];
 
@@ -174,25 +172,6 @@ async function handleTrack(req: CfRequest, env: Env): Promise<Response> {
   )
     .bind(Date.now(), type, slug, path, cleanReferrer(body.referrer), country, region, city, hash, isNew)
     .run();
-  return json(req, { ok: true }, 201);
-}
-
-async function handleWaitlist(req: Request, env: Env): Promise<Response> {
-  const body = await readJson(req);
-  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-    return json(req, { error: "invalid email" }, 422);
-  }
-  const hash = await visitorHash(req, env);
-  if (rateLimited(`waitlist:${hash}`, 5, 3_600_000)) {
-    return json(req, { error: "rate limited" }, 429);
-  }
-  const result = await env.DB.prepare(
-    "INSERT INTO waitlist (ts, email) VALUES (?, ?) ON CONFLICT(email) DO NOTHING",
-  )
-    .bind(Date.now(), email)
-    .run();
-  if (result.meta.changes === 0) return json(req, { ok: true, duplicate: true }, 409);
   return json(req, { ok: true }, 201);
 }
 
@@ -373,7 +352,6 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) ?? {} });
     try {
       if (pathname === "/api/track" && req.method === "POST") return await handleTrack(req, env);
-      if (pathname === "/api/waitlist" && req.method === "POST") return await handleWaitlist(req, env);
       if (pathname === "/api/admin/stats" && req.method === "GET") return await handleStats(req, env);
       return json(req, { error: "not found" }, 404);
     } catch {

@@ -5,15 +5,13 @@ export type Route =
   | { page: "library" }
   | { page: "detail"; slug: string }
   | { page: "mcp" }
-  | { page: "pricing" }
   | { page: "license" }
   | { page: "admin" };
 
-const NAV: { page: Route["page"]; hash: string; key: "navHome" | "navLibrary" | "navMcp" | "navPricing" | "navLicense" }[] = [
+const NAV: { page: Route["page"]; hash: string; key: "navHome" | "navLibrary" | "navMcp" | "navLicense" }[] = [
   { page: "home", hash: "#/", key: "navHome" },
   { page: "library", hash: "#/library", key: "navLibrary" },
   { page: "mcp", hash: "#/mcp", key: "navMcp" },
-  { page: "pricing", hash: "#/pricing", key: "navPricing" },
   { page: "license", hash: "#/license", key: "navLicense" },
 ];
 
@@ -84,7 +82,6 @@ export function Footer() {
       <nav aria-label="Footer">
         <a href="#/library">{t("navLibrary")}</a>
         <a href="#/mcp">{t("navMcp")}</a>
-        <a href="#/pricing">{t("navPricing")}</a>
         <a href="#/license">{t("navLicense")}</a>
         <a href="llms.txt">llms.txt</a>
         <a href="catalog.json">catalog.json</a>
