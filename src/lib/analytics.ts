@@ -6,8 +6,7 @@ export type AnalyticsEvent =
   | "component_view"
   | "copy_source"
   | "copy_prompt"
-  | "copy_install"
-  | "waitlist_submit";
+  | "copy_install";
 
 export interface TrackData {
   slug?: string;
@@ -55,24 +54,5 @@ export function track(event: AnalyticsEvent, data: TrackData = {}): void {
     }).catch(() => undefined);
   } catch {
     // Never let tracking throw into UI code.
-  }
-}
-
-/** Submit a waitlist email. Returns a status the UI can render honestly. */
-export async function submitWaitlist(
-  email: string,
-): Promise<"ok" | "duplicate" | "invalid" | "offline"> {
-  try {
-    const res = await fetch(API.waitlist, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
-    if (res.status === 201) return "ok";
-    if (res.status === 409) return "duplicate";
-    if (res.status === 400 || res.status === 422) return "invalid";
-    return "offline";
-  } catch {
-    return "offline";
   }
 }

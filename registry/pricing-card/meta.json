@@ -12,14 +12,14 @@
     {
       "name": "plan",
       "type": "string",
-      "default": "Pro Studio",
+      "default": "Studio demo",
       "description": "Tier title.",
       "control": { "kind": "text" }
     },
     {
       "name": "monthlyPrice",
       "type": "number",
-      "default": 29,
+      "default": 0,
       "description": "Monthly price in USD.",
       "control": { "kind": "range", "min": 0, "max": 199, "step": 1 }
     },
@@ -33,7 +33,7 @@
     {
       "name": "ctaLabel",
       "type": "string",
-      "default": "Start building",
+      "default": "Preview",
       "description": "Action button label.",
       "control": { "kind": "text" }
     }

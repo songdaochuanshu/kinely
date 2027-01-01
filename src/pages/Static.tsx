@@ -1,9 +1,6 @@
-import { useState } from "react";
-import { SITE, installCommand } from "../config";
 import { catalog } from "../data/catalog";
+import { SITE, installCommand } from "../config";
 import { useShell } from "../i18n";
-import { CopyButton } from "../components/CopyButton";
-import { submitWaitlist, track } from "../lib/analytics";
 
 export function Mcp() {
   const { lang } = useShell();
@@ -48,87 +45,6 @@ export function Mcp() {
         <li><code>get_docs</code> — {zh ? "查看组件参数、许可和质量标记" : "view component props, license, and quality flags"}</li>
         <li><code>get_source</code> — {zh ? "获取完整 TSX 源码" : "get the full TSX source"}</li>
       </ul>
-    </main>
-  );
-}
-
-export function Pricing() {
-  const { lang } = useShell();
-  const zh = lang === "zh";
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "duplicate" | "invalid" | "offline">("idle");
-  const mailto = `mailto:${SITE.waitlistEmail}?subject=${encodeURIComponent("Kinely Pro waitlist")}&body=${encodeURIComponent("Add me to the Kinely Pro waitlist.")}`;
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const value = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      setStatus("invalid");
-      return;
-    }
-    setStatus("sending");
-    const result = await submitWaitlist(value);
-    setStatus(result);
-    if (result === "ok" || result === "duplicate") track("waitlist_submit");
-  };
-  return (
-    <main className="page prose">
-      <p className="kicker"><span className="kicker__bar" aria-hidden="true" />{zh ? "定价" : "Pricing"}</p>
-      <h1>{zh ? `${catalog.length} 个组件免费开放` : `All ${catalog.length} components, free to use. Pro is coming soon.`}</h1>
-      <p className="lede">
-        {zh
-          ? `免费版包含全部 ${catalog.length} 个组件，可用于商业项目。许可为 MIT + Commons Clause；组件本身不可打包转卖。`
-          : `The free plan includes all ${catalog.length} components for commercial use under MIT + Commons Clause. You may not resell the components themselves as a bundle.`}
-      </p>
-
-      <div className="price-grid">
-        <article className="price-card is-live">
-          <h2>{zh ? "免费版" : "Free"}</h2>
-          <p className="price-card__amount">$0</p>
-          <ul>
-            <li>{zh ? `全部 ${catalog.length} 个组件，完整开放` : `All ${catalog.length} components, fully available`}</li>
-            <li>{zh ? "复制源码 / AI 提示词 / shadcn 安装" : "Copy source, AI prompt, or shadcn install"}</li>
-            <li>{zh ? "可商用（MIT + Commons Clause）" : "Commercial use (MIT + Commons Clause)"}</li>
-          </ul>
-          <a className="copy-btn copy-btn--primary" href="#/library">{zh ? "去组件库" : "Browse the library"}</a>
-        </article>
-        <article className="price-card">
-          <h2>Pro</h2>
-          <p className="price-card__amount">{zh ? "敬请期待" : "Coming soon"}</p>
-          <p className="price-card__note">
-            {zh ? "留下邮箱，获取 Pro 上线消息并加入候补名单：" : "Leave your email for Pro launch updates and join the waitlist:"}
-          </p>
-          <form className="waitlist" onSubmit={onSubmit}>
-            <label htmlFor="waitlist-email">{zh ? "邮箱" : "Email"}</label>
-            <div className="waitlist-row">
-              <input
-                id="waitlist-email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
-                disabled={status === "sending" || status === "ok"}
-                autoComplete="email"
-              />
-              <button type="submit" className="copy-btn copy-btn--primary" disabled={status === "sending" || status === "ok"}>
-                {status === "sending" ? (zh ? "提交中…" : "Joining…") : zh ? "加入候补" : "Join waitlist"}
-              </button>
-            </div>
-            <p className="waitlist-status" role="status" aria-live="polite">
-              {status === "ok" && (zh ? "✓ 已加入候补。Pro 有更新时我们会通知你。" : "✓ You're on the list. We'll email you when Pro updates are available.")}
-              {status === "duplicate" && (zh ? "这个邮箱已经在候补名单里了。" : "That email is already on the waitlist.")}
-              {status === "invalid" && (zh ? "邮箱格式看起来不对，再检查一下。" : "That email doesn't look right — check it and retry.")}
-              {status === "offline" && (zh ? "候补表单暂时不可用，也可以通过邮件加入：" : "The waitlist form is temporarily unavailable. You can join by email instead:")}
-            </p>
-          </form>
-          {status === "offline" && (
-            <div className="waitlist-actions">
-              <a className="copy-btn" href={mailto}>{zh ? "用邮件加入候补" : "Join by email"}</a>
-              <CopyButton text={SITE.waitlistEmail} label={zh ? "复制邮箱" : "Copy the email"} />
-            </div>
-          )}
-        </article>
-      </div>
     </main>
   );
 }

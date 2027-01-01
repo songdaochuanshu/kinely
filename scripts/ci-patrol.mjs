@@ -63,8 +63,8 @@ const pages = [
   { id: "home", hash: "#/", expectText: "Browse the library" },
   { id: "admin-demo-en", hash: "#/admin?demo", expectText: "Recent visits" },
   { id: "admin-demo-zh", hash: "?lang=zh#/admin?demo", expectText: "最近访问" },
-  { id: "pricing-en", hash: "?lang=en#/pricing", expectText: `All ${components.length} components, free to use.`, forbidText: ["validation", "Pro doesn't exist yet", "TBD"] },
-  { id: "pricing-zh", hash: "?lang=zh#/pricing", expectText: `${components.length} 个组件免费开放`, forbidText: ["验证期", "验证版组件", "Pro 还不存在", "待定"] },
+  { id: "legacy-en", hash: "?lang=en#/pricing", expectText: `${components.length} free`, forbidText: ["Kinely Pro", "waitlist"] },
+  { id: "legacy-zh", hash: "?lang=zh#/pricing", expectText: `${components.length} 个`, forbidText: ["Kinely Pro", "候补", "套餐"] },
   { id: "mcp-en", hash: "?lang=en#/mcp", expectText: "Ready to use today", forbidText: ["planned, not live yet", "validation passes", "phase-1.5"] },
   { id: "mcp-zh", hash: "?lang=zh#/mcp", expectText: "现在就能用", forbidText: ["规划中", "尚未上线", "验证通过", "1.5 期"] },
   { id: "library", hash: "#/library", expectText: components[0].name },
@@ -81,7 +81,7 @@ const viewports = [
 ];
 
 const failures = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 for (const vp of viewports) {
   const context = await browser.newContext({

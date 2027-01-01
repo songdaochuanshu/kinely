@@ -225,9 +225,9 @@
 - [Plasma Blob Field](/r/plasma-blob-field.json) — Four translucent color islands bend and drift across a hero background. Category: hero. Tags: hero, plasma, gradient.
   Props: hue: number = 213; strength: number = 0.68
 - [Price Toggle Card](/r/price-toggle-card.json) — A plan card that shows monthly and yearly prices with native radio controls. Category: cards. Tags: pricing, billing, radio.
-  Props: title: string = "Workshop"; monthly: number = 14; yearly: number = 144; currency: string = "USD"; initialInterval: string = "monthly"
+  Props: title: string = "Workshop demo"; monthly: number = 0; yearly: number = 0; currency: string = "USD"; initialInterval: string = "monthly"
 - [Pricing Card](/r/pricing-card.json) — Highlighted pricing tier card with an interactive monthly/annual billing switch, tabular price readout, and verified feature checklist. Category: cards. Tags: card, pricing, plan, checklist, toggle.
-  Props: plan: string = "Pro Studio"; monthlyPrice: number = 29; featured: boolean = true; ctaLabel: string = "Start building"
+  Props: plan: string = "Studio demo"; monthlyPrice: number = 0; featured: boolean = true; ctaLabel: string = "Preview"
 - [Prism Split](/r/prism-split.json) — A single beam crosses a geometric prism and separates into shifting color bands. Category: hero. Tags: hero, prism, svg.
   Props: hue: number = 201; spread: number = 14
 - [Profile Card](/r/profile-card.json) — A compact profile with an initials fallback and an optional profile link. Category: cards. Tags: profile, avatar, contact.

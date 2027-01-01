@@ -1,35 +1,37 @@
-/* Kinely tokens + base. Dark-first; light is warm paper, same lime. */
 :root {
-  --kinely-accent: #bef264;
-  --kinely-on-accent: #16200a;
   --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --radius: 18px;
+  --radius: 12px;
 }
+/* Graphite and paper share the same accent roles at different luminances. */
 :root[data-theme="dark"] {
-  --bg: #0a0f0b;
-  --bg-2: #10160f;
-  --surface: #141b13;
-  --ink: #eef3e4;
-  --muted: #9dab97;
-  --line: rgba(190, 242, 100, 0.16);
-  --line-strong: rgba(238, 243, 228, 0.22);
-  --accent-ink: #bef264;
-  --chip: rgba(190, 242, 100, 0.09);
-  --code-bg: #0d120c;
+  --bg: #101113;
+  --bg-2: #141619;
+  --surface: #191b1f;
+  --ink: #f0eee9;
+  --muted: #acb1b9;
+  --line: #303338;
+  --line-strong: #50565e;
+  --kinely-accent: #a3bcd0;
+  --kinely-on-accent: #101820;
+  --accent-ink: #afc8db;
+  --chip: #a3bcd01a;
+  --code-bg: #111316;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f2f0e6;
-  --bg-2: #e9e6d8;
-  --surface: #fffdf4;
-  --ink: #1a2410;
-  --muted: #5c6a4e;
-  --line: rgba(77, 124, 15, 0.25);
-  --line-strong: rgba(26, 36, 16, 0.3);
-  --accent-ink: #3f6212;
-  --chip: rgba(101, 163, 13, 0.12);
-  --code-bg: #ece9db;
+  --bg: #f4f2ee;
+  --bg-2: #ecebe8;
+  --surface: #fcfbf8;
+  --ink: #202225;
+  --muted: #565e67;
+  --line: #d6d5d2;
+  --line-strong: #a4a9ad;
+  --kinely-accent: #395b73;
+  --kinely-on-accent: #fff;
+  --accent-ink: #34566f;
+  --chip: #395b7314;
+  --code-bg: #efeeea;
   color-scheme: light;
 }
 

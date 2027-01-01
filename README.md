@@ -72,11 +72,9 @@ MIT + Commons Clause: use the components commercially for free; don't
 resell the components themselves as a library/template/asset pack. See
 [LICENSE](LICENSE).
 
-## Admin backend (analytics + waitlist)
+## Admin backend
 
-The site tracks usage so the owner can see whether new customers are
-actually visiting: page views, component views, copies, installs, and
-waitlist joins. The dashboard lives at `#/admin` (not linked in nav).
+The dashboard at `#/admin` records page views, component views, copies and installs. Historical waitlist records remain read-only.
 
 **What is stored** (`workers/analytics/`, Cloudflare Worker + D1):
 event type, timestamp, component slug, path, referrer (query stripped),
@@ -102,10 +100,7 @@ slug/email patterns, body size cap); basic per-visitor rate limits
 apply (best-effort, in-isolate — add Cloudflare rate-limiting rules if
 abuse appears).
 
-**Local preview:** without the Worker, tracking no-ops silently, the
-waitlist form shows an offline state with a mailto fallback, and
-`#/admin` shows "backend not connected" plus a clearly-labelled
-demo-data toggle (12 months of mock data) to preview the dashboard.
+**Local preview** — Without the Worker, tracking is inactive. The admin page offers a labelled demo with 12 months of sample data.
 
 ### Deployment status — LIVE (2026-12-29)
 

@@ -105,7 +105,7 @@ export function mockStats(range: StatsRange): AdminStats {
       { ts: now.getTime() - 8 * 60_000, country: "US", region: "California", city: "San Francisco", path: "/library", referrer: "https://github.com/", isNew: true },
       { ts: now.getTime() - 24 * 60_000, country: "CN", region: "Beijing", city: "Beijing", path: "/c/aurora-field", referrer: null, isNew: false },
       { ts: now.getTime() - 51 * 60_000, country: "JP", region: null, city: null, path: "/", referrer: "https://www.google.com/", isNew: false },
-      { ts: now.getTime() - 2 * 3_600_000, country: null, region: null, city: null, path: "/pricing", referrer: null, isNew: true },
+      { ts: now.getTime() - 2 * 3_600_000, country: null, region: null, city: null, path: "/license", referrer: null, isNew: true },
     ],
     waitlist: {
       count: 161,
